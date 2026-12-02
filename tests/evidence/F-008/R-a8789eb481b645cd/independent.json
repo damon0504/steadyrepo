@@ -1,0 +1,1477 @@
+{
+  "time": "2026-12-02T19:10:44+08:00",
+  "run": "R-a8789eb481b645cd",
+  "fingerprint": "81abc0ba9b608b909296e7f79eef8324c1e96918f321ad67e110d61a54acc371",
+  "plan_digest": "03935f79253d8de86dfb6703775d165c6921b4ae16f454afeac0d9cfb65fdb78",
+  "stage_tree": "2b0632c9cc92fac37a36e466ce56ee901f8488e3",
+  "method": "独立评估者在普通克隆逐项比对暂存索引，使用同一冻结指纹实际运行 verify。临时维护仓的合成批准仅用于给发布入口提供签发输入，其后 F-009、F-010、F-011 经真实 Git 与 Harness 运行。公开仓库和最终模板提交另外复核。",
+  "observed_native": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "tests": 13
+    },
+    {
+      "name": "maintenance",
+      "status": "PASS",
+      "exit_code": 0,
+      "tests": 5
+    },
+    {
+      "name": "test",
+      "status": "SKIPPED",
+      "exit_code": null
+    }
+  ],
+  "exact_public_candidate_checks": {
+    "expected": {
+      "candidate": "fb4df623b30a82b10e47bfa6e1fd09d07b0ba9c3",
+      "expected": 0,
+      "exit": 0,
+      "reason": ""
+    },
+    "extra-maintenance-record": {
+      "candidate": "3b4ff6f946d62c98767e479d485ccf7015498781",
+      "expected": 1,
+      "exit": 1,
+      "reason": "发布检查失败：候选父版本或文件树不符"
+    },
+    "changed-file-mode": {
+      "candidate": "03fa3446f124cd4ab58981b8a85eef6f4be423eb",
+      "expected": 1,
+      "exit": 1,
+      "reason": "发布检查失败：候选父版本或文件树不符"
+    },
+    "missing-core-file": {
+      "candidate": "ea0f9d432d0d53eef9eeb0fb822d85f799a1d254",
+      "expected": 1,
+      "exit": 1,
+      "reason": "发布检查失败：候选父版本或文件树不符"
+    }
+  },
+  "license": {
+    "sha256": "c10c6d3dfc84b6d501b4fc8ef7e57583a2cdc08bad78628242c623249216ec11",
+    "holder": "damon0504",
+    "year": 2026,
+    "grant_notice_disclaimer_match": true,
+    "classification": [
+      {
+        "paths": [
+          "LICENSE"
+        ],
+        "want": false,
+        "actual": false
+      },
+      {
+        "paths": [
+          "LICENSE",
+          "maintenance/publish.py"
+        ],
+        "want": false,
+        "actual": false
+      },
+      {
+        "paths": [
+          "LICENSE",
+          "maintenance/template-files.json"
+        ],
+        "want": true,
+        "actual": true
+      },
+      {
+        "paths": [
+          "LICENSE",
+          "maintenance/template-files.json",
+          "src/orders.py"
+        ],
+        "want": false,
+        "actual": false
+      },
+      {
+        "paths": [
+          "LICENSE",
+          "maintenance/template-files.json",
+          ".harness/config.json"
+        ],
+        "want": false,
+        "actual": false
+      },
+      {
+        "paths": [
+          "LICENSE",
+          "maintenance/template-files.json",
+          "tests/evidence/fixture.json",
+          "docs/progress.md"
+        ],
+        "want": true,
+        "actual": true
+      },
+      {
+        "paths": [
+          "LICENSE",
+          "src/orders.py"
+        ],
+        "want": false,
+        "actual": false
+      },
+      {
+        "paths": [
+          "newfolder/LICENSE",
+          "maintenance/template-files.json"
+        ],
+        "want": false,
+        "actual": false
+      }
+    ]
+  },
+  "business_mixed": {
+    "run": "R-6558754048c340f8",
+    "index_before_mixing": "2b0632c9cc92fac37a36e466ce56ee901f8488e3",
+    "business_path": "src/.gitkeep",
+    "exit": 3,
+    "checks": [
+      {
+        "name": "documents",
+        "status": "PASS",
+        "exit_code": 0
+      },
+      {
+        "name": "harness",
+        "status": "PASS",
+        "exit_code": 0,
+        "duration_ms": 74266,
+        "tests": 13
+      },
+      {
+        "name": "maintenance",
+        "status": "PASS",
+        "exit_code": 0,
+        "duration_ms": 813,
+        "tests": 5
+      },
+      {
+        "name": "test",
+        "status": "NOT_CONFIGURED",
+        "exit_code": null
+      }
+    ]
+  },
+  "iteration_comparability": {
+    "future_scenarios_ran_on": "40d31825daf359cd70ee62467e0857c7d8483c6d5e7793355817293e0bac232b",
+    "final_staged": "81abc0ba9b608b909296e7f79eef8324c1e96918f321ad67e110d61a54acc371",
+    "identical_publisher_blob": "e8ff4e8eadd7fe7fafbf92144f545da15f38526e",
+    "details": "MIT 增加一个文件和它的维护边界。最终指纹重验空白、许可证、混合业务、prepare/check 及用户交付，早先的 F-009/F-010/F-011 演练在上述逐字节相同的发布程序运行。"
+  },
+  "projection": {
+    "tree": "23ac673998ae8cf45d2973cde78f82016959398c",
+    "tracked": 27,
+    "shared_identical_to_source": 19,
+    "blank_identical_to_verified_baseline": 8,
+    "no_other_files": true,
+    "file_modes_match": true
+  },
+  "unit_negative": [
+    {
+      "case": "unclassified",
+      "rejected": true,
+      "observation": "清单与提交文件不符：new-file-not-classified"
+    },
+    {
+      "case": "archived-record-as-shared",
+      "rejected": true,
+      "observation": "发布清单包含运行或维护证据"
+    },
+    {
+      "case": "populated-feature-list-as-blank",
+      "rejected": true,
+      "observation": "需要普通文件 maintenance/release.md"
+    },
+    {
+      "case": "unsigned-source",
+      "source": "77bd7b4c2e3aec8ea2d829fa2900f59401fbb97c",
+      "exit": 1,
+      "rejected": true,
+      "observation": "发布检查失败：来源没有在该提交签发的维护收据"
+    }
+  ],
+  "synthetic_source": "872ac4c6b02cff4f3d3b2d2db41be372feda7840",
+  "candidate": "fb4df623b30a82b10e47bfa6e1fd09d07b0ba9c3",
+  "consumer": {
+    "candidate": "1710651d1cc790f95791c434d1705be314b800dd",
+    "branch": "template",
+    "source": "local bare mirror of immutable candidate",
+    "tracked": 27,
+    "maintenance_entries": 0,
+    "old_receipts": 0,
+    "blank_tasks": 0,
+    "template_selftest": null,
+    "blank_commands": [
+      "test"
+    ],
+    "blank_business_test_exit": 3,
+    "failed_exit": 1,
+    "failure_finish_exit": 5,
+    "failed_fingerprint": "e2133369740057049622c799cff66e3bf76f4b7c5e9e96aa442b6c28802432d4",
+    "repaired_fingerprint": "7a5592bf59cae36c7d8bd19fabd996a623bce74057090db4cf08e95618b28805",
+    "case": "greeting() returns welcome",
+    "run": "R-6e19c9ca1cd74a8b",
+    "consumer_commit": "9a5b03eb033c875918ce38905e26642d20ab8314",
+    "receipt": "tests/evidence/F-001/R-6e19c9ca1cd74a8b.json",
+    "consumer_historical_receipt": "PASS",
+    "finish": "COMPLETED",
+    "second_clone_tasks": 0,
+    "root_tree": "23ac673998ae8cf45d2973cde78f82016959398c"
+  },
+  "future": {
+    "signed_source": "4abae23de28fc301d6036aae617c7934527515f1",
+    "initial_template": "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38",
+    "fixture_commits": [
+      {
+        "feature": "F-009",
+        "run": "R-a3a65513440040bd",
+        "commit": "6056d15a6546a8c1b067819bf0bbbca50945ed95",
+        "receipt": "tests/evidence/F-009/R-a3a65513440040bd.json",
+        "checks": [
+          {
+            "name": "documents",
+            "status": "PASS",
+            "exit_code": 0
+          },
+          {
+            "name": "harness",
+            "status": "PASS",
+            "exit_code": 0,
+            "duration_ms": 66266,
+            "tests": 13
+          },
+          {
+            "name": "test",
+            "status": "SKIPPED",
+            "exit_code": null,
+            "scope_base": "ab539c7463fa77e6dd892da410e88c947a8277e5",
+            "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+          }
+        ]
+      },
+      {
+        "feature": "F-010",
+        "run": "R-30a5ebaceae343e2",
+        "commit": "70f1cda3b95288975ddfa43ae70265fca6188045",
+        "receipt": "tests/evidence/F-010/R-30a5ebaceae343e2.json",
+        "checks": [
+          {
+            "name": "documents",
+            "status": "PASS",
+            "exit_code": 0
+          },
+          {
+            "name": "harness",
+            "status": "PASS",
+            "exit_code": 0,
+            "duration_ms": 75426,
+            "tests": 13
+          },
+          {
+            "name": "maintenance",
+            "status": "PASS",
+            "exit_code": 0,
+            "duration_ms": 871,
+            "tests": 4
+          },
+          {
+            "name": "test",
+            "status": "SKIPPED",
+            "exit_code": null,
+            "scope_base": "f679804b3034571c877e3b8a6cc63de191ec16aa",
+            "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+          }
+        ]
+      }
+    ],
+    "expected_diff": [
+      ".harness/harness.py",
+      ".harness/tests/test_harness.py"
+    ],
+    "actual_diff": [
+      ".harness/harness.py",
+      ".harness/tests/test_harness.py"
+    ],
+    "receipt_and_progress_excluded": true,
+    "dirty_worktree_ignored_and_preserved": true,
+    "signed_but_unclassified_source": "0a0bdc4a4cc6f54150f80866ff8e678d0ccff4fd",
+    "unclassified_error": "发布检查失败：清单与提交文件不符：new_file.py, tests/test_new_file.py",
+    "unsigned_commit_rejected": true,
+    "wrong_candidate_rejected": true,
+    "stale_base_rejected": true,
+    "updated_template": "341bfab3209ecd92fcde5ef787981822c8e9a4ee",
+    "unchanged_candidate": "341bfab3209ecd92fcde5ef787981822c8e9a4ee",
+    "template_parent": "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38",
+    "public_refs_affected": false
+  },
+  "transcripts": {
+    "synthetic-mit": [
+      {
+        "argv": [
+          "git",
+          "clone",
+          "--no-local",
+          "--quiet",
+          "<temporary>/project_harness",
+          "<temporary>/main"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "setup"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "start",
+          "F-008",
+          "--independent",
+          "--authorization",
+          "隔离测试场景中的维护授权，评估发布流程"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--cached",
+          "--name-only",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "."
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "write-tree"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "ls-files",
+          "--stage"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "ls-files",
+          "--stage"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "verify"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "accept",
+          "<temporary>/simulated-review.json"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "."
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "commit",
+          "-qm",
+          "模拟已验收维护提交，只供运行发布回归"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "finish"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "prepare",
+          "872ac4c6b02cff4f3d3b2d2db41be372feda7840",
+          "--previous",
+          "none"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "check",
+          "872ac4c6b02cff4f3d3b2d2db41be372feda7840",
+          "--previous",
+          "none",
+          "--candidate",
+          "fb4df623b30a82b10e47bfa6e1fd09d07b0ba9c3"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "update-ref",
+          "refs/heads/template",
+          "fb4df623b30a82b10e47bfa6e1fd09d07b0ba9c3",
+          "0000000000000000000000000000000000000000"
+        ],
+        "expected": 0,
+        "exit": 0
+      }
+    ],
+    "consumer-mit-preview": [
+      {
+        "argv": [
+          "git",
+          "init",
+          "--bare",
+          "-q",
+          "--initial-branch=template",
+          "<temporary>/remote.git"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "fetch",
+          "-q",
+          "<temporary>/repo",
+          "1710651d1cc790f95791c434d1705be314b800dd:refs/heads/template"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "clone",
+          "-q",
+          "--no-local",
+          "<temporary>/remote.git",
+          "<temporary>/project"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "symbolic-ref",
+          "--short",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "status",
+          "--porcelain"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "ls-files"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "setup"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "status"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "doctor"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "test"
+        ],
+        "expected": 3,
+        "exit": 3
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "docs/feature-list.md",
+          ".harness/config.json"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "commit",
+          "-qm",
+          "登记第一项业务需求"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "start",
+          "F-001"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "."
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "verify"
+        ],
+        "expected": 1,
+        "exit": 1
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "finish"
+        ],
+        "expected": 5,
+        "exit": 5
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "greeting.py"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "verify"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "from greeting import greeting; print(greeting())"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "accept",
+          "<temporary>/assessment.json"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "."
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "commit",
+          "-qm",
+          "完成第一项业务交付"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "finish"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "evidence",
+          "F-001"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "status",
+          "--porcelain"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "status"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "clone",
+          "-q",
+          "--no-local",
+          "<temporary>/remote.git",
+          "<temporary>/next-user"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "ls-files",
+          "tests/evidence/*"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "status"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "expected": 0,
+        "exit": 0
+      }
+    ],
+    "future-synthetic": [
+      {
+        "argv": [
+          "git",
+          "clone",
+          "--no-local",
+          "-q",
+          "--branch",
+          "main",
+          "<temporary>/main",
+          "<temporary>/main"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "fetch",
+          "-q",
+          "origin",
+          "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38:refs/heads/template"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "setup"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "check",
+          "4abae23de28fc301d6036aae617c7934527515f1",
+          "--previous",
+          "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38",
+          "--candidate",
+          "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "docs/feature-list.md"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "commit",
+          "-qm",
+          "登记模拟维护需求 F-009"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "prepare",
+          "ab539c7463fa77e6dd892da410e88c947a8277e5",
+          "--previous",
+          "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38"
+        ],
+        "expected": 1,
+        "exit": 1
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "start",
+          "F-009",
+          "--independent",
+          "--authorization",
+          "隔离演练本身的维护授权"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "docs/feature-list.md",
+          ".harness/harness.py",
+          ".harness/tests/test_harness.py"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "verify"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "accept",
+          "<temporary>/F-009.json"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "."
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "commit",
+          "-qm",
+          "交付模拟维护 F-009"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "finish"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "evidence",
+          "F-009"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "prepare",
+          "6056d15a6546a8c1b067819bf0bbbca50945ed95",
+          "--previous",
+          "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "check",
+          "6056d15a6546a8c1b067819bf0bbbca50945ed95",
+          "--previous",
+          "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38",
+          "--candidate",
+          "6056d15a6546a8c1b067819bf0bbbca50945ed95"
+        ],
+        "expected": 1,
+        "exit": 1
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "check",
+          "6056d15a6546a8c1b067819bf0bbbca50945ed95",
+          "--previous",
+          "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38",
+          "--candidate",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "refs/heads/template"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "show",
+          "-s",
+          "--format=%P",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--name-only",
+          "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee:.harness/harness.py"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "6056d15a6546a8c1b067819bf0bbbca50945ed95:.harness/harness.py"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee:.harness/tests/test_harness.py"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "6056d15a6546a8c1b067819bf0bbbca50945ed95:.harness/tests/test_harness.py"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee:AGENTS.md"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "6056d15a6546a8c1b067819bf0bbbca50945ed95:AGENTS.md"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "ls-tree",
+          "-r",
+          "--name-only",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee",
+          "tests/evidence",
+          "maintenance",
+          "my-private-draft"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "update-ref",
+          "refs/heads/template",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee",
+          "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "prepare",
+          "6056d15a6546a8c1b067819bf0bbbca50945ed95",
+          "--previous",
+          "53d1cd3b4cc5fc3bb3e2a3df7c8257230746ef38"
+        ],
+        "expected": 1,
+        "exit": 1
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "docs/feature-list.md"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "commit",
+          "-qm",
+          "登记模拟维护需求 F-010"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "start",
+          "F-010",
+          "--independent",
+          "--authorization",
+          "隔离演练本身的维护授权"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "docs/feature-list.md",
+          "maintenance/regression/test_tools.py"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "verify"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "accept",
+          "<temporary>/F-010.json"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "."
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "commit",
+          "-qm",
+          "交付模拟维护 F-010"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "finish"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "evidence",
+          "F-010"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "prepare",
+          "70f1cda3b95288975ddfa43ae70265fca6188045",
+          "--previous",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "check",
+          "70f1cda3b95288975ddfa43ae70265fca6188045",
+          "--previous",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee",
+          "--candidate",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "docs/feature-list.md"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "commit",
+          "-qm",
+          "登记模拟维护需求 F-011"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          ".harness/config.json"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "commit",
+          "-qm",
+          "为隔离夹具登记真实业务测试"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "start",
+          "F-011",
+          "--independent"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "."
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "verify"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "accept",
+          "<temporary>/review11.json"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "."
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "commit",
+          "-qm",
+          "模拟已验证但发布清单尚未归类的新文件"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "finish"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          ".harness/harness.py",
+          "evidence",
+          "F-011"
+        ],
+        "expected": 0,
+        "exit": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "maintenance/publish.py",
+          "prepare",
+          "0a0bdc4a4cc6f54150f80866ff8e678d0ccff4fd",
+          "--previous",
+          "341bfab3209ecd92fcde5ef787981822c8e9a4ee"
+        ],
+        "expected": 1,
+        "exit": 1
+      }
+    ]
+  }
+}

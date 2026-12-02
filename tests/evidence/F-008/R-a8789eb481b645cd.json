@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "feature": "F-008",
+  "run": "R-a8789eb481b645cd",
+  "verified_at": "2026-12-02T19:09:31.068+08:00",
+  "fingerprint": "81abc0ba9b608b909296e7f79eef8324c1e96918f321ad67e110d61a54acc371",
+  "plan_digest": "03935f79253d8de86dfb6703775d165c6921b4ae16f454afeac0d9cfb65fdb78",
+  "independent": true,
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 72025,
+      "tests": 13
+    },
+    {
+      "name": "maintenance",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 1044,
+      "tests": 5
+    },
+    {
+      "name": "test",
+      "status": "SKIPPED",
+      "exit_code": null,
+      "scope_base": "77bd7b4c2e3aec8ea2d829fa2900f59401fbb97c",
+      "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+    }
+  ],
+  "evaluation": {
+    "evaluator": "独立模板发布验收者",
+    "independent": true,
+    "environment": "macOS arm64，Git 固定树，独立的临时维护克隆与多个无历史业务克隆。",
+    "limitations": "本项对冻结树测试独立发布流程。维护来源夹具的批准是模拟输入；最终维护提交、公开默认分支和远端普通克隆须在发布阶段另行复验。",
+    "criteria": [
+      {
+        "id": "AC-1",
+        "operation": "独立执行 prepare/check，验证未签收、额外文件、错误候选和旧模板拒绝。用真实交付流程模拟一次共享更新、一次纯维护更新。",
+        "observation": "旧版与新版模板差异仅含两个预期共同文件，实际文件/模式逐项对应。两处私有工作树草稿保留且未进入模板。许可和业务文件混合而缺产品测试时最终树返回未配置。纯维护更新返回原模板提交，未归类且带独验收据的来源被拒绝。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-008/R-a8789eb481b645cd/independent.json"
+      },
+      {
+        "id": "AC-2",
+        "operation": "从仅指向固定候选的默认分支普通克隆，检查空白状态，创建业务 F-001，实际让测试失败、阻止结清，修正后验收、提交、结束再查收据；独立再克隆。",
+        "observation": "27 个预期文件（含 MIT 全文），19 个与源版本一致、8 个与空白样本一致。空业务测试退出 3，失败验证退出 1，提前结清退出 5；修正后实际交付成功，第二个新用户仍零任务。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-008/R-a8789eb481b645cd/independent.json"
+      }
+    ]
+  },
+  "artifacts": {
+    "tests/evidence/F-008/R-a8789eb481b645cd/independent.json": "681b68aeb660082c742819f6663ac7b5dd6c343e02f3385cede3bb982510d97c"
+  }
+}

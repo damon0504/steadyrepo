@@ -1,0 +1,44 @@
+{
+  "shared": [
+    ".codex/hooks.json",
+    ".githooks/commit-msg",
+    ".githooks/post-commit",
+    ".githooks/pre-commit",
+    ".gitignore",
+    ".harness/evaluation.md",
+    ".harness/harness.py",
+    ".harness/observability.md",
+    ".harness/principles.md",
+    ".harness/tests/test_harness.py",
+    ".harness/tools/evidence.py",
+    ".harness/tools/repository.py",
+    ".harness/tools/runtime.py",
+    "AGENTS.md",
+    "LICENSE",
+    "README.md",
+    "docs/clean-state.md",
+    "docs/requirements/template.md",
+    "tests/acceptance/template.md"
+  ],
+  "blank": {
+    ".harness/config.json": "559a2c895d62f3b4032126e786e021b6f2270dcd",
+    "docs/architecture.md": "672fbc6f4c8cc3ff7d64a480cc98ba863f82d901",
+    "docs/product.md": "08ee96d7846e28d72843c67a1a97ab1bbe962d08",
+    "docs/decision.md": "cbff1c3b55f8a3ddf57f6649f0cbec64bcdbe493",
+    "docs/feature-list.md": "a4605d8f6ec774ff646d18197584d43736b6ef58",
+    "docs/progress.md": "b01532d0f395b75cb8af5108b4d6e41d3c003e5d",
+    "docs/session-handoff.md": "da04f421742e0a635e742d5ace1612e1655b184a",
+    "src/.gitkeep": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "maintenance": [
+    "maintenance/health/history.jsonl",
+    "maintenance/health/measure.py",
+    "maintenance/publish.py",
+    "maintenance/regression/check_x.py",
+    "maintenance/regression/test_tools.py",
+    "maintenance/release.md",
+    "maintenance/spec/changes.md",
+    "maintenance/spec/implementation-spec-v1.0.md",
+    "maintenance/template-files.json"
+  ]
+}

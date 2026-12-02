@@ -11,7 +11,8 @@ from runtime import SENSITIVE_PATTERN, atomic, event, execute, folder, journal, 
 
 
 MAINTENANCE_TOOLS = {'maintenance/health/measure.py','maintenance/regression/test_tools.py',
-                     'maintenance/regression/check_x.py'}
+                     'maintenance/regression/check_x.py','maintenance/publish.py',
+                     'maintenance/template-files.json'}
 
 
 def quality(path):
@@ -29,6 +30,8 @@ def only_core(paths):
     docs = {FEATURE,PROGRESS,HANDOFF}
     if MAINTENANCE_TOOLS.intersection(paths):
         docs.add('maintenance/spec/changes.md')
+    if 'maintenance/template-files.json' in paths:
+        docs.add('LICENSE')
     return any(quality(p) for p in paths) and all(quality(p) or p in docs
             or p.startswith(('tests/evidence/','docs/handoffs/')) for p in paths)
 

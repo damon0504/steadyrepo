@@ -69,5 +69,43 @@ class ReleaseChecks(unittest.TestCase):
             self.assertTrue(complete and all(row['match'] for row in checked))
 
 
+class TemplateRelease(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        script = Path(__file__).resolve().parents[1] / 'publish.py'
+        spec = importlib.util.spec_from_file_location('publish', script)
+        cls.tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.tool)
+
+    def test_projection_and_unclassified_paths(self):
+        tool = self.tool
+        source = tool.View('index')
+        rules = json.loads(source.text(tool.LIST))
+        # Use the actual staged manifest and the original immutable blank blobs.
+        files = tool.template_files(source, rules)
+        self.assertFalse(any(p.startswith(('tests/evidence/', 'maintenance/')) for p in files))
+        source.files['tests/evidence/new-receipt.json'] = ('100644', 'unused')
+        self.assertEqual(tool.template_files(source, rules), files)
+        source.files['unexpected.txt'] = ('100644', 'unused')
+        with self.assertRaisesRegex(ValueError, '清单与提交文件不符'):
+            tool.template_files(source, rules)
+        source.files = files
+        tool.verify_blank(source)
+        self.assertEqual(tool.View(tool.make_tree(files)).files, files)
+
+    def test_license_scope_still_requires_business_tests(self):
+        from evidence import only_core
+        pair = {'maintenance/template-files.json', 'LICENSE'}
+        self.assertTrue(only_core(pair))
+        self.assertFalse(only_core({'LICENSE'}))
+        self.assertFalse(only_core(pair | {'src/product.py'}))
+        self.assertFalse(only_core({'maintenance/health/measure.py', 'LICENSE'}))
+
+    def test_reject_existing_business_records(self):
+        tool = self.tool
+        with self.assertRaises(ValueError):
+            tool.verify_blank(tool.View('HEAD'))
+
+
 if __name__ == '__main__':
     unittest.main()
