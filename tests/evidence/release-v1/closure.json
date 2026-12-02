@@ -1,0 +1,120 @@
+{
+  "time": "2026-12-02T18:20:15+08:00",
+  "candidate": "9d41ba9357230d319c4bf5bf6a6e1d4181464712",
+  "archive": "10a2afff99cbf0997c8925fdf05ec41e86fd68b6",
+  "changed_from_candidate": [
+    "docs/progress.md",
+    "maintenance/health/history.jsonl",
+    "tests/evidence/release-v1/independent.json",
+    "tests/evidence/release-v1/matrix.md",
+    "tests/evidence/release-v1/observations.zip",
+    "tests/evidence/release-v1/report.md"
+  ],
+  "source": {
+    "doctor": {
+      "exit": 5,
+      "status": "BLOCKED",
+      "issues": [
+        "曾出现回调采集异常，请核查客户端日志及时间"
+      ],
+      "last_callback_error": {
+        "time": "2026-12-02T18:15:18.538+08:00",
+        "reason": "回调输入、仓库定位或日志写入异常"
+      },
+      "later_unbound_callback": {
+        "time": "2026-12-02T18:20:04.707+08:00",
+        "callback": "PostToolUse"
+      }
+    },
+    "status": {
+      "exit": 0,
+      "head": "10a2afff99cbf0997c8925fdf05ec41e86fd68b6",
+      "worktree": [],
+      "features": {
+        "F-001": "已完成",
+        "F-002": "已完成",
+        "F-003": "已完成",
+        "F-004": "已完成",
+        "F-005": "已完成",
+        "F-006": "已完成",
+        "F-007": "已完成"
+      },
+      "run": null
+    },
+    "recent_run": {
+      "run": "R-739e30d604af4749",
+      "status": "COMPLETED",
+      "ended": "2026-12-02T18:08:27.048+08:00",
+      "final": "9d41ba9357230d319c4bf5bf6a6e1d4181464712",
+      "gaps": [],
+      "unfinished_operations": {},
+      "coverage": {
+        "cli": true,
+        "git": true,
+        "codex": true
+      }
+    },
+    "signed_receipt": {
+      "command": "evidence F-007",
+      "exit": 0,
+      "status": "PASS",
+      "original_commit": "9d41ba9357230d319c4bf5bf6a6e1d4181464712",
+      "receipt": "tests/evidence/F-007/R-739e30d604af4749.json"
+    }
+  },
+  "fresh_candidate_clone": {
+    "setup_exit": 0,
+    "doctor": {
+      "exit": 0,
+      "status": "PASS",
+      "issues": [],
+      "enabled_git_hooks": true,
+      "real_callback_observation": "未观测"
+    },
+    "status": {
+      "exit": 0,
+      "head": "9d41ba9357230d319c4bf5bf6a6e1d4181464712",
+      "worktree": [],
+      "features": {
+        "F-001": "已完成",
+        "F-002": "已完成",
+        "F-003": "已完成",
+        "F-004": "已完成",
+        "F-005": "已完成",
+        "F-006": "已完成",
+        "F-007": "已完成"
+      },
+      "run": null
+    }
+  },
+  "actual_callback_evidence": {
+    "run": "R-739e30d604af4749",
+    "fingerprint": "3b8fde6f34232c84273db4f3efc34cbf67a02e31d4d37132b20e7a3ae230e8f1",
+    "callbacks": [
+      {
+        "seq": 88,
+        "time": "2026-12-02T18:07:38.990+08:00",
+        "callback": "SessionStart"
+      },
+      {
+        "seq": 89,
+        "time": "2026-12-02T18:07:42.243+08:00",
+        "callback": "PostToolUse"
+      },
+      {
+        "seq": 90,
+        "time": "2026-12-02T18:07:46.768+08:00",
+        "callback": "Stop"
+      }
+    ],
+    "lock_after_stop": "ACTIVE"
+  },
+  "finding": "源工作区近期有一次未归因的回调采集异常，doctor 保留告警并返回 5。该时间晚于候选签发 Run 结束，其后又观察到无 Run 时的 PostToolUse。告警不包含失败类型或 Run 标识，后续成功回调不能证明具体成因或全部事件都已采集。",
+  "consequence": "不改变固定候选的范围内发布建议。绑定三回调、结束时锁状态、签收收据及版本均可复核。源工作区目前不宜报告 doctor 全绿或全程零采集缺口。干净的固定克隆 setup 后 doctor 通过只证明诊断基线；实际客户端能力取证自签收 Run。",
+  "commands": [
+    "git diff --name-only <candidate> <archive>",
+    "source: python3 -B .harness/harness.py status / doctor / evidence F-007",
+    "git clone --no-local --no-checkout <source> <empty>; git checkout --detach <candidate>",
+    "fixed clone: python3 -B .harness/harness.py setup / doctor / status"
+  ]
+}
