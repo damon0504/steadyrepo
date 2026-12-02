@@ -356,6 +356,44 @@ class Project(unittest.TestCase):
         self.assertIn('last_callback_error',self.cli('doctor',code=5))
         self.cli('check')
 
+    def test_error_projection(self):
+        self.start()
+        self.implement()
+        marker = 'fixture'+' private customer message'
+        contact = '+1-'+'202-555-0147'
+        email = 'fixture'+'@example.invalid'
+        credential = 'sk-' + 'SYNTHETICVALUE'
+        values = [marker,contact,email,credential]
+        self.write('greeting.py',"def greet():\n    raise ValueError("+repr(' '.join(values))+")\n")
+        self.git('add','greeting.py')
+        self.cli('verify',code=1)
+        report = self.cli('report')
+        self.assertIn('ValueError',report)
+        self.assertIn('greeting.py:2',report)
+        self.assertIn('已省略',report)
+        self.assertTrue(all(value not in report for value in values))
+        # The archived synthetic web location is unknown to Git.
+        self.write('build_fixture.py',"print('TypeError: invalid total at app.js:27')\nraise SystemExit(7)\n")
+        cfg = json.loads(self.read(CONFIG))
+        cfg['commands']['build'] = [sys.executable,'build_fixture.py']
+        self.write(CONFIG,json.dumps(cfg))
+        self.cli('build',code=1)
+        self.assertNotIn('app.js:27',self.cli('report'))
+        # Exercise a real Node failure when the second runtime is installed.
+        node = shutil.which('node')
+        if node:
+            self.write('app.js',"console.log('app.js:4000');\n"+'\n'*25+'throw new TypeError('+json.dumps(' '.join(values))+');\n')
+            self.git('add','app.js')
+            cfg['commands']['build'] = [node,'app.js']
+            self.write(CONFIG,json.dumps(cfg))
+            self.cli('build',code=1)
+            self.assertIn('app.js:27',self.cli('report'))
+            self.assertNotIn('app.js:4000',self.cli('report'))
+        self.assertTrue(all(value not in self.cli('report') for value in values))
+        for path in (self.path/'.harness/runtime').rglob('*'):
+            if path.is_file():
+                self.assertTrue(all(value.encode() not in path.read_bytes() for value in values),path.name)
+
     def test_preserve_existing_hooks_and_zero_tests(self):
         self.git('config','core.hooksPath','existing')
         self.cli('setup',code=5)

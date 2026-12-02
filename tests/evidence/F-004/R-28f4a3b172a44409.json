@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "feature": "F-004",
+  "run": "R-28f4a3b172a44409",
+  "verified_at": "2026-12-02T17:42:52.781+08:00",
+  "fingerprint": "fd9f27a1001e9159e170b30261fb797b815116ab4359c4c57fc56b87557299fd",
+  "plan_digest": "fcd5a10b7b9f150c3702930111f063e89a92acb1889f9b37c4fdad05b2b144d7",
+  "independent": true,
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 55162,
+      "tests": 11
+    },
+    {
+      "name": "test",
+      "status": "SKIPPED",
+      "exit_code": null,
+      "scope_base": "7ed7e893a8ef6a9e244003dea8186aa544b98d80",
+      "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+    }
+  ],
+  "evaluation": {
+    "evaluator": "codex-independent-evaluator-x003",
+    "independent": true,
+    "environment": "macOS arm64，独立临时产品仓库，真实 Python、Node、Git Hooks。",
+    "limitations": "使用合成数据。验证运行文件、报告和合法收据/附件；不覆盖 IDE 控制台或任意手工编写的验收材料。根据文本结构识别的行号属于诊断线索。",
+    "criteria": [
+      {
+        "id": "AC-1",
+        "operation": "执行抛错的 Python 和已跟踪 Node 源码，原样重用 T08.web 驱动；另以不存在的行号输出核查误判。",
+        "observation": "报告保留 Python 故障类别及位置、Node 类型及 app.js 第27行；原 T08 仅保存异常类型和实际退出码 7，未知位置明确省略。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-004/R-28f4a3b172a44409/independent-checks.json"
+      },
+      {
+        "id": "AC-2",
+        "operation": "用合成电话、邮箱、令牌和自由文本触发失败，再检查运行文件、report、成功交付后的正式收据与登记附件，另核对带合成联系信息的生成源码路径。",
+        "observation": "原值匹配检查全部为否；真实故障修复后完成 verify、accept、正常提交、finish 与历史收据回查。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-004/R-28f4a3b172a44409/independent-checks.json"
+      }
+    ]
+  },
+  "artifacts": {
+    "tests/evidence/F-004/R-28f4a3b172a44409/independent-checks.json": "95377ab08c35070e6a2736b94ed4ad50b72527ca9329b1ac1d4f7c382cd612ef"
+  }
+}

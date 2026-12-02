@@ -13,7 +13,7 @@ import tempfile
 import time
 from uuid import uuid4
 
-from repository import Problem, need, digest
+from repository import Problem, need, digest, git
 
 RT = Path('.harness/runtime')
 RUNS = RT/'runs'
@@ -218,16 +218,48 @@ def identifier(value):
 
 
 def diagnostic(output):
+    """Persist known error classes and tracked source locations, never message text."""
+    tracked = {os.fsdecode(p) for p in git('ls-files','-z','--cached').split(b'\0') if p}
+    root = str(Path.cwd()) + os.sep
+    kinds = {'AssertionError','AttributeError','FileNotFoundError','ImportError','IndexError',
+             'KeyError','ModuleNotFoundError','NameError','OSError','PermissionError','RuntimeError',
+             'SyntaxError','TypeError','ValueError','ZeroDivisionError','Error','RangeError',
+             'ReferenceError','AggregateError','URIError'}
     result = []
+    frames = None
+    line_counts = {}
     for line in output.splitlines():
-        if SENSITIVE_PATTERN.search(line) or re.search(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]+',line):
-            result.append('敏感行已省略')
-            continue
-        if re.search(r'error|except|failed|fail:|assert|panic|fatal|not found|no such|expected|errno|File ".+", line \d+|not ok|错误|失败',line,re.I):
-            line = re.sub(r'/(?:Users|home)/[^/\s"]+','~',line)
-            line = re.sub(r'[A-Za-z0-9_+/=-]{28,}','[已过滤]',line)
-            result.append(line.strip()[:240])
-    return result[-10:] or ['无可安全提取的错误行，请在相同候选上重现']
+        line = line.strip().removeprefix('# ').strip()
+        if line == 'Traceback (most recent call last):':
+            frames = 'python'
+        kind = line.partition(':')[0]
+        if kind in kinds:
+            frames = 'node'
+            if kind not in result:
+                result.append(kind)
+        frame = None
+        if frames == 'python':
+            frame = re.fullmatch(r'File "([^"]+\.py)", line (\d{1,6})(?:, in .*)?',line)
+        elif frames == 'node':
+            frame = re.fullmatch(r'at (?:.*? \()?(?:file://)?([^():]+\.[cm]?js):'
+                                 r'(\d{1,6})(?::\d{1,6})?\)?',line)
+        if frame:
+            path = frame[1].removeprefix(root)
+            if (path not in tracked or not re.fullmatch(r'[\w./-]{1,160}',path)
+                    or sum(c.isdigit() for c in path) > 5 or SENSITIVE_PATTERN.search(path)):
+                continue
+            if path not in line_counts:
+                source = Path(path)
+                try:
+                    regular = source.resolve() == Path.cwd()/source and source.is_file()
+                    bounded = regular and source.stat().st_size <= 1048576
+                    line_counts[path] = len(source.read_bytes().splitlines()) if bounded else 0
+                except OSError:
+                    line_counts[path] = 0
+            location = f'{path}:{frame[2]}'
+            if 0 < int(frame[2]) <= line_counts[path] and location not in result:
+                result.append(location)
+    return result[-10:] + ['错误消息正文及未知位置已省略；请在相同候选上重现']
 
 
 def test_count(output):

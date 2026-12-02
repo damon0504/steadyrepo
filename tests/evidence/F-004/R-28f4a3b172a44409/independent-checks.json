@@ -1,0 +1,306 @@
+{
+  "steps": [
+    {
+      "stage": "fixture",
+      "command": "git init",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixture",
+      "command": "harness setup",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixture",
+      "command": "git add",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixture",
+      "command": "git commit",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixture",
+      "command": "git add",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixture",
+      "command": "git commit",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixture",
+      "command": "git add",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixture",
+      "command": "git commit",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixture",
+      "command": "harness start",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixture",
+      "command": "git add",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixture",
+      "command": "git add",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "python",
+      "command": "harness verify",
+      "expected": 1,
+      "rc": 1
+    },
+    {
+      "stage": "python",
+      "command": "harness report",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "python",
+      "command": "harness report",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "python",
+      "command": "harness report",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "original-T08",
+      "command": "harness build",
+      "expected": 1,
+      "rc": 1
+    },
+    {
+      "stage": "original-T08",
+      "command": "harness report",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "node",
+      "command": "git add",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "node",
+      "command": "harness build",
+      "expected": 1,
+      "rc": 1
+    },
+    {
+      "stage": "node",
+      "command": "harness report",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "ordinary-output",
+      "command": "harness build",
+      "expected": 1,
+      "rc": 1
+    },
+    {
+      "stage": "ordinary-output",
+      "command": "harness report",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "generated-name",
+      "command": "git add",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "generated-name",
+      "command": "harness build",
+      "expected": 1,
+      "rc": 1
+    },
+    {
+      "stage": "generated-name",
+      "command": "harness report",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "generated-name",
+      "command": "git add",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixed",
+      "command": "git add",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixed",
+      "command": "harness verify",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixed",
+      "command": "harness accept",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixed",
+      "command": "git add",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixed",
+      "command": "git commit",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixed",
+      "command": "harness finish",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixed",
+      "command": "harness evidence",
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "stage": "fixed",
+      "command": "harness report",
+      "expected": 0,
+      "rc": 0
+    }
+  ],
+  "observed": {
+    "python": {
+      "controlled_projection": [
+        "greeting.py:2",
+        "ValueError"
+      ],
+      "subprocess_exit": 1,
+      "contains_raw": {
+        "phone": false,
+        "email": false,
+        "text": false,
+        "archive": false,
+        "synthetic_credential": false
+      },
+      "explicitly_omitted": true
+    },
+    "original-T08": {
+      "controlled_projection": [
+        "TypeError"
+      ],
+      "subprocess_exit": 7,
+      "contains_raw": {
+        "phone": false,
+        "email": false,
+        "text": false,
+        "archive": false,
+        "synthetic_credential": false
+      },
+      "explicitly_omitted": true
+    },
+    "node": {
+      "controlled_projection": [
+        "TypeError",
+        "app.js:27"
+      ],
+      "subprocess_exit": 1,
+      "contains_raw": {
+        "phone": false,
+        "email": false,
+        "text": false,
+        "archive": false,
+        "synthetic_credential": false
+      },
+      "explicitly_omitted": true
+    },
+    "ordinary-output": {
+      "controlled_projection": [
+        "TypeError",
+        "app.js:27"
+      ],
+      "subprocess_exit": 1,
+      "contains_raw": {
+        "phone": false,
+        "email": false,
+        "text": false,
+        "archive": false,
+        "synthetic_credential": false
+      },
+      "explicitly_omitted": true,
+      "unusable_position_omitted": true
+    },
+    "generated-name": {
+      "controlled_projection": [
+        "Error"
+      ],
+      "subprocess_exit": 1,
+      "contains_raw": {
+        "phone": false,
+        "email": false,
+        "text": false,
+        "archive": false,
+        "generated_contact": false,
+        "synthetic_credential": false
+      },
+      "explicitly_omitted": true
+    },
+    "fixed": {
+      "contains_raw": {
+        "phone": false,
+        "email": false,
+        "text": false,
+        "archive": false,
+        "generated_contact": false,
+        "synthetic_credential": false
+      },
+      "receipt": true,
+      "attachment": true
+    }
+  },
+  "candidate": "fd9f27a1001e9159e170b30261fb797b815116ab4359c4c57fc56b87557299fd",
+  "base": "7ed7e893a8ef6a9e244003dea8186aa544b98d80",
+  "os": "Darwin",
+  "python": "3.13.9",
+  "feature": "X-003",
+  "lines": [
+    ".harness/tools/runtime.py:220"
+  ],
+  "acceptance_method": "A-001"
+}
