@@ -58,7 +58,7 @@ class Project(unittest.TestCase):
         for name in ('.harness','.githooks','docs','tests/acceptance'):
             shutil.copytree(ROOT/name,self.path/name,ignore=shutil.ignore_patterns('runtime','__pycache__'))
         # A downstream project may already have features, decisions and product commands.
-        for name,heading in ((FEATURE,'功能列表'),('docs/decision.md','决策列表')):
+        for name,heading in ((FEATURE,'功能列表'),('docs/decision.md','决策列表'),('docs/progress.md','工作日志')):
             self.write(name,self.read(name).split('\n## '+heading+'\n')[0]+'\n## '+heading+'\n\n暂无记录。\n')
         self.write('docs/session-handoff.md','# 会话交接\n- 交接时间：2026-01-01 00:00\n- 关联功能：无\n')
         cfg = json.loads(self.read(CONFIG))
@@ -163,6 +163,30 @@ class Project(unittest.TestCase):
         self.env['HARNESS_SESSION']='other'
         self.cli('recover','--apply')
         self.assertEqual(json.loads(self.cli('status'))['run']['session'],'other')
+
+    def test_progress_history(self):
+        path = 'docs/progress.md'
+        title = '## 工作日志\n'
+        def append(label):
+            text = self.read(path)
+            entry = f'\n### 2026-12-31 18:00 | {label}\n\n- 成果：{label}\n'
+            self.write(path,text.replace(title,title+entry,1))
+            self.git('add',path)
+            self.git('commit','-qm',label)
+        append('第一条成果')
+        append('同分钟另一条')
+        append('更正第一条')
+        good = self.read(path)
+        self.write(path,good.replace('- 成果：第一条成果','- 成果：覆盖旧成果'))
+        self.git('add',path)
+        self.write(path,good)
+        self.git('commit','-qm','错误历史仍在暂存区',code=1)
+        self.write(path,good.replace('### 2026-12-31 18:00 | 第一条成果\n\n- 成果：第一条成果',''))
+        self.git('add',path)
+        self.git('commit','-qm','删除旧成果',code=1)
+        self.write(path,good.replace('- 当前重点：','- 当前重点：新进度 ',1))
+        self.git('add',path)
+        self.git('commit','-qm','覆盖当前快照')
 
     def test_all_criteria(self):
         self.register()

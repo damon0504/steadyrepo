@@ -1,0 +1,453 @@
+{
+  "replay": "X/reverse.py LOG1 and LOG2 inputs",
+  "steps": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "setup"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "空白模板"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "core.hooksPath"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "原始记录一"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "原始倒序第二项与独立快照"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "同日同分钟新增一项"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "删除同分钟条目"
+      ],
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        ":docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "删除最旧条目"
+      ],
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        ":docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "覆盖旧条目正文"
+      ],
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        ":docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "交换同分钟旧条目的顺序"
+      ],
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        ":docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "时间顺序错误"
+      ],
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        ":docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "通过追加条目更正"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "只覆盖当前状态"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "HEAD:docs/progress.md"
+      ],
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "expected": 0,
+      "actual": 0
+    }
+  ],
+  "candidate": "433e091cdfcf8fbb25d012ec81a541e565e2b622c04863cccbbffc369ed13fae",
+  "base": "05dcfdc2b2d9f5b5e73c7fa9fd23a4786bb9d0d0",
+  "os": "Darwin",
+  "python": "3.13.9",
+  "feature": "X-005",
+  "lines": [
+    ".harness/tools/evidence.py:229"
+  ],
+  "before": {
+    "sha": "a9ddd0249768902dcd46c20b64604caf45a36ef2",
+    "method": "两个普通提交均经 Hooks",
+    "deletion_exit": 0,
+    "missing_from_current_record": true
+  }
+}

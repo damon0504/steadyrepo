@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "feature": "F-005",
+  "run": "R-a7b4e6522b46471a",
+  "verified_at": "2026-12-02T17:46:12.865+08:00",
+  "fingerprint": "433e091cdfcf8fbb25d012ec81a541e565e2b622c04863cccbbffc369ed13fae",
+  "plan_digest": "f6ceb98681425cdfbb678ce3b6c53b18d58f74784ff23713bd3c18d38e1decd7",
+  "independent": true,
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 56130,
+      "tests": 12
+    },
+    {
+      "name": "test",
+      "status": "SKIPPED",
+      "exit_code": null,
+      "scope_base": "05dcfdc2b2d9f5b5e73c7fa9fd23a4786bb9d0d0",
+      "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+    }
+  ],
+  "evaluation": {
+    "evaluator": "codex-independent-evaluator-x005",
+    "independent": true,
+    "environment": "macOS arm64，独立临时仓库，普通 Git 提交与项目 Hooks。",
+    "limitations": "涵盖项目约定格式的工作日志、同分钟不同标题条目及当前状态。",
+    "criteria": [
+      {
+        "id": "AC-1",
+        "operation": "依次尝试删除历史条目、覆盖旧正文、交换同分钟既有条目以及打乱时间倒序。额外将工作文件恢复为正确内容，只保留错误暂存区。",
+        "observation": "五次普通提交均被拒绝，HEAD、待提交内容和工作文件与操作前的预期一致。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-005/R-a7b4e6522b46471a/independent-checks.json"
+      },
+      {
+        "id": "AC-2",
+        "operation": "重放原审计 LOG1 和 LOG2，依次正常提交同日及同分钟新增成果、追加更正和独立更新当前状态。",
+        "observation": "五次期望成功的日志提交全部成功。最终提交可逐字节读回完整预期内容，工作区干净。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-005/R-a7b4e6522b46471a/independent-checks.json"
+      }
+    ]
+  },
+  "artifacts": {
+    "tests/evidence/F-005/R-a7b4e6522b46471a/independent-checks.json": "585ba8bafa7a0e68c6bc9c2388dc73f1225ee08f3826e0be25468432abea539f"
+  }
+}

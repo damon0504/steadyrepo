@@ -6,7 +6,7 @@ import re
 import sys
 
 from repository import (CONFIG, FEATURE, HANDOFF, PROGRESS, Problem, View, change_record, field,
-                        config, digest, documents, fingerprint, git, head, need, plan, records, DECISION)
+                        config, digest, documents, fingerprint, git, head, need, plan, records, sections, DECISION)
 from runtime import SENSITIVE_PATTERN, atomic, event, execute, folder, journal, now, owner, safe, save
 
 
@@ -226,6 +226,13 @@ def precommit(s):
             if path in old.files:
                 need(records(old.text(path),kind).keys() <= records(view.text(path),kind).keys(), '历史记录不得删除')
         paths = changed(view,old)
+        if PROGRESS in paths and PROGRESS in old.files:
+            def entries(snapshot):
+                log = sections(snapshot.text(PROGRESS),2)['工作日志']
+                return list(sections(log,3).items())
+            previous = entries(old)
+            need(not previous or entries(view)[-len(previous):] == previous,
+                 '工作日志须保留既有成果及顺序；请在开头追加新记录或更正')
         if FEATURE in old.files:
             for k,f in documents(old).items():
                 if f['status'] in ('已完成','已取消'):
