@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "feature": "F-001",
+  "run": "R-52e2a3776d7048b7",
+  "verified_at": "2026-12-02T17:26:28.906+08:00",
+  "fingerprint": "a7733675048da866178f2dd11419bb16c33e1a41d866d7ed2104c9c0ff6490ac",
+  "plan_digest": "0a4589bdd8b03464af57746b4f9fd34d362ad01875d32f4bcdfba87b01ffda47",
+  "independent": true,
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 27989,
+      "tests": 8
+    },
+    {
+      "name": "test",
+      "status": "SKIPPED",
+      "exit_code": null,
+      "scope_base": "ed6e0b84592cbce81dc1f171f5c1049ae6e821a6",
+      "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+    }
+  ],
+  "evaluation": {
+    "evaluator": "codex-independent-evaluator-x001",
+    "independent": true,
+    "environment": "macOS arm64，Python 3.13.9，正常 Git Hooks，独立临时克隆和临时产品项目。",
+    "limitations": "限 X-001。结构测试的用户评估为夹具，独立执行者另行检查实际输出。",
+    "criteria": [
+      {
+        "id": "AC-1",
+        "operation": "在暂存候选独立复用原始归档的两层条件；分别测试首行缩进及波浪围栏示例。",
+        "observation": "两层条件在 check 和普通提交时拒绝；首行缩进拒绝；示例里的假标题与假复选框不影响合法交付，原文保留。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-001/R-52e2a3776d7048b7/independent-checks.json"
+      },
+      {
+        "id": "AC-2",
+        "operation": "实际启动、运行产品测试，分别送交一项及完整两项评估；回查正式提交，核查内置回归及三个历史分支的四份收据。",
+        "observation": "缺一项评估得退出码 5，未产生收据，finish 拒绝；两项均实测后 accept、commit、finish 得 0。机器回归 8/8，历史收据 4/4 可核查。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-001/R-52e2a3776d7048b7/independent-checks.json"
+      }
+    ]
+  },
+  "artifacts": {
+    "tests/evidence/F-001/R-52e2a3776d7048b7/independent-checks.json": "cf91b65c1585bdc0d7de8f2a450b03164ac88a61c070ef77e493a8a092e04a56"
+  }
+}

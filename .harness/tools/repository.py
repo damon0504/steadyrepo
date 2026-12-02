@@ -124,7 +124,8 @@ def sections(body, level):
     for i, m in enumerate(headings):
         name = m[1].strip()
         need(name not in result, f'重复标题 {name}')
-        result[name] = body[m.end():headings[i+1].start() if i+1 < len(headings) else len(body)].strip()
+        content = body[m.end():headings[i+1].start() if i+1 < len(headings) else len(body)]
+        result[name] = content.lstrip('\n').rstrip() if level == 4 and name == '完成条件' else content.strip()
     return result
 
 
@@ -185,7 +186,12 @@ def documents(view):
     for key, (name, body) in records(raw,'F').items():
         parts = sections(body,4)
         need(all(parts.get(k) for k in ('功能描述','完成条件','验证结果')), f'{key} 缺少描述、条件或结果')
-        criteria = re.findall(r'^- \[([ xX])\] (\S[^\n]*)$', visible(parts['完成条件']), re.M)
+        criteria = []
+        for number,line in enumerate(visible(parts['完成条件']).splitlines(),1):
+            if line.strip():
+                item = re.fullmatch(r'- \[([ xX])\] (\S.*)',line)
+                need(item, f'{key} 完成条件格式无效（区内第 {number} 行），请将每项条件顶格单列')
+                criteria.append(item.groups())
         need(criteria, f'{key} 缺少完成条件')
         status = field(body,'状态')
         need(status in ('待开始','进行中','已完成','已阻塞','已取消'), f'{key} 状态无效')
@@ -201,7 +207,7 @@ def documents(view):
         if status == '已完成':
             need(all(x.lower() == 'x' for x,_ in criteria), f'{key} 条件未全部勾选')
         fs[key] = dict(name=name, status=status, scope=parts['功能描述'], criteria=[c for _,c in criteria],
-                       criteria_text=re.sub(r'(?m)^- \[[xX]\] ', '- [ ] ',parts['完成条件']),
+                       criteria_text=re.sub(r'(?m)^- \[[xX]\] ', '- [ ] ',parts['完成条件'].strip()),
                        deps=refs(field(body,'依赖',True)), links=links, result=parts['验证结果'])
     acyclic({k:v['deps'] for k,v in fs.items()})
     for f in fs.values():

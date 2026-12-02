@@ -79,7 +79,7 @@ class Project(unittest.TestCase):
     def command(self,args,code=0,**kw):
         p = subprocess.run(args,cwd=self.path,env=self.env,text=True,capture_output=True,timeout=60,**kw)
         self.assertEqual(p.returncode,code,(args,p.stdout,p.stderr))
-        return p.stdout
+        return p.stdout + p.stderr
 
     def git(self,*args,code=0):
         return self.command([*GIT,*args],code)
@@ -163,6 +163,36 @@ class Project(unittest.TestCase):
         self.env['HARNESS_SESSION']='other'
         self.cli('recover','--apply')
         self.assertEqual(json.loads(self.cli('status'))['run']['session'],'other')
+
+    def test_all_criteria(self):
+        self.register()
+        original = self.read(FEATURE)
+        first = '- [ ] 返回 hello'
+        second = '- [ ] 返回字符串'
+        for invalid in ('  '+first, first+'\n  '+second, first+'\n* 子条件'):
+            self.write(FEATURE,original.replace(first,invalid))
+            self.assertIn('完成条件格式', self.cli('check',code=5))
+            self.git('add',FEATURE)
+            self.git('commit','-qm','格式无效',code=1)
+        example = '\n```markdown\n  - [ ] 示例\n```'
+        self.write(FEATURE,original.replace(first,first+'\n'+second+example))
+        self.git('add',FEATURE)
+        self.git('commit','-qm','登记两项条件')
+        self.rid = json.loads(self.cli('start','F-001','--independent'))['run']
+        self.implement()
+        v = self.verify()
+        review = Path(self.review(v))
+        self.cli('accept',str(review),code=5)
+        self.cli('finish',code=5)
+        self.assertFalse((self.path/f'tests/evidence/F-001/{self.rid}.json').exists())
+        raw = json.loads(review.read_text())
+        raw['criteria'].append(dict(raw['criteria'][0],id='AC-2',observation='hello 是字符串'))
+        review.write_text(json.dumps(raw))
+        self.cli('accept',str(review))
+        self.assertIn(example,self.read(FEATURE))
+        self.git('add','.')
+        self.git('commit','-qm','交付两项条件')
+        self.cli('finish')
 
     def test_failed_stale_and_persistent_delivery(self):
         self.start()

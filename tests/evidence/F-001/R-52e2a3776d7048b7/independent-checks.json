@@ -1,0 +1,507 @@
+{
+  "candidate": "a7733675048da866178f2dd11419bb16c33e1a41d866d7ed2104c9c0ff6490ac",
+  "base": "ed6e0b84592cbce81dc1f171f5c1049ae6e821a6",
+  "os": "Darwin",
+  "python": "3.13.9",
+  "feature": "X-001",
+  "lines": [
+    ".harness/tools/repository.py:129",
+    ".harness/tools/repository.py:190",
+    ".harness/tests/test_harness.py:167"
+  ],
+  "steps": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "init",
+        "-q"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "setup"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"harness\": \"Git Hooks 已启用\",\n  \"product\": \"NOT_CONFIGURED\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "空白模板"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "登记需求"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "check"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"F-001 完成条件格式无效（区内第 2 行），请将每项条件顶格单列\"}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "拒绝归档缩进用例"
+      ],
+      "expected": 1,
+      "rc": 1,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"F-001 完成条件格式无效（区内第 2 行），请将每项条件顶格单列\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "check"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"F-001 完成条件格式无效（区内第 1 行），请将每项条件顶格单列\"}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "合法两条件"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "start",
+        "F-001",
+        "--independent"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"run\": \"R-0def468386044901\",\n  \"session\": \"builder\",\n  \"plan_digest\": \"6f2e6daf4b851b643bfd44335eebde0056a9524ce76a1e5c4633eddca37947c0\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "verify"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "test_greeting (test_greeting.Greeting.test_greeting) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n{\n  \"status\": \"PASS\",\n  \"checks\": [\n    {\n      \"name\": \"documents\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    }\n  ],\n  \"run\": \"R-0def468386044901\",\n  \"fingerprint\": \"6726ad082407459187e7f188d4d2a57db15b72bb7f456a0b00b5a784b0689156\",\n  \"plan_digest\": \"6f2e6daf4b851b643bfd44335eebde0056a9524ce76a1e5c4633eddca37947c0\",\n  \"feature\": \"待产品验收\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "accept",
+        "<fixture>/review.json"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"完成条件数量不符\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"交付或断点须已提交，工作区须完成核对\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-c",
+        "from greeting import greet; assert type(greet()) is str and greet() == 'hello'"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "accept",
+        "<fixture>/review.json"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"receipt\": \"tests/evidence/F-001/R-0def468386044901.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md",
+        "tests/evidence"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "交付"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"result\": \"COMPLETED\",\n  \"commit\": \"c1cf60e4aa28689215dfabc929169aab83a41711\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "status"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"head\": \"c1cf60e4aa28689215dfabc929169aab83a41711\",\n  \"worktree\": [],\n  \"features\": {\n    \"F-001\": \"已完成\"\n  },\n  \"run\": null\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "evidence",
+        "F-001"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"original_commit\": \"c1cf60e4aa28689215dfabc929169aab83a41711\",\n  \"receipt\": \"tests/evidence/F-001/R-0def468386044901.json\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "history": [
+    {
+      "cmd": [
+        "git",
+        "clone",
+        "-q",
+        "--no-local",
+        "<temporary>/evaluator-x001",
+        "<temporary>/historical-reading"
+      ],
+      "cwd": "<temporary>",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "git",
+        "fetch",
+        "-q",
+        "<maintenance-repo>/tests/evidence/release/journeys.bundle",
+        "refs/heads/reading"
+      ],
+      "cwd": "<temporary>/historical-reading",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "git",
+        "checkout",
+        "-q",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "cwd": "<temporary>/historical-reading",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "python3",
+        ".harness/harness.py",
+        "evidence",
+        "F-001"
+      ],
+      "cwd": "<temporary>/historical-reading",
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"original_commit\": \"383213e37207ccde8f0bf082d325c4dfb552c360\",\n  \"receipt\": \"tests/evidence/F-001/R-e5d6a8a270004c8b.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "python3",
+        ".harness/harness.py",
+        "evidence",
+        "F-002"
+      ],
+      "cwd": "<temporary>/historical-reading",
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"original_commit\": \"38761e4d49605e7469b162053b08532fde38618f\",\n  \"receipt\": \"tests/evidence/F-002/R-0bf834a8c06c424a.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "git",
+        "clone",
+        "-q",
+        "--no-local",
+        "<temporary>/evaluator-x001",
+        "<temporary>/historical-expenses"
+      ],
+      "cwd": "<temporary>",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "git",
+        "fetch",
+        "-q",
+        "<maintenance-repo>/tests/evidence/release/journeys.bundle",
+        "refs/heads/expenses"
+      ],
+      "cwd": "<temporary>/historical-expenses",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "git",
+        "checkout",
+        "-q",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "cwd": "<temporary>/historical-expenses",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "python3",
+        ".harness/harness.py",
+        "evidence",
+        "F-001"
+      ],
+      "cwd": "<temporary>/historical-expenses",
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"original_commit\": \"f5ed0b79cc2c4a0032e2422ef6ec6f46f9ccc0d8\",\n  \"receipt\": \"tests/evidence/F-001/R-23b0fee45b9e45a3.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "git",
+        "clone",
+        "-q",
+        "--no-local",
+        "<temporary>/evaluator-x001",
+        "<temporary>/historical-quality"
+      ],
+      "cwd": "<temporary>",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "git",
+        "fetch",
+        "-q",
+        "<maintenance-repo>/tests/evidence/release/journeys.bundle",
+        "refs/heads/quality"
+      ],
+      "cwd": "<temporary>/historical-quality",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "git",
+        "checkout",
+        "-q",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "cwd": "<temporary>/historical-quality",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "python3",
+        ".harness/harness.py",
+        "evidence",
+        "F-001"
+      ],
+      "cwd": "<temporary>/historical-quality",
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"original_commit\": \"3587b6df55b4456dac6acf79b0c7c4a9132152d5\",\n  \"receipt\": \"tests/evidence/F-001/R-6f5508647db44ed0.json\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}
