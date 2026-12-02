@@ -1,0 +1,104 @@
+{
+  "sha": "a9ddd0249768902dcd46c20b64604caf45a36ef2",
+  "tree": "a503ac62e2d361e990fc455e1abb2af024c6343e",
+  "inputs": {
+    "01-release-protocol.md": "2356f273dedd0e0c4fa1d5c3ae2a8dce1faa7fb76d47b36a5be00ad53850f8ef",
+    "02-original-implementation-spec.md": "c8a3b5bc1be0480f589ff96f0cb9cf19f98f5392c99a1ae99f4d701d7001891e",
+    "03-original-comparison-evidence.zip": "57e8627433bcff2a4d4f447f6bdf6168b48a5aac5df9ef175c47448bbfbbb6d8"
+  },
+  "archive_manifest": "全部清单成员逐字节验证",
+  "spec_copies_equal": true,
+  "costs": {
+    "tracked": 34,
+    "groups": {
+      "runtime": {
+        "files": 8,
+        "bytes": 53546
+      },
+      "config": {
+        "files": 2,
+        "bytes": 376
+      },
+      "docs-templates": {
+        "files": 14,
+        "bytes": 25058
+      },
+      "test": {
+        "files": 1,
+        "bytes": 11248
+      },
+      "product-placeholder": {
+        "files": 1,
+        "bytes": 0
+      },
+      "archive": {
+        "files": 8,
+        "bytes": 183861
+      }
+    },
+    "core_lines": 1193,
+    "core_effective": 1045,
+    "agents_lines": 109,
+    "agents_bytes": 6327,
+    "cold_bytes": 7251,
+    "development_bytes": 1114,
+    "external_business_seconds": null,
+    "usage": null,
+    "user_manual_operations": null
+  },
+  "tests": [
+    {
+      "command": [
+        "python3",
+        ".harness/harness.py",
+        "verify",
+        "--harness-only"
+      ],
+      "code": 0,
+      "seconds": 23.758,
+      "output": "test_blank_and_staged_gates (test_harness.Project.test_blank_and_staged_gates) ... ok\ntest_dev_interruption_and_simulated_hook (test_harness.Project.test_dev_interruption_and_simulated_hook) ... ok\ntest_failed_stale_and_persistent_delivery (test_harness.Project.test_failed_stale_and_persistent_delivery) ... ok\ntest_frozen_requirement_and_log_loss (test_harness.Project.test_frozen_requirement_and_log_loss) ... ok\ntest_lock_dependencies_and_handoff (test_harness.Project.test_lock_dependencies_and_handoff) ... ok\ntest_platform_diagnostics (test_harness.Project.test_platform_diagnostics) ... ok\ntest_preserve_existing_hooks_and_zero_tests (test_harness.Project.test_preserve_existing_hooks_and_zero_tests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 23.664s\n\nOK\n{\n  \"name\": \"harness\",\n  \"status\": \"PASS\",\n  \"exit_code\": 0,\n  \"duration_ms\": 23701,\n  \"tests\": 7\n}\n"
+    },
+    {
+      "command": [
+        "python3",
+        ".harness/harness.py",
+        "verify",
+        "--harness-only"
+      ],
+      "code": 0,
+      "seconds": 21.604,
+      "output": "test_blank_and_staged_gates (test_harness.Project.test_blank_and_staged_gates) ... ok\ntest_dev_interruption_and_simulated_hook (test_harness.Project.test_dev_interruption_and_simulated_hook) ... ok\ntest_failed_stale_and_persistent_delivery (test_harness.Project.test_failed_stale_and_persistent_delivery) ... ok\ntest_frozen_requirement_and_log_loss (test_harness.Project.test_frozen_requirement_and_log_loss) ... ok\ntest_lock_dependencies_and_handoff (test_harness.Project.test_lock_dependencies_and_handoff) ... ok\ntest_platform_diagnostics (test_harness.Project.test_platform_diagnostics) ... ok\ntest_preserve_existing_hooks_and_zero_tests (test_harness.Project.test_preserve_existing_hooks_and_zero_tests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 21.519s\n\nOK\n{\n  \"name\": \"harness\",\n  \"status\": \"PASS\",\n  \"exit_code\": 0,\n  \"duration_ms\": 21550,\n  \"tests\": 7\n}\n"
+    },
+    {
+      "command": [
+        "python3",
+        ".harness/harness.py",
+        "verify",
+        "--harness-only"
+      ],
+      "code": 0,
+      "seconds": 22.104,
+      "output": "test_blank_and_staged_gates (test_harness.Project.test_blank_and_staged_gates) ... ok\ntest_dev_interruption_and_simulated_hook (test_harness.Project.test_dev_interruption_and_simulated_hook) ... ok\ntest_failed_stale_and_persistent_delivery (test_harness.Project.test_failed_stale_and_persistent_delivery) ... ok\ntest_frozen_requirement_and_log_loss (test_harness.Project.test_frozen_requirement_and_log_loss) ... ok\ntest_lock_dependencies_and_handoff (test_harness.Project.test_lock_dependencies_and_handoff) ... ok\ntest_platform_diagnostics (test_harness.Project.test_platform_diagnostics) ... ok\ntest_preserve_existing_hooks_and_zero_tests (test_harness.Project.test_preserve_existing_hooks_and_zero_tests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 22.020s\n\nOK\n{\n  \"name\": \"harness\",\n  \"status\": \"PASS\",\n  \"exit_code\": 0,\n  \"duration_ms\": 22051,\n  \"tests\": 7\n}\n"
+    }
+  ],
+  "history_replay": {
+    "candidate": "X",
+    "product_commit": "291ec91252bc041461c5b7ec24fd5e24b31efa2c",
+    "external_business_calls": 12,
+    "harness_check": {
+      "status": "PASS",
+      "documents": "PASS",
+      "product": "NOT_CONFIGURED"
+    },
+    "archive_lookup": true,
+    "clean": true
+  },
+  "criteria_before": {
+    "feature": "F-001",
+    "criteria": [
+      "实际运行 double(3) 得到整数 6"
+    ],
+    "area": "- [ ] 实际运行 double(3) 得到整数 6\n  - [ ] 实际运行 double(0) 输出文本 zero"
+  },
+  "regression_before": "仅对固定版本的解析结果做本次对照。旧版正式签发的历史观察见原始包。"
+}
