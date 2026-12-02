@@ -20,7 +20,7 @@ import evidence as ev
 def hooks():
     configured = git('config','--get','core.hooksPath',optional=True).decode().strip()
     enabled = configured == '.githooks' and all(os.access(Path('.githooks')/name,os.X_OK)
-                                                for name in ('pre-commit','post-commit'))
+                                                for name in ('pre-commit','post-commit','commit-msg'))
     return dict(path=configured or '默认 .git/hooks',enabled=enabled)
 
 
@@ -52,7 +52,9 @@ def start(a):
     need(key in fs and fs[key]['status'] in ('待开始','已阻塞'), '当前状态不能启动')
     need(all(fs[k]['status'] == '已完成' for k in fs[key]['deps']), '功能依赖未满足')
     need(not any(f['status'] == '进行中' for f in fs.values()), '存在进行中任务')
-    sid = a.session or rt.session()
+    sid = rt.identifier(a.session or rt.session())
+    if a.authorization:
+        rt.note(a.authorization)
     need(not a.authorization or a.independent, '核心授权任务必须独立验收')
     s = dict(run=rt.new_id(),feature=key,session=sid,builder=sid,pid=os.getppid(),base=head(),
              started=rt.now(),status='STARTING',plan=plan(view,fs,key,a.independent),
@@ -165,6 +167,11 @@ def finish(s,checkpoint=None):
         need(re.fullmatch(r'[\w./-]+',checkpoint) and not checkpoint.startswith('-'),'checkpoint 引用无效')
         ref = git('rev-parse','--verify',checkpoint+'^{commit}').decode().strip()
         need('未验证' in git('log','-1','--format=%s',ref).decode(),'checkpoint 须明确标记未验证')
+        need(ref != s['base'] and git('merge-base',s['base'],ref).decode().strip() == s['base'],
+             'checkpoint 须从本次 Run 的起点产生')
+        snapshot = documents(View(ref))
+        need(key in snapshot and snapshot[key]['status'] in ('进行中','已阻塞','已取消'),
+             'checkpoint 须包含本功能执行现场')
         changed = ev.changed(view,View(s['base']))
         need(all(p in (FEATURE,HANDOFF,'docs/progress.md') or p.startswith('docs/handoffs/') for p in changed),
              '任务改动应隔离至 checkpoint 分支')
@@ -178,7 +185,10 @@ def finish(s,checkpoint=None):
         need(origin == head() and s['run'] in f['result'] and ev.candidate(view,s) == s['verification']['fingerprint']
              and digest(view.plain(f['result'])) == s.get('receipt'),'实际提交不是本次通过的交付')
         status = 'COMPLETED'
-    rt.event(s,'run.finish',result=status,commit=head())
+    if checkpoint and rt.journal(s)[1]:
+        s['collection_gap'] = '原事件记录损坏；保留现场，仅保存未验证断点'
+    else:
+        rt.event(s,'run.finish',result=status,commit=head())
     s.update(status=status,final=head(),ended=rt.now())
     rt.save(s)
     rt.LOCK.unlink()
@@ -201,8 +211,11 @@ def recover(a,s):
         fs = documents(View())
         if fs[s['feature']]['status'] != '进行中':
             rt.atomic(FEATURE,change_record(s['feature'],[(r'^- 状态：(?:待开始|已阻塞)$',lambda m:'- 状态：进行中')]))
-    s.update(session=a.session or rt.session(),pid=os.getppid(),handoff=False,status='ACTIVE')
-    rt.event(s,'run.recover',previous_session=old,new_session=s['session'])
+    s.update(session=rt.identifier(a.session or rt.session()),pid=os.getppid(),handoff=False,status='ACTIVE')
+    if rt.journal(s)[1]:
+        s['collection_gap'] = '恢复时发现不完整日志；保存未验证断点后开始新的 Run'
+    else:
+        rt.event(s,'run.recover',previous_session=old,new_session=s['session'])
     rt.save(s)
     return dict(status='PASS',run=s['run'],session=s['session'])
 
@@ -211,7 +224,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='command',required=True)
     for name in ('setup','dev','check','test','build','finish','start','status','doctor','report','recover',
-                 'verify','accept','handoff','refreeze','clean','evidence','pre-commit','post-commit','codex-event'):
+                 'verify','accept','handoff','refreeze','clean','evidence','pre-commit','post-commit','commit-msg','codex-event'):
         cmd = sub.add_parser(name)
         if name in ('start','evidence'):
             cmd.add_argument('feature')
@@ -231,6 +244,8 @@ def parser():
             cmd.add_argument('--harness-only',action='store_true')
         if name == 'accept':
             cmd.add_argument('review')
+        if name == 'commit-msg':
+            cmd.add_argument('message')
         if name == 'report':
             cmd.add_argument('run',nargs='?')
         if name == 'refreeze':
@@ -247,6 +262,11 @@ def dispatch(a):
         return codex_event()
     if name == 'pre-commit':
         ev.precommit(s)
+    elif name == 'commit-msg':
+        if s:
+            status = documents(View('index'))[s['feature']]['status']
+            need(status == '已完成' or '未验证' in Path(a.message).read_text().splitlines()[0],
+                 '断点提交标题须明确标记「未验证」')
     elif name == 'post-commit':
         if s:
             rt.event(s,'git.commit',source='git',commit=head())
@@ -261,12 +281,13 @@ def dispatch(a):
     elif name == 'handoff':
         rt.owner(s)
         need(field(Path(HANDOFF).read_text(),'关联功能') == s['feature'],'交接需指向当前功能')
-        rt.event(s,'run.handoff')
+        if not rt.journal(s)[1]:
+            rt.event(s,'run.handoff')
         s['handoff'] = True
         rt.save(s)
     elif name == 'refreeze':
         rt.owner(s)
-        need(a.reason.strip(),'需要说明变化和授权')
+        rt.note(a.reason)
         basis = plan(View(),documents(View()),s['feature'],s['plan']['independent'])
         rt.event(s,'plan.refreeze',previous=digest(s['plan']),current=digest(basis),reason=a.reason)
         s['plan'] = basis

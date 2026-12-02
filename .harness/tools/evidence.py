@@ -107,14 +107,12 @@ def accept(s,path):
                    evaluation=review,artifacts=attachments)
     target = f'tests/evidence/{key}/{rid}.json'
     need(not git('ls-tree','HEAD','--',target),'历史证据不可改写')
-    text = change_record(key,[(r'^- 状态：进行中$',lambda m:'- 状态：已完成'),
-                              (r'^- \[ \] (?=\S)',lambda m:'- [x] '),
-                              (r'(?<=#### 验证结果\n)\s*[^\n]+(?:\n(?!###)[^\n]*)*\Z',lambda m:'\n'+target+'\n\n')])
+    text = change_record(key,[(r'^- 状态：进行中$',lambda m:'- 状态：已完成')],receipt=target)
     atomic(target,receipt)
     s['receipt'] = digest(Path(target).read_bytes())
     save(s)
-    atomic(FEATURE,text)
     event(s,'accept.saved',fingerprint=fp)
+    atomic(FEATURE,text)
     return target
 
 

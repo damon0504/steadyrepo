@@ -257,7 +257,7 @@ def fingerprint(view, basis):
     return digest([basis,entries])
 
 
-def change_record(key, edits):
+def change_record(key, edits, receipt=None):
     path = Path(FEATURE)
     raw = path.read_text()
     mask = visible(raw)
@@ -271,4 +271,19 @@ def change_record(key, edits):
         need(matches, f'{key} 缺少可更新字段')
         for hit in reversed(matches):
             body = body[:hit.start()]+replacement(hit)+body[hit.end():]
+    if receipt:
+        # Update only the two delivery sections, including when checkboxes already have ticks.
+        for title in ('完成条件','验证结果'):
+            mask = visible(body)
+            header = re.search(r'^#### '+title+r'$',mask,re.M)
+            need(header, f'缺少 {title}')
+            rest = re.search(r'^#{1,4} ',mask[header.end():],re.M)
+            stop_at = header.end()+rest.start() if rest else len(body)
+            content = body[header.end():stop_at]
+            if title == '完成条件':
+                for tick in reversed(list(re.finditer(r'^- \[ \] ',visible(content),re.M))):
+                    content = content[:tick.start()]+'- [x] '+content[tick.end():]
+            else:
+                content = '\n\n'+receipt+'\n\n'
+            body = body[:header.end()]+content+body[stop_at:]
     return raw[:m.end()]+body+raw[stop:]

@@ -167,7 +167,17 @@ def event(s, event_name, source='cli', **data):
         atomic(mark,dict(count=len(events)+1))
 
 
-SENSITIVE_PATTERN = re.compile(r'(?:password|passwd|secret|token|authorization|cookie|api[_-]?key|private[_-]?key)\s*["\x27]?\s*[:=]\s*["\x27]?\S+|bearer\s+\S+|-----BEGIN [A-Z ]*PRIVATE KEY|(?:sk-|gh[pousr]_|github_pat_|AKIA)[A-Za-z0-9_-]{8,}|https?://[^\s/]+:[^\s@]+@',re.I)
+SENSITIVE_PATTERN = re.compile(r'(?:password|passwd|secret|token|authorization|cookie|api[_-]?key|private[_-]?key)[ \t]*["\x27]?[ \t]*[:=][ \t]*["\x27]?\S+|bearer\s+\S+|-----BEGIN [A-Z ]*PRIVATE KEY|(?:sk-|gh[pousr]_|github_pat_|AKIA)[A-Za-z0-9_-]{8,}|https?://[^\s/]+:[^\s@]+@',re.I)
+
+
+def note(value):
+    need(isinstance(value,str) and 0 < len(value.strip()) <= 500 and not SENSITIVE_PATTERN.search(value),
+         '说明应为不含凭据的简短文字')
+
+
+def identifier(value):
+    need(re.fullmatch(r'[\w.:-]{1,128}',value) and not SENSITIVE_PATTERN.search(value),'会话标识无效')
+    return value
 
 
 def diagnostic(output):
@@ -187,9 +197,9 @@ def test_count(output):
     patterns = (r'Ran (\d+) tests?\b', r'\b(\d+) passed\b', r'(?:^|\n)[#ℹ ]*pass (\d+)\b',
                 r'\bTests:\s*(\d+) passed', r'^HARNESS_TESTS=(\d+)\s*$')
     counts = [int(n) for p in patterns for n in re.findall(p,output,re.M)]
-    skipped = re.search(r'OK \(skipped=(\d+)\)',output)
+    excluded = re.findall(r'(?:skipped|expected failures)=(\d+)',output)
     n = max(counts, default=0)
-    return max(0,n-int(skipped[1])) if skipped else n
+    return max(0,n-sum(map(int,excluded)))
 
 
 def execute(name,argv,s=None):
@@ -239,12 +249,16 @@ def execute(name,argv,s=None):
                     proc.kill()
             except ProcessLookupError:
                 pass
+            except PermissionError:
+                # Some desktop sandboxes permit signalling the direct child only.
+                proc.kill()
+                tail.extend(b'\nError: process group signalling denied; check descendants')
             proc.wait()
         if proc:
             proc.stdout.close()
     output = tail.decode(errors='replace')
     row = dict(name=name,status=status,exit_code=code,duration_ms=round(1000*(time.monotonic()-start)))
-    if name in ('test','harness') and status == 'PASS':
+    if name in ('test','harness') and (status == 'PASS' or code == 5 and 'NO TESTS RAN' in output):
         row['tests'] = test_count(output)
         if not row['tests']:
             row.update(status='SKIPPED',summary=['未检测到已执行的有效测试'])

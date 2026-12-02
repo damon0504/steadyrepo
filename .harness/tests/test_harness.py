@@ -1,0 +1,258 @@
+"""Real CLI/Git acceptance in disposable blank projects, no dependency installation."""
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import time
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+CLI = [sys.executable,'.harness/harness.py']
+GIT = ['git','-c','user.name=Harness Test','-c','user.email=test@example.invalid']
+FEATURE = 'docs/feature-list.md'
+CONFIG = '.harness/config.json'
+RECORD = """
+### F-001 | 读取问候语
+
+- 状态：待开始
+- 依赖：无
+- 关联：docs/requirements/greeting.md
+
+#### 功能描述
+
+返回约定的问候语。代码示例保留原文。
+
+```text
+### F-999 | 围栏示例
+- 状态：进行中
+```
+
+#### 完成条件
+
+- [ ] 返回 hello
+
+#### 验证结果
+
+未验证
+"""
+TEST = """import unittest
+from greeting import greet
+class Greeting(unittest.TestCase):
+    def test_greeting(self):
+        self.assertEqual(greet(), 'hello')
+"""
+
+
+class Project(unittest.TestCase):
+    def setUp(self):
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name)/'project'
+        self.path.mkdir()
+        for name in ('AGENTS.md','README.md','.gitignore'):
+            shutil.copy2(ROOT/name,self.path/name)
+        for name in ('.harness','.githooks','docs','tests/acceptance'):
+            shutil.copytree(ROOT/name,self.path/name,ignore=shutil.ignore_patterns('runtime','__pycache__'))
+        # A downstream project may already have features, decisions and product commands.
+        for name,heading in ((FEATURE,'功能列表'),('docs/decision.md','决策列表')):
+            self.write(name,self.read(name).split('\n## '+heading+'\n')[0]+'\n## '+heading+'\n\n暂无记录。\n')
+        self.write('docs/session-handoff.md','# 会话交接\n- 交接时间：2026-01-01 00:00\n- 关联功能：无\n')
+        cfg = json.loads(self.read(CONFIG))
+        cfg.update(commands=dict.fromkeys(('setup','dev','check','test','build','health')),
+                   verify={'required':['test']},diagnostics={'required_env':[]},
+                   runtime={'retention_days':30,'max_run_bytes':10485760})
+        self.write(CONFIG,json.dumps(cfg))
+        self.env = dict(os.environ,HARNESS_SESSION='builder',GIT_CONFIG_NOSYSTEM='1',
+                        GIT_CONFIG_GLOBAL=os.devnull)
+        # The suite may itself be launched from a Git hook or another project.
+        for name in ('GIT_DIR','GIT_INDEX_FILE','GIT_WORK_TREE','GIT_PREFIX'):
+            self.env.pop(name,None)
+        self.git('init','-q')
+        self.cli('setup')
+        self.git('add','.')
+        self.git('commit','-qm','空白模板')
+
+    def command(self,args,code=0,**kw):
+        p = subprocess.run(args,cwd=self.path,env=self.env,text=True,capture_output=True,timeout=60,**kw)
+        self.assertEqual(p.returncode,code,(args,p.stdout,p.stderr))
+        return p.stdout
+
+    def git(self,*args,code=0):
+        return self.command([*GIT,*args],code)
+
+    def cli(self,*args,code=0):
+        return self.command([*CLI,*args],code)
+
+    def read(self,name):
+        return (self.path/name).read_text()
+
+    def write(self,name,value):
+        (self.path/name).parent.mkdir(parents=True,exist_ok=True)
+        (self.path/name).write_text(value)
+
+    def register(self):
+        cfg = json.loads(self.read(CONFIG))
+        cfg['commands']['test'] = [sys.executable,'-m','unittest','discover','-s','tests','-v']
+        self.write(CONFIG,json.dumps(cfg))
+        self.write('docs/requirements/greeting.md','# 返回约定值\n```\nhello\n```\n')
+        self.write(FEATURE,self.read(FEATURE)+RECORD)
+        self.git('add','.')
+        self.git('commit','-qm','登记需求')
+
+    def start(self):
+        self.register()
+        self.rid = json.loads(self.cli('start','F-001','--independent'))['run']
+
+    def implement(self,greeting='hello'):
+        self.write('greeting.py',f'def greet():\n    return {greeting!r}\n')
+        self.write('tests/test_greeting.py',TEST)
+        self.git('add','.')
+
+    def verify(self):
+        output = self.cli('verify')
+        return json.loads(output[output.index('{\n  "status"'):])
+
+    def review(self,v,**changes):
+        raw = {k:v[k] for k in ('run','plan_digest','fingerprint')}
+        raw.update(evaluator='fixture-reviewer',independent=True,environment='临时测试仓库',
+                   limitations='结构验证，评估输入为模拟',criteria=[dict(id='AC-1',status='PASS',
+                   operation='调用 greet()',observation='返回 hello',evidence='test_greeting')])
+        raw.update(changes)
+        path = self.path.parent/'review.json'
+        path.write_text(json.dumps(raw))
+        return str(path)
+
+    def test_blank_and_staged_gates(self):
+        self.cli('setup')
+        self.cli('test',code=3)
+        self.assertIn('NOT_CONFIGURED',self.cli('doctor'))
+        self.write('docs/requirements/greeting.md','# 示例')
+        self.write(FEATURE,self.read(FEATURE)+RECORD.replace('待开始','坏状态'))
+        self.git('add','.')
+        self.write(FEATURE,self.read(FEATURE).replace('坏状态','待开始'))
+        self.git('commit','-qm','无效候选',code=1)
+        self.git('add',FEATURE)
+        self.git('commit','-qm','合法候选')
+        self.write('AGENTS.md',self.read('AGENTS.md')+'\n未经授权修改\n')
+        self.git('add','AGENTS.md')
+        self.git('commit','-qm','未经授权',code=1)
+
+    def test_lock_dependencies_and_handoff(self):
+        self.register()
+        self.write('original.txt','用户改动')
+        self.cli('start','F-001',code=5)
+        self.assertEqual(self.read('original.txt'),'用户改动')
+        self.git('add','original.txt')
+        self.git('commit','-qm','保存已有工作')
+        commands = [subprocess.Popen(CLI+['start','F-001'],cwd=self.path,env=self.env,
+                    stdout=subprocess.PIPE,stderr=subprocess.PIPE) for _ in range(2)]
+        for proc in commands:
+            proc.communicate(timeout=15)
+        self.assertEqual(sorted(p.returncode for p in commands),[0,5])
+        self.env['HARNESS_SESSION']='other'
+        self.cli('recover','--apply',code=5)
+        self.cli('finish',code=5)
+        self.env['HARNESS_SESSION']='builder'
+        name='docs/session-handoff.md'
+        self.write(name,self.read(name).replace('关联功能：无','关联功能：F-001'))
+        self.cli('handoff')
+        self.env['HARNESS_SESSION']='other'
+        self.cli('recover','--apply')
+        self.assertEqual(json.loads(self.cli('status'))['run']['session'],'other')
+
+    def test_failed_stale_and_persistent_delivery(self):
+        self.start()
+        self.implement('wrong')
+        self.cli('verify',code=1)
+        self.assertIn('AssertionError',self.cli('report'))
+        self.implement()
+        v = self.verify()
+        self.cli('accept',self.review(v,independent=False),code=5)
+        self.cli('accept',self.review(v,criteria=[]),code=5)
+        self.write('greeting.py',self.read('greeting.py')+'\n')
+        self.git('add','greeting.py')
+        self.cli('accept',self.review(v),code=5)
+        fresh=self.verify()
+        self.cli('accept',self.review(v),code=5)
+        art = f'tests/evidence/F-001/{self.rid}/observed.txt'
+        self.cli('accept',self.review(fresh,artifacts=[art]),code=5)
+        self.write(art,'hello')
+        self.cli('accept',self.review(fresh,artifacts=[art],draft='private draft'))
+        receipt=f'tests/evidence/F-001/{self.rid}.json'
+        self.assertNotIn('private draft',self.read(receipt))
+        self.git('add','.')
+        self.write(art,'changed')
+        self.cli('check',code=5)
+        self.write(art,'hello')
+        self.git('commit','-qm','交付')
+        self.cli('finish')
+        self.assertIsNone(json.loads(self.cli('status'))['run'])
+        origin=self.git('rev-parse','HEAD').strip()
+        self.write('next.txt','next')
+        self.git('add','next.txt')
+        self.git('commit','-qm','后续工作')
+        clone = self.path.parent/'clone'
+        self.git('clone','-q','.',str(clone))
+        self.path=clone
+        self.assertEqual(json.loads(self.cli('evidence','F-001'))['original_commit'],origin)
+
+    def test_frozen_requirement_and_log_loss(self):
+        self.start()
+        self.implement()
+        self.write('docs/requirements/greeting.md','# 返回约定值\n```\ngoodbye\n```\n')
+        self.git('add','.')
+        self.cli('verify',code=5)
+        path=f'.harness/runtime/runs/{self.rid}/events.jsonl'
+        with (self.path/path).open('ab') as f:
+            f.write(b'{')
+        self.cli('test',code=5)
+        self.assertTrue(self.read(path).endswith('{'))
+        self.assertIn('损坏',self.cli('report'))
+        (self.path/path).unlink()
+        self.cli('test',code=5)
+        self.assertIn('日志缺失',self.cli('report'))
+
+    def test_dev_interruption_and_simulated_hook(self):
+        self.register()
+        cfg=json.loads(self.read(CONFIG))
+        cfg['commands']['dev']=[sys.executable,'-u','-c','import time; print("ready",flush=True); time.sleep(50)']
+        self.write(CONFIG,json.dumps(cfg))
+        self.git('add',CONFIG)
+        self.git('commit','-qm','配置开发命令')
+        self.cli('start','F-001')
+        proc=subprocess.Popen(CLI+['dev'],cwd=self.path,env=self.env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        try:
+            self.assertEqual(proc.stdout.readline(),b'ready\n')
+            proc.terminate()
+            streams = proc.communicate(timeout=5)
+            self.assertEqual(proc.returncode,130,streams)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+        for sid in ('other','builder'):
+            self.command(CLI+['codex-event'],input=json.dumps(dict(hook_event_name='Stop',cwd=str(self.path),session_id=sid)))
+        r=json.loads(self.cli('report'))
+        self.assertEqual(sum(e['source']=='codex' for e in r['events']),1)
+        self.assertTrue(any(e.get('status')=='INTERRUPTED' for e in r['events']))
+        self.assertEqual(r['status'],'ACTIVE')
+
+    def test_preserve_existing_hooks_and_zero_tests(self):
+        self.git('config','core.hooksPath','existing')
+        self.cli('setup',code=5)
+        self.assertEqual(self.git('config','core.hooksPath').strip(),'existing')
+        self.cli('doctor',code=5)
+        cfg=json.loads(self.read(CONFIG))
+        cfg['commands']['test']=[sys.executable,'-m','unittest','discover','-s','tests']
+        self.write(CONFIG,json.dumps(cfg))
+        self.cli('test',code=4)
+        self.write('tests/test_expected.py',"import unittest\nclass Pending(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_pending(self): self.fail('unfinished')\n")
+        self.cli('test',code=4)
+
+
+if __name__ == '__main__':
+    unittest.main()
