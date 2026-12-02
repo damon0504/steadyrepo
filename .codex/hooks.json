@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=$(git rev-parse --show-toplevel) && exec python3 \"$root/.harness/harness.py\" codex-event",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=$(git rev-parse --show-toplevel) && exec python3 \"$root/.harness/harness.py\" codex-event",
+            "timeout": 5
+          }
+        ],
+        "matcher": "Bash|apply_patch"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=$(git rev-parse --show-toplevel) && exec python3 \"$root/.harness/harness.py\" codex-event",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

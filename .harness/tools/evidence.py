@@ -1,0 +1,200 @@
+"""Candidate verification and immutable, portable delivery receipts."""
+import ast
+import json
+from pathlib import Path
+import re
+import sys
+
+from repository import (CONFIG, FEATURE, HANDOFF, PROGRESS, Problem, View, change_record,
+                        config, digest, documents, fingerprint, git, head, need, plan, records, DECISION)
+from runtime import SENSITIVE_PATTERN, atomic, event, execute, folder, journal, now, owner, safe, save
+
+
+def quality(path):
+    return path in ('AGENTS.md','docs/clean-state.md') or path.startswith(('.harness/','.githooks/','.codex/')) and path != CONFIG
+
+
+def changed(view, old):
+    return {p for p in view.files.keys() | old.files.keys()
+            if p not in view.files or p not in old.files or view.files[p][0] != old.files[p][0]
+            or (view.files[p][1] != old.files[p][1] and view.read(p) != old.read(p))}
+
+
+def candidate(view,s):
+    fs = documents(view)
+    key = s['feature']
+    basis = plan(view,fs,key,s['plan']['independent'])
+    need(basis == s['plan'], '冻结依据变化，须核对授权并重新冻结')
+    return fingerprint(view,basis)
+
+
+def verify(s, harness_only=False):
+    view = View()
+    fs = audit(view)
+    cfg = config(view)
+    harness = [sys.executable,'-m','unittest','discover','-s','.harness/tests','-v']
+    if harness_only:
+        return execute('harness',harness,s)
+    if s:
+        owner(s)
+        s.pop('verification',None)
+        save(s)
+        need(fs[s['feature']]['status'] == '进行中','验证需要进行中的功能')
+        fp = candidate(view,s)
+        need(candidate(View('index'),s) == fp, '请明确暂存待验证的候选内容')
+        core = any(quality(p) for p in changed(View('index'),View(s['base'])))
+        need(not core or s['plan']['independent'] and s.get('authorization'), '核心变更需要独立任务、授权依据与独立验收')
+    else:
+        fp,core = None,False
+    rows = [dict(name='documents',status='PASS',exit_code=0)]
+    if core or not s:
+        rows.append(execute('harness',harness,s))
+    required = cfg['verify']['required']
+    for name in ('check','test','build'):
+        if name in required or cfg['commands'][name]:
+            rows.append(execute(name,cfg['commands'][name],s))
+    status = next((r['status'] for r in rows if r['status'] != 'PASS'),'PASS')
+    if s:
+        need(candidate(View(),s) == fp == candidate(View('index'),s), '验证期间候选发生变化')
+        s['verification'] = dict(fingerprint=fp,checks=rows,status=status,time=now())
+        save(s)
+        event(s,'verify.finished',status=status,fingerprint=fp)
+    return dict(status=status,checks=rows,run=s['run'] if s else None,fingerprint=fp,
+                plan_digest=digest(s['plan']) if s else None,feature='待产品验收' if s else '未进行功能验收')
+
+
+def reviewed(raw, key, rid, basis, view):
+    out = {k:raw[k] for k in ('evaluator','independent','environment','limitations')}
+    for k in ('evaluator','environment','limitations'):
+        need(isinstance(out[k],str) and 0 < len(out[k].strip()) <= 2000, f'验收字段无效 {k}')
+    need(type(out['independent']) is bool and (not basis['independent'] or out['independent']), '缺少独立验收')
+    rows = []
+    for i,c in enumerate(raw['criteria'],1):
+        r = {k:c[k] for k in ('id','operation','observation','status','evidence')}
+        need(r['id'] == f'AC-{i}' and r['status'] == 'PASS' and all(
+            isinstance(v,str) and 0 < len(v.strip()) <= 2000 for v in r.values()), '逐项验收缺失或未通过')
+        rows.append(r)
+    need(len(rows) == len(basis['criteria']), '完成条件数量不符')
+    out['criteria'] = rows
+    artifacts = {}
+    prefix = f'tests/evidence/{key}/{rid}/'
+    for p in raw.get('artifacts',[]):
+        need(p.startswith(prefix), '附件应位于本次 Run 的证据目录')
+        data = view.plain(p)
+        need(0 < len(data) <= 1048576 and not SENSITIVE_PATTERN.search(data.decode()), '附件为空、超限或包含敏感内容；请提供脱敏文本')
+        artifacts[p] = digest(data)
+    for r in rows:
+        for p in re.findall(r'tests/evidence/[^\s`，。]+',r['evidence']):
+            need(p in artifacts,'引用的验收附件未登记')
+    need(not SENSITIVE_PATTERN.search(json.dumps(out,ensure_ascii=False)), '验收包含敏感字段内容')
+    return out,artifacts
+
+
+def accept(s,path):
+    owner(s)
+    v = s.get('verification',{})
+    fp = candidate(View(),s)
+    need(v.get('status') == 'PASS' and fp == v.get('fingerprint') == candidate(View('index'),s), '缺少当前候选通过的机器验证')
+    need(not journal(s)[1], '运行证据存在缺口')
+    key,rid = s['feature'],s['run']
+    raw = json.loads(Path(path).read_text())
+    need(raw.get('run') == rid and raw.get('fingerprint') == fp and raw.get('plan_digest') == digest(s['plan']),
+         '评估未绑定本次 Run、计划及候选')
+    review,attachments = reviewed(raw,key,rid,s['plan'],View())
+    need(not review['independent'] or review['evaluator'] != s['builder'],'独立验收者与 Builder 相同')
+    receipt = dict(schema=1,feature=key,run=rid,verified_at=v['time'],fingerprint=fp,
+                   plan_digest=digest(s['plan']),independent=s['plan']['independent'],checks=v['checks'],
+                   evaluation=review,artifacts=attachments)
+    target = f'tests/evidence/{key}/{rid}.json'
+    need(not git('ls-tree','HEAD','--',target),'历史证据不可改写')
+    text = change_record(key,[(r'^- 状态：进行中$',lambda m:'- 状态：已完成'),
+                              (r'^- \[ \] (?=\S)',lambda m:'- [x] '),
+                              (r'(?<=#### 验证结果\n)\s*[^\n]+(?:\n(?!###)[^\n]*)*\Z',lambda m:'\n'+target+'\n\n')])
+    atomic(target,receipt)
+    s['receipt'] = digest(Path(target).read_bytes())
+    save(s)
+    atomic(FEATURE,text)
+    event(s,'accept.saved',fingerprint=fp)
+    return target
+
+
+def history(path):
+    return git('log','-1','--format=%H','--diff-filter=A','HEAD','--',path,optional=True).decode().strip() if head() else ''
+
+
+def check_receipt(view,fs,key,s=None):
+    path = fs[key]['result'].strip()
+    m = re.fullmatch('tests/evidence/'+key+r'/(R-[a-f0-9]{16})\.json',path)
+    need(m, f'{key} 缺少验收证据引用')
+    body = view.plain(path)
+    receipt = json.loads(body)
+    rid = m[1]
+    need(receipt['schema'] == 1 and receipt['feature'] == key and receipt['run'] == rid, '验收证据身份错误')
+    origin = history(path)
+    source = View(origin) if origin else view
+    if origin:
+        need(source.plain(path) == body,'历史证据被更改')
+        original = documents(source)
+        need(original[key]['result'] == path and original[key]['status'] == '已完成','历史版本未交付')
+    else:
+        need(s and s.get('receipt') == digest(body) and s['run'] == rid and s['feature'] == key, '新证据未经当前 Run 验收')
+        original = fs
+    basis = plan(source,original,key,receipt['independent'])
+    need(digest(basis) == receipt['plan_digest'] and fingerprint(source,basis) == receipt['fingerprint'],'候选或验收依据与证据不符')
+    need(original[key]['criteria_text'] == fs[key]['criteria_text'] and original[key]['scope'] == fs[key]['scope'],
+         '已完成功能范围变化，请建立关联变更任务')
+    checks = receipt['checks']
+    passed = {c['name'] for c in checks if c['status'] == 'PASS' and c['exit_code'] == 0}
+    need({'documents',*basis['required']} <= passed and len(passed) == len(checks), '机器检查记录不完整')
+    review,attachments = reviewed(dict(receipt['evaluation'],artifacts=list(receipt['artifacts'])),key,rid,basis,source)
+    need(review == receipt['evaluation'] and attachments == receipt['artifacts'], '原始验收附件或评估不一致')
+    for p,h in attachments.items():
+        need(digest(view.plain(p)) == h,'验收附件被更改')
+    return origin
+
+
+def audit(view,s=None):
+    from runtime import current
+    fs = documents(view)
+    s = s if s is not None else current()
+    for key,f in fs.items():
+        if f['status'] == '已完成':
+            check_receipt(view,fs,key,s)
+    return fs
+
+
+def precommit(s):
+    view = View('index')
+    fs = audit(view,s)
+    if head():
+        old = View(head())
+        for path,kind in ((FEATURE,'F'),(DECISION,'D')):
+            if path in old.files:
+                need(records(old.text(path),kind).keys() <= records(view.text(path),kind).keys(), '历史记录不得删除')
+        paths = changed(view,old)
+        if FEATURE in old.files:
+            for k,f in documents(old).items():
+                if f['status'] in ('已完成','已取消'):
+                    need(fs[k]['status'] == f['status'] and fs[k]['result'] == f['result'],'已结束记录不得回退或换证')
+        if any(quality(p) for p in paths):
+            need(s and s['plan']['independent'] and s.get('authorization'),
+                 '既有核心机制变更需要有授权的独立 Run')
+        if s:
+            key = s['feature']
+            if fs[key]['status'] == '已完成':
+                need(candidate(view,s) == s['verification']['fingerprint'],'暂存候选失效')
+            if any(quality(p) for p in paths):
+                need(s['plan']['independent'] and s.get('authorization'),'质量机制变更需要授权及独立任务')
+    else:
+        paths = view.files
+    for path in paths:
+        if path not in view.files:
+            continue
+        name = Path(path).name.lower()
+        need(name not in ('.env','id_rsa','id_ed25519') and not (name.startswith('.env.') and name != '.env.example')
+             and not name.endswith(('.p12','.key','.pem')) and not path.startswith('.harness/runtime/'),'暂存了敏感文件或运行记录')
+        data = view.read(path)
+        if b'\0' not in data:
+            need(not SENSITIVE_PATTERN.search(data.decode(errors='replace')), '暂存内容可能包含敏感信息 '+path)
+        if path.endswith('.py'):
+            ast.parse(data,filename=path)
