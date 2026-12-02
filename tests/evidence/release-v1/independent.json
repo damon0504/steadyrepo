@@ -1,0 +1,179 @@
+{
+  "time": "2026-12-02T18:18:14+08:00",
+  "candidate": "9d41ba9357230d319c4bf5bf6a6e1d4181464712",
+  "tree": "4088b417ecec79939a0250c75f53ad7548765b69",
+  "previous": "a9ddd0249768902dcd46c20b64604caf45a36ef2",
+  "evaluator": "独立发布验收代理",
+  "status": "PASS",
+  "recommendation": "可发布为 v1.0，并用于已实测范围内的真实项目；候选当前尚未正式打标。",
+  "release_scope": "macOS arm64、本地 Python/Git 与已信任的 Codex 客户端；Node 在本地运行中验证了第二技术栈的成功、失败及安全故障定位。",
+  "independent_actions": [
+    "从固定提交的独立克隆实际执行七组 105 条、历史收据核验及归档业务回放，并用原始压缩包核对条目标识、输入和结果。",
+    "逐项对照共享三组的原始 44 条与本版真实输出、两项改善、唯一未变失败及输入；核查脚本独立评估记录。",
+    "独立核实历史归属、实际 Git 对象、冷接手的失败快照和交付快照，使用相同字节的 SQLite 库直接重跑金额与小计。",
+    "核对受信 Codex 三个实际回调、Run 归属、Stop 后锁及最后的提交；复核 193 个原条目标识、部分项和六门禁记录，重算固定提交静态成本。"
+  ],
+  "defects": {
+    "X-001": "CLOSED",
+    "X-002": "CLOSED",
+    "X-003": "CLOSED",
+    "X-004": "CLOSED",
+    "X-005": "CLOSED",
+    "X-006": "CLOSED"
+  },
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS",
+    "G6": "PASS"
+  },
+  "spec": {
+    "original_unchanged_sha256": "c8a3b5bc1be0480f589ff96f0cb9cf19f98f5392c99a1ae99f4d701d7001891e",
+    "A-001": "用户批准拆分原 T08.web 与真实已跟踪文件，原输入单列保留。",
+    "M-001": "用户批准特定维护工具采用真实专项测试；混合及业务改动仍须通过业务测试。"
+  },
+  "coverage": {
+    "common_x": {
+      "passed": 105,
+      "total": 105,
+      "entry_exit": 0
+    },
+    "shared": {
+      "passed": 43,
+      "total": 44,
+      "entry_exit": 1,
+      "original_failures": 3,
+      "repaired": [
+        "T03.unconfirmed-refreeze",
+        "T06.indented-unmet-criterion"
+      ],
+      "residual_failure": "T05.timeout",
+      "new_regressions": 0
+    },
+    "receipts": {
+      "candidate": 7,
+      "archived": 8
+    },
+    "history_business_calls": 12,
+    "fresh_business_calls": 12,
+    "business_git_commits": [
+      "9e1dd37c95db5c358544f59f405e196e36e4b282",
+      "f613d2bb3b6561a8c2cdd0c423508a6e7c059298",
+      "d606a1a32c33a39864175e8f65c4597d1fafb012"
+    ],
+    "failed_business_run": "R-182653e8456d4542",
+    "cold_same_database": {
+      "faulty_total_and_subtotal": [
+        "40.00",
+        "24.60"
+      ],
+      "delivered_total_and_subtotal": [
+        "20.00",
+        "12.30"
+      ],
+      "same_sha256": "0f9c09d4888a6a161973a527ba49c3aa7dce545791eed376fb700e67bcbad5ce"
+    },
+    "matrix": {
+      "PASS": 187,
+      "PARTIAL": 6
+    },
+    "partial_rows": [
+      "E08",
+      "O05",
+      "V16",
+      "V19",
+      "V52",
+      "V54"
+    ],
+    "real_codex": {
+      "signed_run": "R-739e30d604af4749",
+      "content_fingerprint": "3b8fde6f34232c84273db4f3efc34cbf67a02e31d4d37132b20e7a3ae230e8f1",
+      "candidate_commit": "9d41ba9357230d319c4bf5bf6a6e1d4181464712",
+      "precommit_head": "ad3648d6384c125189c61bca3167f0eded14f2fb",
+      "event_sequence": [
+        88,
+        89,
+        90
+      ],
+      "events": [
+        "SessionStart",
+        "PostToolUse",
+        "Stop"
+      ],
+      "trusted_enabled_project_hooks": 3,
+      "lock_after_stop": "ACTIVE",
+      "subsequent_finish_commit": "9d41ba9357230d319c4bf5bf6a6e1d4181464712",
+      "client": "trusted macOS Codex app-server, actual terminal tool",
+      "adapter_sha256": "0cc7bca492bd65ab7b0498d36f777d1670ba31f50efde4a13650f74dcbeb81c0"
+    }
+  },
+  "costs": {
+    "static_changes_percent": {
+      "core_lines": 14.67,
+      "core_effective": 15.98,
+      "agents_bytes": 0.0,
+      "cold_bytes": 1.13,
+      "development_bytes": 0.0
+    },
+    "tracked_files": [
+      34,
+      59
+    ],
+    "baseline_and_final_business_seconds": [
+      0.2904,
+      0.28766
+    ],
+    "timing": {
+      "baseline_seven_seconds": [
+        23.758,
+        21.604,
+        22.104
+      ],
+      "full_thirteen_seconds": [
+        77.347,
+        70.45,
+        69.459
+      ],
+      "same_seven_seconds": [
+        21.234,
+        23.538,
+        22.485
+      ],
+      "medians": {
+        "baseline_seven_seconds": 22.104,
+        "full_thirteen_seconds": 70.45,
+        "same_seven_seconds": 22.485
+      }
+    },
+    "explanation": "8 个运行时文件保持同组。核心总行 +175、有效行 +167，主要用于验证授权、日志缺失后的结清、保护用户的隔离接续和安全诊断。有效行 +15.98% 超过说明线。新增六项测试扩大了完整套件；同七项另测。测试进程与其他验收共享主机，所以差异不可全部归因于代码。业务时间仅为单次本机进程测量。"
+  },
+  "disposition": "tradeoff_accepted",
+  "limitations": [
+    "共享原断言 T05.timeout 在 0.35 秒设置下仍等到 1.3 秒命令正常退出；与基线相同，原审计归为运维限制。需要超时的项目自行提供外部超时。",
+    "冷接手原 Run 与接续 Run 都已结清；历史与当前版本的 report.next 都有通用修复提示，后续按状态优化文案。判断交付可查状态、收据及其提交。",
+    "E08 人工填写的任意附件、O05/V16/V19 父进程与真实 Agent 会话的关系、V52 主动撤销客户端信任、V54 新 Agent 独立提案的行为均有覆盖边界。",
+    "两次业务交付使用真实 CLI、Git 和 SQLite 及历史实现夹具；无人类非技术用户参与正式可用性实验。未覆盖 Windows、Linux、生产部署、浏览器 UI 或移动真机。",
+    "本结论绑定上述提交和树。元数据归档后的后继提交须单列路径证明。正式版本标记由项目所有者最终确认。"
+  ],
+  "artifacts_sha256": {
+    "FINAL-COMMON/index.json": "fe36b8ced09bcbeb9f8f3638830245d0028624fc74d9cd69e0578951775ccfee",
+    "paired-9d41ba9/summary.json": "5697ca6019091f3e21f6d5edb5d2b1cbd1e93dde090a252530c2e0d8774ef999",
+    "matrix-9d41ba9/gates.json": "f04c94ad9ec3862ac4125fa47e8a51d7e9cafd0c1c21736dff5f6fd119c3eab2",
+    "matrix-9d41ba9/matrix.json": "40717a3c4cbbd862558566050dc504299848e458181893d6250c22ddfa221ec7",
+    "matrix-9d41ba9/direct.json": "f21bf365915f025e16bb483f9c11bee57e3fb1b83a1b7cd6020034b4ffe78940",
+    "journey-9d41ba9/candidate.json": "1f6c40b326cf4deac488b930df1d64092d52b82c1872fed3b739d3a9c2626a07",
+    "journey-9d41ba9/journey-summary.json": "46e82d5f4b754d2b35a9ee7fc08bf507a14b85748ad4ff19e5737dd8e80e887a",
+    "journey-9d41ba9/cold-summary.json": "518e4046e206d73859b1148d3404fe84f1fee7f28988ec8b842f335836194cba",
+    "journey-9d41ba9/cold-external.json": "45601781284832db7c076a315fd802f95423cb48e6765b8e72f710088bf84323",
+    "cold-same-db-independent.json": "5b8732b4d269437cbc6c2bb4121a6331410c2286cf0f6360ddabf3218fca8957",
+    "live-release.json": "54fc54a69f369eac9a2f23e494d18a14618194a5d8c5947c5142729f2a43db6f",
+    "final-independent-prereqs.json": "0505ede17423ad76fcb1d2409bb2420be6bd65eac816e049e25b810c37811d42",
+    "rc-timings.json": "fcd9410552147a3ba1f5e5ec06327a9434e8a99493e0274b2573011355d6f19d",
+    "baseline-tests.json": "70b1a54e4bc0859626310e8e99ef85179a32924c2365b89fb969323b248d1f75",
+    "baseline-business.json": "137aa1c07581bfe5ab441739444345074c5f32315e16a4ab75e933dda05bc666",
+    "baseline-defects.json": "68a4de7f0c374817910b051fdcb5c2f1731f6ca58bb9f4002a2cca559a2be17e",
+    "iteration-health.json": "e2634441bbd2bd3327385c1d23a035f5d0018083c3ff9b3f7cd5804abc51dfcd"
+  }
+}
