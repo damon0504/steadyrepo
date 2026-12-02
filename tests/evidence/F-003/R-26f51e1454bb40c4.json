@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "feature": "F-003",
+  "run": "R-26f51e1454bb40c4",
+  "verified_at": "2026-12-02T17:37:40.460+08:00",
+  "fingerprint": "044170cdb30ad6afe87d942d73da2ec99b75b55454d23e37f8a7773eaf9f1bba",
+  "plan_digest": "5d406b8c044adae7166bde37361b1ec8a54b61d81d32c44ef9a4f0496bfbcbe2",
+  "independent": true,
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 51842,
+      "tests": 10
+    },
+    {
+      "name": "test",
+      "status": "SKIPPED",
+      "exit_code": null,
+      "scope_base": "b9a215a45d8dd73dd2d10458b476b5ac23a0bd71",
+      "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+    }
+  ],
+  "evaluation": {
+    "evaluator": "codex-independent-evaluator-x002",
+    "independent": true,
+    "environment": "macOS arm64，独立临时产品库、真实退出的启动进程、正常 Git Hooks 和带附件的已提交收据。",
+    "limitations": "断电情况由复制同一已提交现场及模拟丢失、尾损、日志容量不足代替。",
+    "criteria": [
+      {
+        "id": "AC-1",
+        "operation": "从同一真实交付提交构建四种日志现场，在原进程退出后用新会话执行 recover，两次 finish，再 start F-002。",
+        "observation": "完整、缺失、尾损、容量不足四组均成功接管，重复结清返回相同结果，工作锁释放，第二项正常启动。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-003/R-26f51e1454bb40c4/independent-checks.json"
+      },
+      {
+        "id": "AC-2",
+        "operation": "在进程仍活跃时请求接管，另以收据和附件缺失或改写、HEAD 已变等情形尝试结清；比较原日志字节和报告。",
+        "observation": "活锁和异常证据均拒绝，锁保留；三组不完整日志保留原现场并体现缺口，完整日志无缺口。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-003/R-26f51e1454bb40c4/independent-checks.json"
+      }
+    ]
+  },
+  "artifacts": {
+    "tests/evidence/F-003/R-26f51e1454bb40c4/independent-checks.json": "6afd0bba0d1fdc731bc164b39b20a061d3117e815b411d93f8efdb825ea26b40"
+  }
+}

@@ -1,0 +1,818 @@
+{
+  "steps": [
+    {
+      "case": "fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "init",
+        "-q"
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "setup"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "空白模板"
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "登记需求"
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md"
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "登记后续任务"
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "/usr/local/bin/python3",
+        "-u",
+        "-c",
+        "import subprocess,sys,json; result=subprocess.run(sys.argv[1:],text=True,capture_output=True);print(json.dumps([result.returncode,result.stdout]),flush=True);input()",
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "start",
+        "F-001",
+        "--independent"
+      ],
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "verify"
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "accept",
+        "<fixture>/review.json"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "带有正式收据与附件的交付"
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "ACTIVE",
+      "owner_process_alive": true,
+      "gaps": []
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "recover",
+        "--apply",
+        "--confirm-run",
+        "R-82d10586564249c6"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "原会话需主动 handoff；异常接管需核对原占用者已退出及 --confirm-run RunID"
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "需要当前 Run 的拥有会话，先查看 recover"
+    },
+    {
+      "case": "fixture",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "ACTIVE",
+      "owner_process_alive": false,
+      "gaps": []
+    },
+    {
+      "case": "wrong-version",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "recover",
+        "--apply",
+        "--confirm-run",
+        "R-82d10586564249c6"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-version",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "--allow-empty",
+        "-qm",
+        "后来的另一项提交"
+      ],
+      "expected": 0,
+      "rc": 0
+    },
+    {
+      "case": "wrong-version",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "实际提交不是本次通过的交付"
+    },
+    {
+      "case": "intact",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "recover",
+        "--apply",
+        "--confirm-run",
+        "R-82d10586564249c6"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "intact",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "intact",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "intact",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "intact",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "intact",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS",
+      "result": "COMPLETED",
+      "collection_gap": null,
+      "commit": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    {
+      "case": "intact",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS",
+      "result": "COMPLETED",
+      "collection_gap": null,
+      "commit": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    {
+      "case": "intact",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "COMPLETED",
+      "owner_process_alive": true,
+      "gaps": []
+    },
+    {
+      "case": "intact",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "start",
+        "F-002"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "missing",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "recover",
+        "--apply",
+        "--confirm-run",
+        "R-82d10586564249c6"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "missing",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "missing",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "missing",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "missing",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "missing",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS",
+      "result": "COMPLETED",
+      "collection_gap": "恢复或结清时的原事件缺口：整份事件日志缺失、生命周期记录不完整",
+      "commit": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    {
+      "case": "missing",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS",
+      "result": "COMPLETED",
+      "collection_gap": "恢复或结清时的原事件缺口：整份事件日志缺失、生命周期记录不完整",
+      "commit": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    {
+      "case": "missing",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "COMPLETED",
+      "owner_process_alive": true,
+      "gaps": [
+        "整份事件日志缺失",
+        "生命周期记录不完整",
+        "恢复或结清时的原事件缺口：整份事件日志缺失、生命周期记录不完整"
+      ]
+    },
+    {
+      "case": "missing",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "start",
+        "F-002"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "tail",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "recover",
+        "--apply",
+        "--confirm-run",
+        "R-82d10586564249c6"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "tail",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "tail",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "tail",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "tail",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "tail",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS",
+      "result": "COMPLETED",
+      "collection_gap": "恢复或结清时的原事件缺口：第 7 条损坏",
+      "commit": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    {
+      "case": "tail",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS",
+      "result": "COMPLETED",
+      "collection_gap": "恢复或结清时的原事件缺口：第 7 条损坏",
+      "commit": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    {
+      "case": "tail",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "COMPLETED",
+      "owner_process_alive": true,
+      "gaps": [
+        "第 7 条损坏",
+        "恢复或结清时的原事件缺口：第 7 条损坏"
+      ]
+    },
+    {
+      "case": "tail",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "start",
+        "F-002"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "capacity",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "recover",
+        "--apply",
+        "--confirm-run",
+        "R-82d10586564249c6"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "capacity",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "capacity",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "capacity",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "capacity",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "status": "BLOCKED",
+      "reason": "交付或断点须已提交，工作区须完成核对"
+    },
+    {
+      "case": "capacity",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS",
+      "result": "COMPLETED",
+      "collection_gap": "恢复或结清时的原事件缺口：事件容量超限",
+      "commit": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    {
+      "case": "capacity",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS",
+      "result": "COMPLETED",
+      "collection_gap": "恢复或结清时的原事件缺口：事件容量超限",
+      "commit": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    {
+      "case": "capacity",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "COMPLETED",
+      "owner_process_alive": true,
+      "gaps": [
+        "事件容量超限",
+        "恢复或结清时的原事件缺口：事件容量超限"
+      ]
+    },
+    {
+      "case": "capacity",
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "start",
+        "F-002"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "status": "PASS"
+    }
+  ],
+  "observed": {
+    "intact": {
+      "original_log_bytes": 1228,
+      "gaps": [],
+      "delivery": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    "missing": {
+      "original_log_bytes": null,
+      "gaps": [
+        "整份事件日志缺失",
+        "生命周期记录不完整",
+        "恢复或结清时的原事件缺口：整份事件日志缺失、生命周期记录不完整"
+      ],
+      "delivery": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    "tail": {
+      "original_log_bytes": 1229,
+      "gaps": [
+        "第 7 条损坏",
+        "恢复或结清时的原事件缺口：第 7 条损坏"
+      ],
+      "delivery": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    },
+    "capacity": {
+      "original_log_bytes": 1228,
+      "gaps": [
+        "事件容量超限",
+        "恢复或结清时的原事件缺口：事件容量超限"
+      ],
+      "delivery": "6cb919f36cffff7fd58993f9a463dcaee9af5dcf"
+    }
+  },
+  "candidate": "044170cdb30ad6afe87d942d73da2ec99b75b55454d23e37f8a7773eaf9f1bba",
+  "base": "b9a215a45d8dd73dd2d10458b476b5ac23a0bd71",
+  "os": "Darwin",
+  "python": "3.13.9",
+  "feature": "X-002",
+  "lines": [
+    ".harness/harness.py:95",
+    ".harness/harness.py:176",
+    ".harness/harness.py:223",
+    ".harness/tools/runtime.py:193"
+  ],
+  "before": {
+    "sha": "a9ddd0249768902dcd46c20b64604caf45a36ef2",
+    "command": "finish",
+    "code": 5,
+    "locked": true,
+    "features": {
+      "F-001": "已完成"
+    },
+    "gaps": [
+      "整份事件日志缺失",
+      "生命周期记录不完整"
+    ]
+  }
+}

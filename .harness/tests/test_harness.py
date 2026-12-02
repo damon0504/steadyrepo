@@ -308,6 +308,47 @@ class Project(unittest.TestCase):
         self.assertTrue(any(e.get('status')=='INTERRUPTED' for e in r['events']))
         self.assertEqual(r['status'],'ACTIVE')
 
+    def test_finish_with_damaged_journal(self):
+        self.start()
+        self.implement()
+        self.cli('accept',self.review(self.verify()))
+        self.git('add','.')
+        self.git('commit','-qm','已验证交付')
+        runtime = self.path/'.harness/runtime'
+        run = runtime/'runs'/self.rid
+        log = run/'events.jsonl'
+        receipt = f'tests/evidence/F-001/{self.rid}.json'
+        # Restore only the disposable runtime between independent crash scenarios.
+        snapshot = self.path.parent/'saved-runtime'
+        shutil.copytree(runtime,snapshot)
+        for case in ('intact','missing','truncated','capacity'):
+            with self.subTest(case=case):
+                shutil.copytree(snapshot,runtime,dirs_exist_ok=True)
+                if case == 'missing':
+                    log.unlink()
+                elif case == 'truncated':
+                    with log.open('ab') as stream:
+                        stream.write(b'{')
+                elif case == 'capacity':
+                    saved = json.loads((run/'run.json').read_text())
+                    saved['limit'] = log.stat().st_size
+                    (run/'run.json').write_text(json.dumps(saved))
+                original = log.read_bytes() if log.exists() else None
+                text = self.read(receipt)
+                self.write(receipt,text+' ')
+                self.cli('finish',code=5)
+                self.assertTrue((runtime/'active-run.lock').exists())
+                self.write(receipt,text)
+                result = json.loads(self.cli('finish'))
+                self.assertEqual(result['result'],'COMPLETED')
+                self.assertEqual(bool(result['collection_gap']),case!='intact')
+                self.assertFalse((runtime/'active-run.lock').exists())
+                again = json.loads(self.cli('finish'))
+                self.assertEqual(again,result)
+                if case != 'intact':
+                    self.assertTrue(json.loads(self.cli('report'))['gaps'])
+                    self.assertEqual(log.read_bytes() if log.exists() else None,original)
+
     def test_platform_diagnostics(self):
         self.write('.codex/hooks.json',json.dumps({'hooks':dict.fromkeys(('SessionStart','PostToolUse','Stop'),[])}))
         self.assertIn('配置异常',self.cli('doctor',code=5))

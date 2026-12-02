@@ -190,6 +190,20 @@ def event(s, event_name, source='cli', **data):
         atomic(mark,dict(count=len(events)+1))
 
 
+def recovery_event(s, name, **data):
+    """Preserve a damaged journal while recording recovery in durable Run state."""
+    gaps = journal(s)[1]
+    if not gaps:
+        try:
+            event(s,name,**data)
+        except Problem:
+            gaps = journal(s)[1]
+            if not gaps:
+                raise
+    if gaps:
+        s['collection_gap'] = '恢复或结清时的原事件缺口：'+'、'.join(gaps)
+
+
 SENSITIVE_PATTERN = re.compile(r'(?:password|passwd|secret|token|authorization|cookie|api[_-]?key|private[_-]?key)[ \t]*["\x27]?[ \t]*[:=][ \t]*["\x27]?\S+|bearer\s+\S+|-----BEGIN [A-Z ]*PRIVATE KEY|(?:sk-|gh[pousr]_|github_pat_|AKIA)[A-Za-z0-9_-]{8,}|https?://[^\s/]+:[^\s@]+@',re.I)
 
 

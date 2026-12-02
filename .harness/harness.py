@@ -94,6 +94,8 @@ def codex_event():
 
 def report(s):
     events,gaps = rt.journal(s)
+    if s.get('collection_gap') and s['collection_gap'] not in gaps:
+        gaps.append(s['collection_gap'])
     running = {}
     for item in events:
         name = item['event']
@@ -172,6 +174,10 @@ def doctor(a,s):
 
 
 def finish(s,checkpoint=None):
+    locked = s is not None
+    if not locked:
+        s = latest()
+        need(s and s['status'] == 'COMPLETED' and s['final'] == head(),'无可核实的本次交付')
     rt.owner(s)
     need(not git_status() and head() != s['base'],'交付或断点须已提交，工作区须完成核对')
     need(git('merge-base',s['base'],head()).decode().strip() == s['base'],'提交历史与初始版本分叉')
@@ -179,6 +185,9 @@ def finish(s,checkpoint=None):
     fs = ev.audit(view,s)
     key = s['feature']
     f = fs[key]
+    if s['status'] == 'COMPLETED':
+        need(s['final'] == head() and checkpoint in (None,'HEAD'),'已结清交付的版本或断点不符')
+        checkpoint = None
     if checkpoint:
         need(f['status'] in ('已取消','已阻塞'),'仅阻塞或取消任务可保存断点')
         need(re.fullmatch(r'[\w./-]+',checkpoint) and not checkpoint.startswith('-'),'checkpoint 引用无效')
@@ -202,14 +211,13 @@ def finish(s,checkpoint=None):
         need(origin == head() and s['run'] in f['result'] and ev.candidate(view,s) == s['verification']['fingerprint']
              and digest(view.plain(f['result'])) == s.get('receipt'),'实际提交不是本次通过的交付')
         status = 'COMPLETED'
-    if checkpoint and rt.journal(s)[1]:
-        s['collection_gap'] = '原事件记录损坏；保留现场，仅保存未验证断点'
-    else:
-        rt.event(s,'run.finish',result=status,commit=head())
-    s.update(status=status,final=head(),ended=rt.now())
-    rt.save(s)
-    rt.LOCK.unlink()
-    return dict(status='PASS',result=status,commit=head())
+    if s['status'] != status:
+        rt.recovery_event(s,'run.finish',result=status,commit=head())
+        s.update(status=status,final=head(),ended=rt.now())
+        rt.save(s)
+    if locked:
+        rt.LOCK.unlink()
+    return dict(status='PASS',result=status,commit=head(),collection_gap=s.get('collection_gap'))
 
 
 def recover(a,s):
@@ -218,6 +226,11 @@ def recover(a,s):
         return dict(status='SKIPPED',preview=report(s),head=head(),worktree=git_status())
     if s['status'] in ('COMPLETED','CANCELLED','BLOCKED'):
         need(s.get('final') == head() and not git_status(),'收尾提交与现场不符')
+        if s['status'] == 'COMPLETED':
+            fs = ev.audit(View(head()),s)
+            need(ev.check_receipt(View(head()),fs,s['feature'],s) == head()
+                 and digest(View(head()).plain(fs[s['feature']]['result'])) == s.get('receipt'),
+                 '已交付收据与本次 Run 不符')
         rt.LOCK.unlink()
         return dict(status='PASS',result=s['status'])
     need(s.get('handoff') or a.confirm_run == s['run'] and not rt.alive(s['pid']),
@@ -229,10 +242,7 @@ def recover(a,s):
         if fs[s['feature']]['status'] != '进行中':
             rt.atomic(FEATURE,change_record(s['feature'],[(r'^- 状态：(?:待开始|已阻塞)$',lambda m:'- 状态：进行中')]))
     s.update(session=rt.identifier(a.session or rt.session()),pid=os.getppid(),handoff=False,status='ACTIVE')
-    if rt.journal(s)[1]:
-        s['collection_gap'] = '恢复时发现不完整日志；保存未验证断点后开始新的 Run'
-    else:
-        rt.event(s,'run.recover',previous_session=old,new_session=s['session'])
+    rt.recovery_event(s,'run.recover',previous_session=old,new_session=s['session'])
     rt.save(s)
     return dict(status='PASS',run=s['run'],session=s['session'])
 
