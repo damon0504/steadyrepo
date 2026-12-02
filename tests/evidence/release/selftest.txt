@@ -1,0 +1,142 @@
+通用 Harness 发布候选 · Builder 干净克隆复核
+2026-12-02T15:59:18+08:00
+macOS-15.5-arm64-arm-64bit-Mach-O
+3.13.9 (v3.13.9:8183fa5e3f7, Oct 14 2025, 10:27:13) [Clang 16.0.0 (clang-1600.0.26.6)]
+
+$ git rev-parse HEAD
+dcb0114606c56a67f6551cc914cdda329c20b7d6
+
+退出码 0（预期 0）
+
+$ git --version
+git version 2.39.5 (Apple Git-154)
+
+退出码 0（预期 0）
+
+$ /usr/local/bin/python3 .harness/harness.py setup
+{
+  "status": "PASS",
+  "harness": "Git Hooks 已启用",
+  "product": "NOT_CONFIGURED"
+}
+
+退出码 0（预期 0）
+
+$ /usr/local/bin/python3 .harness/harness.py setup
+{
+  "status": "PASS",
+  "harness": "Git Hooks 已启用",
+  "product": "NOT_CONFIGURED"
+}
+
+退出码 0（预期 0）
+
+$ /usr/local/bin/python3 .harness/harness.py check
+{
+  "status": "PASS",
+  "documents": "PASS",
+  "product": "NOT_CONFIGURED"
+}
+
+退出码 0（预期 0）
+
+$ /usr/local/bin/python3 .harness/harness.py test
+{
+  "name": "test",
+  "status": "NOT_CONFIGURED",
+  "exit_code": null
+}
+
+退出码 3（预期 3）
+
+$ /usr/local/bin/python3 .harness/harness.py doctor
+{
+  "python": "3.13.9",
+  "git": "git version 2.39.5 (Apple Git-154)",
+  "head": "dcb0114606c56a67f6551cc914cdda329c20b7d6",
+  "branch": "main",
+  "worktree": [],
+  "git_hooks": {
+    "path": ".githooks",
+    "enabled": true
+  },
+  "active_features": [],
+  "codex_config": "已配置；信任及实际启用状态须在客户端 /hooks 核对",
+  "unbound_callback": "未观测",
+  "missing_env": [],
+  "health": "NOT_CONFIGURED",
+  "issues": [],
+  "status": "PASS"
+}
+
+退出码 0（预期 0）
+
+$ /usr/local/bin/python3 .harness/harness.py verify --harness-only
+test_blank_and_staged_gates (test_harness.Project.test_blank_and_staged_gates) ... ok
+test_dev_interruption_and_simulated_hook (test_harness.Project.test_dev_interruption_and_simulated_hook) ... ok
+test_failed_stale_and_persistent_delivery (test_harness.Project.test_failed_stale_and_persistent_delivery) ... ok
+test_frozen_requirement_and_log_loss (test_harness.Project.test_frozen_requirement_and_log_loss) ... ok
+test_lock_dependencies_and_handoff (test_harness.Project.test_lock_dependencies_and_handoff) ... ok
+test_platform_diagnostics (test_harness.Project.test_platform_diagnostics) ... ok
+test_preserve_existing_hooks_and_zero_tests (test_harness.Project.test_preserve_existing_hooks_and_zero_tests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 27.342s
+
+OK
+{
+  "name": "harness",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 27380,
+  "tests": 7
+}
+
+退出码 0（预期 0）
+
+$ /usr/local/bin/python3 .harness/harness.py verify
+test_blank_and_staged_gates (test_harness.Project.test_blank_and_staged_gates) ... ok
+test_dev_interruption_and_simulated_hook (test_harness.Project.test_dev_interruption_and_simulated_hook) ... ok
+test_failed_stale_and_persistent_delivery (test_harness.Project.test_failed_stale_and_persistent_delivery) ... ok
+test_frozen_requirement_and_log_loss (test_harness.Project.test_frozen_requirement_and_log_loss) ... ok
+test_lock_dependencies_and_handoff (test_harness.Project.test_lock_dependencies_and_handoff) ... ok
+test_platform_diagnostics (test_harness.Project.test_platform_diagnostics) ... ok
+test_preserve_existing_hooks_and_zero_tests (test_harness.Project.test_preserve_existing_hooks_and_zero_tests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 24.525s
+
+OK
+{
+  "status": "NOT_CONFIGURED",
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 24559,
+      "tests": 7
+    },
+    {
+      "name": "test",
+      "status": "NOT_CONFIGURED",
+      "exit_code": null
+    }
+  ],
+  "run": null,
+  "fingerprint": null,
+  "plan_digest": null,
+  "feature": "未进行功能验收"
+}
+
+退出码 3（预期 3）
+
+$ git status --porcelain
+
+
+退出码 0（预期 0）

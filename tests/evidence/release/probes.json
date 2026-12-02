@@ -1,0 +1,1718 @@
+{
+  "baseline_commit": "dcb0114606c56a67f6551cc914cdda329c20b7d6",
+  "environment": {
+    "python": "3.13.9",
+    "git": "git version 2.39.5 (Apple Git-154)",
+    "client": "codex-cli 0.171.0-alpha.13.2",
+    "os": "macOS"
+  },
+  "method": "独立 Evaluator 从目标 SHA 克隆；各组以独立临时目录执行 Python CLI、Git、真实子进程。脱敏摘录保留测试输入意图、实际状态和输出。",
+  "self_test": {
+    "command": "python3 .harness/harness.py verify --harness-only",
+    "status": "PASS",
+    "exit_code": 0,
+    "duration_ms": 35185,
+    "tests": 7
+  },
+  "templates": {
+    "D01": {
+      "path": "AGENTS.md",
+      "sha256": "93aefba3251346b55b4d224d446d27378816d9f9fa104bf2c2f6299ad631990f",
+      "all_reference_headings_present": true
+    },
+    "D02": {
+      "path": "docs/product.md",
+      "sha256": "a24936e93046dd0cf7cc2e86a48e5f13c576725a44f5e7a93550b28f2bb19d21",
+      "all_reference_headings_present": true
+    },
+    "D03": {
+      "path": "docs/architecture.md",
+      "sha256": "fb6c0b4dd2cf10cab7163a769fb8d1d6cc2b58242279598284b98c2d13cdf5ca",
+      "all_reference_headings_present": true
+    },
+    "D04": {
+      "path": "docs/decision.md",
+      "sha256": "253428feb5fc270f52ca17d4b7f734ffe32b072467938b5a240d6727769ccdde",
+      "all_reference_headings_present": true
+    },
+    "D05": {
+      "path": "docs/feature-list.md",
+      "sha256": "9d4874e7dc63ba3f10daff5b465f757255767c8c69a8048e5b1dc24028bae2a2",
+      "all_reference_headings_present": true
+    },
+    "D06": {
+      "path": "docs/progress.md",
+      "sha256": "38900aa3e30658276222add97597568fc8731677afef341c12cc66b8b5c26bda",
+      "all_reference_headings_present": true
+    },
+    "D07": {
+      "path": "docs/session-handoff.md",
+      "sha256": "b6f8738b16ac00054bf6fc5dbbbaa7e66ee87726e9027d7de532139848b70475",
+      "all_reference_headings_present": true
+    },
+    "D08": {
+      "path": "docs/clean-state.md",
+      "sha256": "4cd236d154aa0b4d29928e2a765b221cb9ec43bf9a4b3ed05213d1072324dee5",
+      "all_reference_headings_present": true
+    },
+    "D09": {
+      "path": "docs/requirements/template.md",
+      "sha256": "08a9059e6906a7cf151194402e2ffd8403d703fe16d45abe6a0a597d1ef59715",
+      "all_reference_headings_present": true
+    },
+    "D10": {
+      "path": "tests/acceptance/template.md",
+      "sha256": "31b0a6673f2fbb77a64c9ca15fb1eafd083ea304157d453bea20fc98ab16525c",
+      "all_reference_headings_present": true
+    },
+    "D11": {
+      "path": "README.md",
+      "sha256": "c5f357af28f782c32909e2d7887e606fcace2558869e7fc02d1364da621b5807",
+      "all_reference_headings_present": true
+    },
+    "H01": {
+      "path": ".harness/principles.md",
+      "sha256": "d57448dbe524b073437c7c815f2df79657714d7fa8ccbdc356866507fe1d8ad0",
+      "all_reference_headings_present": true
+    },
+    "H02": {
+      "path": ".harness/evaluation.md",
+      "sha256": "39c78e7e107104a4bd36552b0818359c23520db255880afc389c8fd604891c24",
+      "all_reference_headings_present": true
+    },
+    "H03": {
+      "path": ".harness/observability.md",
+      "sha256": "b3b37bfc6a35e450025a6288b788237c2c45d5726bee913f849b77ed229d0da7",
+      "all_reference_headings_present": true
+    }
+  },
+  "cases": {
+    "setup": {
+      "requirements": [
+        "V01",
+        "V02"
+      ],
+      "expected": "两次完成，原有文件逐字相同，仓库 hooks 已启用",
+      "actual": [
+        [
+          0,
+          {
+            "status": "PASS",
+            "harness": "Git Hooks 已启用",
+            "product": "NOT_CONFIGURED"
+          }
+        ],
+        [
+          0,
+          {
+            "status": "PASS",
+            "harness": "Git Hooks 已启用",
+            "product": "NOT_CONFIGURED"
+          }
+        ],
+        [],
+        [
+          0,
+          ".githooks"
+        ]
+      ]
+    },
+    "empty-product": {
+      "requirements": [
+        "V03",
+        "V47"
+      ],
+      "expected": "未配置明确呈现且不能作为产品通过",
+      "actual": [
+        [
+          3,
+          {
+            "name": "test",
+            "status": "NOT_CONFIGURED",
+            "exit_code": null
+          }
+        ],
+        [
+          3,
+          {
+            "status": "NOT_CONFIGURED",
+            "checks": [
+              {
+                "name": "documents",
+                "status": "PASS",
+                "exit_code": 0
+              },
+              {
+                "name": "harness",
+                "status": "PASS",
+                "exit_code": 0,
+                "duration_ms": 35875,
+                "tests": 7
+              },
+              {
+                "name": "test",
+                "status": "NOT_CONFIGURED",
+                "exit_code": null
+              }
+            ],
+            "run": null,
+            "fingerprint": null,
+            "plan_digest": null,
+            "feature": "未进行功能验收"
+          }
+        ],
+        [
+          0,
+          {
+            "python": "3.13.9",
+            "git": "git version 2.39.5 (Apple Git-154)",
+            "head": "dcb0114606c56a67f6551cc914cdda329c20b7d6",
+            "branch": "",
+            "git_hooks": {
+              "path": ".githooks",
+              "enabled": true
+            },
+            "active_features": [],
+            "codex_config": "已配置；信任及实际启用状态须在客户端 /hooks 核对",
+            "unbound_callback": "未观测",
+            "missing_env": [],
+            "health": "NOT_CONFIGURED",
+            "issues": [],
+            "status": "PASS"
+          }
+        ]
+      ]
+    },
+    "plain-check": {
+      "requirements": [
+        "C03",
+        "V06"
+      ],
+      "expected": "含示例的有效空白模板通过通用文档检查",
+      "actual": [
+        0,
+        {
+          "status": "PASS",
+          "documents": "PASS",
+          "product": "NOT_CONFIGURED"
+        }
+      ]
+    },
+    "staged-invalid": {
+      "requirements": [
+        "V32",
+        "V33",
+        "M02"
+      ],
+      "expected": "拒绝提交，HEAD 不动，保留暂存区",
+      "actual": [
+        [
+          1,
+          {
+            "status": "BLOCKED",
+            "reason": "记录标题不合法 F-00Z | 非法的真实记录"
+          }
+        ],
+        true,
+        [
+          0,
+          "docs/feature-list.md"
+        ]
+      ]
+    },
+    "default-custom-hook": {
+      "requirements": [
+        "V34"
+      ],
+      "expected": "避免覆盖或遮蔽已有可执行 Hook",
+      "actual": [
+        [
+          5,
+          {
+            "status": "BLOCKED",
+            "reason": "已有 Git Hooks，保留配置；请协调现有门禁后启用"
+          }
+        ],
+        [
+          1,
+          ""
+        ],
+        "#!/bin/sh\nexit 0\n"
+      ]
+    },
+    "configured-custom-hooks": {
+      "requirements": [
+        "V34",
+        "V37"
+      ],
+      "expected": "保留既有 hooksPath 并报告实际状态",
+      "actual": [
+        [
+          5,
+          {
+            "status": "BLOCKED",
+            "reason": "已有 Git Hooks，保留配置；请协调现有门禁后启用"
+          }
+        ],
+        [
+          0,
+          "other-hooks"
+        ],
+        [
+          5,
+          {
+            "python": "3.13.9",
+            "git": "git version 2.39.5 (Apple Git-154)",
+            "head": "dcb0114606c56a67f6551cc914cdda329c20b7d6",
+            "branch": "",
+            "git_hooks": {
+              "path": "other-hooks",
+              "enabled": false
+            },
+            "active_features": [],
+            "codex_config": "已配置；信任及实际启用状态须在客户端 /hooks 核对",
+            "unbound_callback": "未观测",
+            "missing_env": [],
+            "health": "NOT_CONFIGURED",
+            "issues": [
+              "Git Hooks 未启用或配置异常"
+            ],
+            "status": "BLOCKED"
+          }
+        ]
+      ]
+    },
+    "normal-commit": {
+      "requirements": [
+        "G01",
+        "V31"
+      ],
+      "expected": "普通提交实际进入门禁并可保存",
+      "actual": [
+        0,
+        "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n[detached HEAD e25ee0b] probe ordinary change\n 1 file changed, 1 insertion(+)\n create mode 100644 ordinary.txt"
+      ]
+    },
+    "sensitive-index": {
+      "requirements": [
+        "G05"
+      ],
+      "expected": "暂存区的 .env 被拒绝",
+      "actual": [
+        1,
+        {
+          "status": "BLOCKED",
+          "reason": "暂存了敏感文件或运行记录"
+        }
+      ]
+    },
+    "missing-file": {
+      "requirements": [
+        "M01"
+      ],
+      "expected": "核心文件缺失被拒绝",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "需要普通文件 docs/product.md"
+        }
+      ]
+    },
+    "without-codex": {
+      "requirements": [
+        "A08",
+        "V52",
+        "V53"
+      ],
+      "expected": "核心仍可用，诊断指出适配缺口",
+      "actual": [
+        [
+          0,
+          {
+            "status": "PASS",
+            "harness": "Git Hooks 已启用",
+            "product": "NOT_CONFIGURED"
+          }
+        ],
+        [
+          0,
+          {
+            "head": "dcb0114606c56a67f6551cc914cdda329c20b7d6",
+            "features": {},
+            "run": null
+          }
+        ],
+        [
+          0,
+          {
+            "python": "3.13.9",
+            "git": "git version 2.39.5 (Apple Git-154)",
+            "head": "dcb0114606c56a67f6551cc914cdda329c20b7d6",
+            "branch": "",
+            "git_hooks": {
+              "path": ".githooks",
+              "enabled": true
+            },
+            "active_features": [],
+            "codex_config": "未配置",
+            "unbound_callback": "未观测",
+            "missing_env": [],
+            "health": "NOT_CONFIGURED",
+            "issues": [],
+            "status": "PASS"
+          }
+        ]
+      ]
+    },
+    "nested-tilde": {
+      "requirements": [
+        "M13",
+        "V06"
+      ],
+      "expected": "保留描述内代码，忽略伪 ID 和状态，结构有效",
+      "actual": [
+        0,
+        {
+          "status": "PASS",
+          "documents": "PASS",
+          "product": "NOT_CONFIGURED"
+        }
+      ]
+    },
+    "valid-link": {
+      "requirements": [
+        "M09",
+        "V05"
+      ],
+      "expected": "有效真实记录与仓库路径合法",
+      "actual": [
+        0,
+        {
+          "status": "PASS",
+          "documents": "PASS",
+          "product": "NOT_CONFIGURED"
+        }
+      ]
+    },
+    "missing-link": {
+      "requirements": [
+        "M09",
+        "V05"
+      ],
+      "expected": "引用不存在的文件被拒绝",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "需要普通文件 docs/requirements/absent.md"
+        }
+      ]
+    },
+    "duplicate-feature": {
+      "requirements": [
+        "M02"
+      ],
+      "expected": "ID 重复被拒绝",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "重复标题 F-001 | 整数求和 1"
+        }
+      ]
+    },
+    "duplicate-status": {
+      "requirements": [
+        "M05"
+      ],
+      "expected": "重复状态被拒绝",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "状态 缺失或重复"
+        }
+      ]
+    },
+    "incomplete": {
+      "requirements": [
+        "M10",
+        "V21"
+      ],
+      "expected": "未满足验收条件且无证据，被拒绝",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "F-001 条件未全部勾选"
+        }
+      ]
+    },
+    "parallel-features": {
+      "requirements": [
+        "R01-01",
+        "M06",
+        "V10"
+      ],
+      "expected": "拒绝同时进行两功能",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "多个功能进行中"
+        }
+      ]
+    },
+    "dependency-cycle": {
+      "requirements": [
+        "M07"
+      ],
+      "expected": "拒绝依赖环",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "循环引用 F-001"
+        }
+      ]
+    },
+    "dependency-missing": {
+      "requirements": [
+        "M07"
+      ],
+      "expected": "拒绝不存在的依赖",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "引用不存在 F-002"
+        }
+      ]
+    },
+    "cancelled-without-reason": {
+      "requirements": [
+        "R01-06"
+      ],
+      "expected": "已取消须说明原因",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "原因 缺失或重复"
+        }
+      ]
+    },
+    "blocked-without-handoff": {
+      "requirements": [
+        "R01-05"
+      ],
+      "expected": "已阻塞须说明原因和断点",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "原因 缺失或重复"
+        }
+      ]
+    },
+    "valid-decision": {
+      "requirements": [
+        "D04",
+        "V04"
+      ],
+      "expected": "合法决策记录使用分钟精度",
+      "actual": [
+        0,
+        {
+          "status": "PASS",
+          "documents": "PASS",
+          "product": "NOT_CONFIGURED"
+        }
+      ]
+    },
+    "invalid-date": {
+      "requirements": [
+        "D04-03"
+      ],
+      "expected": "拒绝不存在的日期",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "day is out of range for month"
+        }
+      ]
+    },
+    "duplicate-decision": {
+      "requirements": [
+        "M03"
+      ],
+      "expected": "ID 重复被拒绝",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "重复标题 D-001 | 仓库内维护协议"
+        }
+      ]
+    },
+    "missing-replacement": {
+      "requirements": [
+        "M08"
+      ],
+      "expected": "拒绝不存在的替代关系",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "替代关系冲突"
+        }
+      ]
+    },
+    "progress-history": {
+      "requirements": [
+        "D06",
+        "V08"
+      ],
+      "expected": "新快照与两条倒序历史成果可同时解析",
+      "actual": [
+        0,
+        {
+          "status": "PASS",
+          "documents": "PASS",
+          "product": "NOT_CONFIGURED"
+        }
+      ]
+    },
+    "progress-order": {
+      "requirements": [
+        "D06-03"
+      ],
+      "expected": "检出新旧日志顺序错误",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "工作日志须倒序"
+        }
+      ]
+    },
+    "unknown-handoff": {
+      "requirements": [
+        "M12"
+      ],
+      "expected": "交接引用缺失功能被拒绝",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "交接功能无效"
+        }
+      ]
+    },
+    "zero-tests": {
+      "requirements": [
+        "C04",
+        "C06",
+        "V03"
+      ],
+      "expected": "没有实际执行的产品测试，CLI 不得返回通过。",
+      "actual": [
+        4,
+        {
+          "name": "test",
+          "status": "SKIPPED",
+          "exit_code": 5,
+          "duration_ms": 48,
+          "tests": 0,
+          "summary": [
+            "未检测到已执行的有效测试"
+          ]
+        }
+      ]
+    },
+    "one-test": {
+      "requirements": [
+        "C04",
+        "V38"
+      ],
+      "expected": "一个真实 unittest 测试通过",
+      "actual": [
+        0,
+        {
+          "name": "test",
+          "status": "PASS",
+          "exit_code": 0,
+          "duration_ms": 34,
+          "tests": 1
+        }
+      ]
+    },
+    "failed-test": {
+      "requirements": [
+        "C04",
+        "V20"
+      ],
+      "expected": "执行并返回失败",
+      "actual": [
+        1,
+        {
+          "name": "test",
+          "status": "FAIL",
+          "exit_code": 1,
+          "duration_ms": 30,
+          "summary": [
+            "FAIL: test_value (test_product_probe.Sample.test_value)",
+            "File \"[已过滤].[已过滤].py\", line 4, in test_value",
+            "self.assertEqual(3,4)",
+            "AssertionError: 3 != 4",
+            "FAILED (failures=1)"
+          ]
+        }
+      ]
+    },
+    "real-build": {
+      "requirements": [
+        "C05"
+      ],
+      "expected": "真实产物出现",
+      "actual": [
+        [
+          0,
+          {
+            "name": "build",
+            "status": "PASS",
+            "exit_code": 0,
+            "duration_ms": 18
+          }
+        ],
+        true
+      ]
+    },
+    "missing-build-tool": {
+      "requirements": [
+        "C05"
+      ],
+      "expected": "无法执行命令，明确失败或环境阻塞",
+      "actual": [
+        5,
+        {
+          "name": "build",
+          "status": "BLOCKED",
+          "exit_code": null,
+          "duration_ms": 2,
+          "summary": [
+            "Error: FileNotFoundError errno 2"
+          ]
+        }
+      ]
+    },
+    "missing-env": {
+      "requirements": [
+        "O01",
+        "O09"
+      ],
+      "expected": "指出环境变量缺失",
+      "actual": [
+        5,
+        {
+          "python": "3.13.9",
+          "git": "git version 2.39.5 (Apple Git-154)",
+          "head": "dcb0114606c56a67f6551cc914cdda329c20b7d6",
+          "branch": "",
+          "git_hooks": {
+            "path": "默认 .git/hooks",
+            "enabled": false
+          },
+          "active_features": [],
+          "codex_config": "已配置；信任及实际启用状态须在客户端 /hooks 核对",
+          "unbound_callback": "未观测",
+          "missing_env": [
+            "HARNESS_EVAL_MISSING_NAME"
+          ],
+          "health": "NOT_CONFIGURED",
+          "issues": [
+            "Git Hooks 未启用或配置异常"
+          ],
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    "missing-dependency-start": {
+      "requirements": [
+        "V13"
+      ],
+      "expected": "未完成的真实依赖阻止启动",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "功能依赖未满足"
+        }
+      ]
+    },
+    "race": {
+      "requirements": [
+        "V11"
+      ],
+      "expected": "一个获取，另一个非零",
+      "actual": [
+        [
+          0,
+          {
+            "status": "PASS",
+            "run": "R-463175aad9c4461d",
+            "session": "fixture-owner",
+            "plan_digest": "d26641fb658d96e71d0ec3463d0fe74c64c01d8620212ed325f59e607f2708c9"
+          }
+        ],
+        [
+          5,
+          {
+            "status": "BLOCKED",
+            "reason": "工作区正在执行其他状态变更或验证"
+          }
+        ]
+      ]
+    },
+    "verification-fails": {
+      "requirements": [
+        "V14",
+        "V20"
+      ],
+      "expected": "真实失败、锁保留、功能未完成",
+      "actual": [
+        [
+          1,
+          {
+            "status": "FAIL",
+            "checks": [
+              {
+                "name": "documents",
+                "status": "PASS",
+                "exit_code": 0
+              },
+              {
+                "name": "test",
+                "status": "FAIL",
+                "exit_code": 1,
+                "duration_ms": 31,
+                "summary": [
+                  "FAIL: test_example (test_sum_probe.SumTest.test_example)",
+                  "File \"[已过滤].[已过滤].py\", line 5, in test_example",
+                  "self.assertEqual(add(2,3),5)",
+                  "AssertionError: -1 != 5",
+                  "FAILED (failures=1)"
+                ]
+              }
+            ],
+            "run": "R-463175aad9c4461d",
+            "fingerprint": "dedac50ab61a57cdd3c7f4009a388519842c72a3d66f21337f91876477848dad",
+            "plan_digest": "d26641fb658d96e71d0ec3463d0fe74c64c01d8620212ed325f59e607f2708c9",
+            "feature": "待产品验收"
+          }
+        ],
+        true
+      ]
+    },
+    "verified": {
+      "requirements": [
+        "V38"
+      ],
+      "expected": "真实的产品测试通过",
+      "actual": [
+        0,
+        {
+          "status": "PASS",
+          "checks": [
+            {
+              "name": "documents",
+              "status": "PASS",
+              "exit_code": 0
+            },
+            {
+              "name": "test",
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 34,
+              "tests": 1
+            }
+          ],
+          "run": "R-463175aad9c4461d",
+          "fingerprint": "1b21831aea2802630b501798c032a186fb546479b60c4cdc867c303cdc4801f1",
+          "plan_digest": "d26641fb658d96e71d0ec3463d0fe74c64c01d8620212ed325f59e607f2708c9",
+          "feature": "待产品验收"
+        }
+      ]
+    },
+    "missing-artifact": {
+      "requirements": [
+        "V24"
+      ],
+      "expected": "不存在附件，引证失败",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "需要普通文件 tests/evidence/F-001/R-463175aad9c4461d/observation.log"
+        }
+      ]
+    },
+    "self-in-independent-run": {
+      "requirements": [
+        "V22"
+      ],
+      "expected": "待独立验收，拒绝自验",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "缺少独立验收"
+        }
+      ]
+    },
+    "new-candidate": {
+      "requirements": [
+        "V23"
+      ],
+      "expected": "改变工作区和暂存候选须重新验证",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "缺少当前候选通过的机器验证"
+        }
+      ]
+    },
+    "stale-review": {
+      "requirements": [
+        "E03",
+        "V23"
+      ],
+      "expected": "机器复验后也须对应新候选的评估",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "评估未绑定本次 Run、计划及候选"
+        }
+      ]
+    },
+    "receipt-unwritable": {
+      "requirements": [
+        "V26"
+      ],
+      "expected": "收据目标为目录；失败后锁保留且功能未完成",
+      "actual": [
+        [
+          5,
+          {
+            "status": "BLOCKED",
+            "reason": "[Errno 21] Is a directory: 'fixture/tests/evidence/F-001/tmpn5vh_clb' -> 'tests/evidence/F-001/R-463175aad9c4461d.json'"
+          }
+        ],
+        true,
+        "\n\n暂无功能。\n\n### F-001 | 整数求和 1\n\n- 状态：进行中\n- 依赖：无\n- 关联：无\n\n#### 功能描述\n\n两数相加，输入为整数。\n\n#### 完成条件\n\n- [ ] 返回和。\n\n#### 验证结果\n\n未验证\n\n### F-002 | 整数求和 2\n\n- 状态：待开始\n- 依赖：F-001\n- 关联：无\n\n#### 功能描述\n\n两数相加，输入为整数。\n\n#### 完成条件\n\n- [ ] 返回和。\n\n#### 验证结果\n\n未验证\n"
+      ]
+    },
+    "persisted": {
+      "requirements": [
+        "V27",
+        "E04"
+      ],
+      "expected": "证据成功写入",
+      "actual": [
+        0,
+        {
+          "status": "PASS",
+          "receipt": "tests/evidence/F-001/R-463175aad9c4461d.json"
+        }
+      ]
+    },
+    "draft-omitted": {
+      "requirements": [
+        "V27"
+      ],
+      "expected": "白名单外字段未写入",
+      "actual": true
+    },
+    "handoff-cleared": {
+      "requirements": [
+        "V09"
+      ],
+      "expected": "失效交接被拒，清除后维护规则完整、文档通过",
+      "actual": [
+        [
+          5,
+          {
+            "status": "BLOCKED",
+            "reason": "交接功能无效"
+          }
+        ],
+        [
+          0,
+          {
+            "status": "PASS",
+            "documents": "PASS",
+            "product": "NOT_CONFIGURED"
+          }
+        ],
+        true
+      ]
+    },
+    "delivery-commit": {
+      "requirements": [
+        "V36"
+      ],
+      "expected": "验证后普通提交成功",
+      "actual": [
+        0,
+        "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n[detached HEAD c6d0460] Deliver addition with evidence\n 5 files changed, 54 insertions(+), 3 deletions(-)\n create mode 100644 src/sum_probe.py\n create mode 100644 tests/evidence/F-001/R-463175aad9c4461d.json\n create mode 100644 tests/evidence/F-001/R-463175aad9c4461d/observation.log\n create mode 100644 tests/test_sum_probe.py"
+      ]
+    },
+    "finish": {
+      "requirements": [
+        "V17"
+      ],
+      "expected": "原占用者已退出，接管并核实实际交付、释放锁",
+      "actual": [
+        [
+          0,
+          {
+            "status": "PASS",
+            "run": "R-463175aad9c4461d",
+            "session": "fixture-successor"
+          }
+        ],
+        [
+          0,
+          {
+            "status": "PASS",
+            "result": "COMPLETED",
+            "commit": "c6d046006777bebabc4b83cbb46872e5b1bf5162"
+          }
+        ]
+      ]
+    },
+    "history": {
+      "requirements": [
+        "V28"
+      ],
+      "expected": "指出原始验收提交",
+      "actual": [
+        0,
+        {
+          "status": "PASS",
+          "original_commit": "c6d046006777bebabc4b83cbb46872e5b1bf5162",
+          "receipt": "tests/evidence/F-001/R-463175aad9c4461d.json"
+        }
+      ]
+    },
+    "fresh-clone": {
+      "requirements": [
+        "V28"
+      ],
+      "expected": "干净克隆没有运行时记录仍能核对原提交",
+      "actual": [
+        [
+          0,
+          {
+            "status": "PASS",
+            "original_commit": "c6d046006777bebabc4b83cbb46872e5b1bf5162",
+            "receipt": "tests/evidence/F-001/R-463175aad9c4461d.json"
+          }
+        ],
+        true
+      ]
+    },
+    "later-feature": {
+      "requirements": [
+        "V29"
+      ],
+      "expected": "后续新增功能仍保留且能核实原验收版本",
+      "actual": [
+        [
+          0,
+          "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n[detached HEAD acabef2] Define an unrelated third feature\n 1 file changed, 18 insertions(+)"
+        ],
+        [
+          0,
+          {
+            "status": "PASS",
+            "original_commit": "c6d046006777bebabc4b83cbb46872e5b1bf5162",
+            "receipt": "tests/evidence/F-001/R-463175aad9c4461d.json"
+          }
+        ]
+      ]
+    },
+    "expired-completed": {
+      "requirements": [
+        "V45"
+      ],
+      "expected": "过期时间为夹具输入；真实清理删除已结束 Run，持久收据和原提交仍可核实",
+      "actual": [
+        [
+          0,
+          {
+            "status": "PASS",
+            "removed": [
+              "R-463175aad9c4461d"
+            ]
+          }
+        ],
+        true,
+        true,
+        0
+      ]
+    },
+    "changed-artifact": {
+      "requirements": [
+        "V25"
+      ],
+      "expected": "即使后续提交也拒绝附件篡改",
+      "actual": [
+        1,
+        {
+          "status": "BLOCKED",
+          "reason": "验收附件被更改"
+        }
+      ]
+    },
+    "dirty-start": {
+      "requirements": [
+        "V12"
+      ],
+      "expected": "保留非 Harness 的未跟踪改动，不误暂存",
+      "actual": [
+        [
+          5,
+          {
+            "status": "BLOCKED",
+            "reason": "请先核对并保存需求，使用干净工作区或独立 worktree"
+          }
+        ],
+        "keep original",
+        [
+          0,
+          ""
+        ]
+      ]
+    },
+    "unbound-session": {
+      "requirements": [
+        "A05",
+        "A06",
+        "V50",
+        "V51"
+      ],
+      "expected": "未绑定会话不能将 Stop 写入活动 Run 或释放其锁",
+      "actual": [
+        [
+          0,
+          ""
+        ],
+        true,
+        true
+      ]
+    },
+    "callback-subdir-and-concurrency": {
+      "requirements": [
+        "A02",
+        "A03",
+        "A04",
+        "V48"
+      ],
+      "expected": "5 条模拟子目录 callbacks 单独入账，原始参数未入日志",
+      "actual": [
+        [
+          [
+            0,
+            ""
+          ],
+          [
+            0,
+            ""
+          ],
+          [
+            0,
+            ""
+          ],
+          [
+            0,
+            ""
+          ],
+          [
+            0,
+            ""
+          ]
+        ],
+        5,
+        true
+      ]
+    },
+    "dev-terminate": {
+      "requirements": [
+        "C02",
+        "V40"
+      ],
+      "expected": "SIGTERM 触发 INTERRUPTED，命令结束事件保存实际结果",
+      "actual": [
+        130,
+        [
+          {
+            "seq": 8,
+            "time": "2026-12-02T15:59:06.595+08:00",
+            "run": "R-a4b220050afa4690",
+            "feature": "F-001",
+            "source": "cli",
+            "event": "dev.finished",
+            "name": "dev",
+            "status": "INTERRUPTED",
+            "exit_code": 130,
+            "duration_ms": 166,
+            "summary": [
+              "Error: process group signalling denied; check descendants"
+            ]
+          }
+        ],
+        {
+          "name": "dev",
+          "status": "INTERRUPTED",
+          "exit_code": 130,
+          "duration_ms": 166,
+          "summary": [
+            "Error: process group signalling denied; check descendants"
+          ]
+        }
+      ]
+    },
+    "missing-journal": {
+      "requirements": [
+        "O07",
+        "V41"
+      ],
+      "expected": "后续命令不能悄悄创建无前史的成功日志",
+      "actual": [
+        0,
+        [
+          "整份事件日志缺失",
+          "生命周期记录不完整"
+        ],
+        false
+      ]
+    },
+    "corrupt-tail": {
+      "requirements": [
+        "O07",
+        "V42"
+      ],
+      "expected": "保留损坏原件并报告缺口，历史完好记录仍可见",
+      "actual": [
+        0,
+        [
+          "第 9 条损坏"
+        ],
+        true,
+        8
+      ]
+    },
+    "event-limit": {
+      "requirements": [
+        "V44"
+      ],
+      "expected": "日志保持有界，超限写入显式报告",
+      "actual": [
+        0,
+        [
+          "事件容量超限"
+        ],
+        335
+      ]
+    },
+    "clean-active": {
+      "requirements": [
+        "V45"
+      ],
+      "expected": "保留活动记录",
+      "actual": [
+        [
+          0,
+          {
+            "status": "PASS",
+            "removed": []
+          }
+        ],
+        true
+      ]
+    },
+    "preview": {
+      "requirements": [
+        "C12",
+        "V16"
+      ],
+      "expected": "预览可读且不改任务状态",
+      "actual": [
+        4,
+        true
+      ]
+    },
+    "live-owner": {
+      "requirements": [
+        "V19"
+      ],
+      "expected": "真实活跃的原父进程仍在，拒绝接管",
+      "actual": [
+        [
+          5,
+          {
+            "status": "BLOCKED",
+            "reason": "原会话需主动 handoff；异常接管需核对原占用者已退出及 --confirm-run RunID"
+          }
+        ],
+        "fixture-owner"
+      ]
+    },
+    "normal-transfer": {
+      "requirements": [
+        "V18"
+      ],
+      "expected": "新会话接管同一 Run，标识可追溯",
+      "actual": [
+        [
+          0,
+          {
+            "status": "PASS",
+            "run": "R-c3940c04d215494f",
+            "session": "fixture-successor"
+          }
+        ],
+        true,
+        "fixture-successor",
+        "ACTIVE"
+      ]
+    },
+    "dead-owner": {
+      "requirements": [
+        "R02-06",
+        "V16",
+        "V18"
+      ],
+      "expected": "doctor 识别退出的占用进程；显式恢复不会改写已有文件",
+      "actual": [
+        0,
+        false,
+        [
+          "存在采集缺口、未结束操作或原占用进程退出，请核对 recover"
+        ],
+        [
+          0,
+          {
+            "status": "PASS",
+            "run": "R-3e3800ddbfb04e2c",
+            "session": "fixture-successor"
+          }
+        ],
+        "leave these bytes alone"
+      ]
+    },
+    "blocked-switch": {
+      "requirements": [
+        "R01-08",
+        "V15",
+        "V35"
+      ],
+      "expected": "原代码保存在独立未验证分支，当前分支只有交接和状态，第二个功能能启动",
+      "actual": [
+        [
+          0,
+          {
+            "status": "PASS",
+            "result": "BLOCKED",
+            "commit": "439efdb326489684f2f73ee4d4f7d1ba21fb217f"
+          }
+        ],
+        [
+          0,
+          {
+            "status": "PASS",
+            "run": "R-3b72db5b85b64958",
+            "session": "fixture-owner",
+            "plan_digest": "a7976c94989236390b71487f742f3f518b64b46d277e3cb0cacf9295b713effd"
+          }
+        ],
+        true,
+        true
+      ]
+    },
+    "wrong-checkpoint": {
+      "requirements": [
+        "R01-08",
+        "R02-04",
+        "V15"
+      ],
+      "expected": "指向 Run 基线之外、其他任务的旧 checkpoint 被拒绝，锁保留",
+      "actual": [
+        [
+          5,
+          {
+            "status": "BLOCKED",
+            "reason": "checkpoint 须从本次 Run 的起点产生"
+          }
+        ],
+        true,
+        true
+      ]
+    },
+    "frozen-code-example": {
+      "requirements": [
+        "V07"
+      ],
+      "expected": "仅修改真实需求中的代码示例也使冻结依据失效",
+      "actual": [
+        0,
+        [
+          5,
+          {
+            "status": "BLOCKED",
+            "reason": "冻结依据变化，须核对授权并重新冻结"
+          }
+        ]
+      ]
+    },
+    "redacted-error": {
+      "requirements": [
+        "V39",
+        "V43",
+        "V46"
+      ],
+      "expected": "跨会话报告有用例和断言差异，synthetic 密码行未保存",
+      "actual": [
+        1,
+        true,
+        [
+          [
+            "FAIL: test_mismatch (test_private_probe.Private.test_mismatch)",
+            "File \"[已过滤].[已过滤].py\", line 5, in test_mismatch",
+            "self.assertEqual(11,12)",
+            "AssertionError: 11 != 12",
+            "FAILED (failures=1)",
+            "敏感行已省略"
+          ]
+        ]
+      ]
+    },
+    "unapproved-core": {
+      "requirements": [
+        "V30",
+        "V54"
+      ],
+      "expected": "普通任务的直接核心提交被拒，改动仍可评估",
+      "actual": [
+        [
+          1,
+          {
+            "status": "BLOCKED",
+            "reason": "既有核心机制变更需要有授权的独立 Run"
+          }
+        ],
+        ".harness/observability.md"
+      ]
+    },
+    "metadata-redaction": {
+      "requirements": [
+        "V43"
+      ],
+      "expected": "重订依据的敏感行不得进入运行记录",
+      "actual": [
+        [
+          5,
+          {
+            "status": "BLOCKED",
+            "reason": "说明应为不含凭据的简短文字"
+          }
+        ],
+        true
+      ]
+    },
+    "unstaged-product": {
+      "requirements": [
+        "V23",
+        "G07"
+      ],
+      "expected": "工作区与暂存区不匹配须停止验证",
+      "actual": [
+        5,
+        {
+          "status": "BLOCKED",
+          "reason": "请明确暂存待验证的候选内容"
+        }
+      ]
+    },
+    "adapter-empty-handlers": {
+      "requirements": [
+        "O08",
+        "A09"
+      ],
+      "expected": "不可执行的 handler 被识别为配置异常",
+      "actual": [
+        5,
+        "配置异常 SessionStart 没有处理器",
+        [
+          "配置异常 SessionStart 没有处理器"
+        ]
+      ]
+    },
+    "adapter-invalid-command": {
+      "requirements": [
+        "O08",
+        "A09"
+      ],
+      "expected": "不可执行的 handler 被识别为配置异常",
+      "actual": [
+        5,
+        "配置异常 SessionStart 未连接本仓库回调入口",
+        [
+          "配置异常 SessionStart 未连接本仓库回调入口"
+        ]
+      ]
+    },
+    "adapter-valid": {
+      "requirements": [
+        "A01",
+        "A09"
+      ],
+      "expected": "有效配置须区分本机信任与实际回调",
+      "actual": [
+        0,
+        "已配置；信任及实际启用状态须在客户端 /hooks 核对"
+      ]
+    },
+    "pure-maintenance": {
+      "requirements": [
+        "C06",
+        "V30",
+        "V55"
+      ],
+      "expected": "已授权纯核心任务有真实非零自测，项目 test 明示 SKIPPED；仍待独立验收",
+      "actual": [
+        0,
+        {
+          "status": "PASS",
+          "checks": [
+            {
+              "name": "documents",
+              "status": "PASS",
+              "exit_code": 0
+            },
+            {
+              "name": "harness",
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 34762,
+              "tests": 7
+            },
+            {
+              "name": "test",
+              "status": "SKIPPED",
+              "exit_code": null,
+              "scope_base": "4314a99ec7b32704aaa295eb07d1f9bdfdcf4f9b",
+              "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+            }
+          ],
+          "run": "R-d742a84d715d4a92",
+          "fingerprint": "9c5ffbc37961caf8ad4a14de79aa7643f32b96f8d7897732fc7ba8c79f6946ac",
+          "plan_digest": "70f89a8d3e143f790f90174a79c128ec801362b775d0e741e248710bbc50e04e",
+          "feature": "待产品验收"
+        }
+      ]
+    },
+    "maintenance-receipt": {
+      "requirements": [
+        "E04",
+        "E10",
+        "V30"
+      ],
+      "expected": "保留真实 Harness 检查及产品项不适用的原因",
+      "actual": [
+        0,
+        {
+          "status": "PASS",
+          "receipt": "tests/evidence/F-001/R-d742a84d715d4a92.json"
+        }
+      ]
+    },
+    "maintenance-history": {
+      "requirements": [
+        "E10",
+        "V28"
+      ],
+      "expected": "无运行目录的新克隆可以核验适用范围和历史收据",
+      "actual": [
+        [
+          0,
+          {
+            "status": "PASS",
+            "original_commit": "4535969ff74dc8b1cea855b9de948202b1cefaac",
+            "receipt": "tests/evidence/F-001/R-d742a84d715d4a92.json"
+          }
+        ],
+        true
+      ]
+    },
+    "mixed-product-maintenance": {
+      "requirements": [
+        "C06",
+        "V20",
+        "V30"
+      ],
+      "expected": "出现新产品逻辑时，缺少产品测试阻断完整通过",
+      "actual": [
+        3,
+        {
+          "status": "NOT_CONFIGURED",
+          "checks": [
+            {
+              "name": "documents",
+              "status": "PASS",
+              "exit_code": 0
+            },
+            {
+              "name": "harness",
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 25141,
+              "tests": 7
+            },
+            {
+              "name": "test",
+              "status": "NOT_CONFIGURED",
+              "exit_code": null
+            }
+          ],
+          "run": "R-9ed19d540c864bc2",
+          "fingerprint": "49130e85689893b8ac83ac756cd2940bcb0b670e4ed57d84baf03f9c7b1f8e40",
+          "plan_digest": "70f89a8d3e143f790f90174a79c128ec801362b775d0e741e248710bbc50e04e",
+          "feature": "待产品验收"
+        }
+      ]
+    },
+    "quick-index-syntax": {
+      "requirements": [
+        "G04",
+        "G07"
+      ],
+      "expected": "工作区合法但暂存片段语法错误，普通提交被拒",
+      "actual": [
+        1,
+        {
+          "status": "BLOCKED",
+          "reason": "invalid syntax (new_module.py, line 1)"
+        }
+      ]
+    },
+    "sensitive-content": {
+      "requirements": [
+        "G05"
+      ],
+      "expected": "常规文件中的显式合成敏感赋值也被拒",
+      "actual": [
+        1,
+        {
+          "status": "BLOCKED",
+          "reason": "暂存内容可能包含敏感信息 ordinary.txt"
+        }
+      ]
+    },
+    "portable-reading-F-001": {
+      "requirements": [
+        "V28",
+        "E10"
+      ],
+      "expected": "最终候选核对移植案例证据，定位原始提交",
+      "actual": [
+        "38761e4d49605e7469b162053b08532fde38618f",
+        [
+          0,
+          {
+            "status": "PASS",
+            "original_commit": "383213e37207ccde8f0bf082d325c4dfb552c360",
+            "receipt": "tests/evidence/F-001/R-e5d6a8a270004c8b.json"
+          }
+        ]
+      ]
+    },
+    "portable-reading-F-002": {
+      "requirements": [
+        "V28",
+        "E10"
+      ],
+      "expected": "最终候选核对移植案例证据，定位原始提交",
+      "actual": [
+        "38761e4d49605e7469b162053b08532fde38618f",
+        [
+          0,
+          {
+            "status": "PASS",
+            "original_commit": "38761e4d49605e7469b162053b08532fde38618f",
+            "receipt": "tests/evidence/F-002/R-0bf834a8c06c424a.json"
+          }
+        ]
+      ]
+    },
+    "portable-quality-F-001": {
+      "requirements": [
+        "V28",
+        "E10"
+      ],
+      "expected": "最终候选核对移植案例证据，定位原始提交",
+      "actual": [
+        "3587b6df55b4456dac6acf79b0c7c4a9132152d5",
+        [
+          0,
+          {
+            "status": "PASS",
+            "original_commit": "3587b6df55b4456dac6acf79b0c7c4a9132152d5",
+            "receipt": "tests/evidence/F-001/R-6f5508647db44ed0.json"
+          }
+        ]
+      ]
+    },
+    "portable-expenses-F-001": {
+      "requirements": [
+        "V28",
+        "E10"
+      ],
+      "expected": "最终候选核对移植案例证据，定位原始提交",
+      "actual": [
+        "f5ed0b79cc2c4a0032e2422ef6ec6f46f9ccc0d8",
+        [
+          0,
+          {
+            "status": "PASS",
+            "original_commit": "f5ed0b79cc2c4a0032e2422ef6ec6f46f9ccc0d8",
+            "receipt": "tests/evidence/F-001/R-23b0fee45b9e45a3.json"
+          }
+        ]
+      ]
+    },
+    "portable-release-F-001": {
+      "requirements": [
+        "V28",
+        "E10"
+      ],
+      "expected": "最终候选核对移植案例证据，定位原始提交",
+      "actual": [
+        "e80686fcca3f93f8cf2af0da46cbe5c826ce332c",
+        [
+          0,
+          {
+            "status": "PASS",
+            "original_commit": "e80686fcca3f93f8cf2af0da46cbe5c826ce332c",
+            "receipt": "tests/evidence/F-001/R-426ece68644e4a69.json"
+          }
+        ]
+      ]
+    }
+  }
+}
