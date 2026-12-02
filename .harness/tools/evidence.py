@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import sys
 
-from repository import (CONFIG, FEATURE, HANDOFF, PROGRESS, Problem, View, change_record,
+from repository import (CONFIG, FEATURE, HANDOFF, PROGRESS, Problem, View, change_record, field,
                         config, digest, documents, fingerprint, git, head, need, plan, records, DECISION)
 from runtime import SENSITIVE_PATTERN, atomic, event, execute, folder, journal, now, owner, safe, save
 
@@ -31,6 +31,27 @@ def candidate(view,s):
     basis = plan(view,fs,key,s['plan']['independent'])
     need(basis == s['plan'], '冻结依据变化，须核对授权并重新冻结')
     return fingerprint(view,basis)
+
+
+def approved_plan(ref, key, previous, independent, tip, *, require_current=False):
+    """Check the user decision and the exact proposed plan at its immutable revision."""
+    match = re.fullmatch(r'([0-9a-f]{40}|[0-9a-f]{64}):(D-\d{3,})',ref or '')
+    need(match,'变更冻结依据须引用完整提交号:D-编号')
+    revision, decision = match.groups()
+    need(git('merge-base',revision,tip,optional=True).decode().strip() == revision,
+         '授权提交不在当前历史中')
+    source = View(revision)
+    entries = records(source.text(DECISION),'D')
+    need(decision in entries,'授权决策不存在')
+    body = entries[decision][1]
+    need(field(body,'状态') == '生效' and field(body,'用户确认') == '已批准'
+         and field(body,'变更功能') == key and field(body,'原计划摘要') == previous,
+         '决策未批准本功能相应的冻结变更')
+    need(re.fullmatch(r'(?:chat|doc):[\w./#-]+',field(body,'授权出处')),'需要用户确认消息或文档的可追溯引用')
+    if require_current:
+        current = records(View(tip).text(DECISION),'D').get(decision)
+        need(current == entries[decision],'授权决策已经变化或失效')
+    return digest(plan(source,documents(source),key,independent))
 
 
 def verify(s, harness_only=False):
@@ -114,6 +135,8 @@ def accept(s,path):
     receipt = dict(schema=1,feature=key,run=rid,verified_at=v['time'],fingerprint=fp,
                    plan_digest=digest(s['plan']),independent=s['plan']['independent'],checks=v['checks'],
                    evaluation=review,artifacts=attachments)
+    if s.get('plan_changes'):
+        receipt['plan_changes'] = s['plan_changes']
     target = f'tests/evidence/{key}/{rid}.json'
     need(not git('ls-tree','HEAD','--',target),'历史证据不可改写')
     text = change_record(key,[(r'^- 状态：进行中$',lambda m:'- 状态：已完成')],receipt=target)
@@ -147,6 +170,13 @@ def check_receipt(view,fs,key,s=None):
         need(s and s.get('receipt') == digest(body) and s['run'] == rid and s['feature'] == key, '新证据未经当前 Run 验收')
         original = fs
     basis = plan(source,original,key,receipt['independent'])
+    changes = receipt.get('plan_changes',[])
+    for i,change in enumerate(changes):
+        if 'reference' in change:
+            approved = approved_plan(change['reference'],key,change['previous'],receipt['independent'],origin or head())
+            need(approved == change['current'],'收据与批准版本不符')
+        need(not i or changes[i-1]['current'] == change['previous'],'计划修订链不完整')
+    need(not changes or changes[-1]['current'] == digest(basis),'最后批准的计划与收据不符')
     need(digest(basis) == receipt['plan_digest'] and fingerprint(source,basis) == receipt['fingerprint'],'候选或验收依据与证据不符')
     need(original[key]['criteria_text'] == fs[key]['criteria_text'] and original[key]['scope'] == fs[key]['scope'],
          '已完成功能范围变化，请建立关联变更任务')

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "feature": "F-002",
+  "run": "R-6e8d26d338164456",
+  "verified_at": "2026-12-02T17:32:51.713+08:00",
+  "fingerprint": "8bf5199d9b50033959d35e40cf20e492c240a9e33cc7e7c0b5dad2f7c377f943",
+  "plan_digest": "3de86ee595fdbd9bfe83d28059e4ce1a3122c20032b22aa005430ab80dbd9e1e",
+  "independent": true,
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 46797,
+      "tests": 9
+    },
+    {
+      "name": "test",
+      "status": "SKIPPED",
+      "exit_code": null,
+      "scope_base": "cf4887a14d5522329809313be59f30115b3e873b",
+      "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+    }
+  ],
+  "evaluation": {
+    "evaluator": "codex-independent-evaluator-x004",
+    "independent": true,
+    "environment": "macOS arm64，Python 3.13.9，独立临时克隆，正常 Git Hooks。",
+    "limitations": "限 X-004。夹具模拟用户确认，只证明机器能核对引用和版本；外部会话和真实用户身份应由实际项目核实。",
+    "criteria": [
+      {
+        "id": "AC-1",
+        "operation": "独立改变验收命令和条件，比较无依据、引用不存在、待确认、已废弃、其他功能、摘要及目标不匹配等情形。",
+        "observation": "均拒绝，逐次回查的旧计划摘要和验证指纹均保持。三个非验收运行命令可凭原因更新且旧验证失效。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-002/R-6e8d26d338164456/independent-checks.json"
+      },
+      {
+        "id": "AC-2",
+        "operation": "将批准决策与变更目标绑定到真实 Git 版本，验证、签发和交付；另从失败产品实现修复到正常交付。",
+        "observation": "批准变更后旧评估拒绝；收据逐步保留新旧摘要、原因、批准引用。两个临时产品正常结束并核查历史收据，Harness 原生自测 9/9。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-002/R-6e8d26d338164456/independent-checks.json"
+      }
+    ]
+  },
+  "artifacts": {
+    "tests/evidence/F-002/R-6e8d26d338164456/independent-checks.json": "b5c554abe102cce0f4f23c678967416c34525580fd5e58ce34fc634daf7a7298"
+  }
+}

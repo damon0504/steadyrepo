@@ -267,6 +267,7 @@ def parser():
             cmd.add_argument('run',nargs='?')
         if name == 'refreeze':
             cmd.add_argument('--reason',required=True)
+            cmd.add_argument('--approval',help='已批准决策的完整提交号:D-编号')
     return p
 
 
@@ -310,7 +311,20 @@ def dispatch(a):
         rt.owner(s)
         rt.note(a.reason)
         basis = plan(View(),documents(View()),s['feature'],s['plan']['independent'])
-        rt.event(s,'plan.refreeze',previous=digest(s['plan']),current=digest(basis),reason=a.reason)
+        if basis == s['plan']:
+            return dict(status='PASS',changed=False)
+        previous = digest(s['plan'])
+        change = dict(previous=previous,current=digest(basis),reason=a.reason)
+        prior = s['plan']
+        commands = dict(prior['commands'])
+        for name in ('setup','dev','health'):
+            commands[name] = basis['commands'][name]
+        if dict(prior,commands=commands) != basis:
+            approved = ev.approved_plan(a.approval,s['feature'],previous,basis['independent'],head(),require_current=True)
+            need(approved == change['current'],'授权提交中的计划与拟冻结内容不同')
+            change['reference'] = a.approval
+        rt.event(s,'plan.refreeze',**change)
+        s.setdefault('plan_changes',[]).append(change)
         s['plan'] = basis
         s.pop('verification',None)
         rt.save(s)

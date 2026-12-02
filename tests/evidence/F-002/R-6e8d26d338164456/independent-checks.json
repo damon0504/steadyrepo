@@ -1,0 +1,1399 @@
+{
+  "candidate": "8bf5199d9b50033959d35e40cf20e492c240a9e33cc7e7c0b5dad2f7c377f943",
+  "base": "cf4887a14d5522329809313be59f30115b3e873b",
+  "os": "Darwin",
+  "python": "3.13.9",
+  "feature": "X-004",
+  "lines": [
+    ".harness/harness.py:310",
+    ".harness/tools/evidence.py:36",
+    ".harness/tools/evidence.py:173"
+  ],
+  "steps": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "init",
+        "-q"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "setup"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"harness\": \"Git Hooks 已启用\",\n  \"product\": \"NOT_CONFIGURED\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "空白模板"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "登记需求"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "start",
+        "F-001",
+        "--independent"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"session\": \"builder\",\n  \"plan_digest\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "verify"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "test_greeting (test_greeting.Greeting.test_greeting) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n{\n  \"status\": \"PASS\",\n  \"checks\": [\n    {\n      \"name\": \"documents\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    }\n  ],\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\",\n  \"plan_digest\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n  \"feature\": \"待产品验收\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:30.138+08:00\"\n  },\n  \"plan_digest\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": false,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"changed\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        ".harness/config.json"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": null,\n  \"plan_digest\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": false,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "accept",
+        "<fixture>/review.json"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"缺少当前候选通过的机器验证\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "verify"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "test_greeting (test_greeting.Greeting.test_greeting) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n{\n  \"status\": \"PASS\",\n  \"checks\": [\n    {\n      \"name\": \"documents\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    }\n  ],\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\",\n  \"plan_digest\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n  \"feature\": \"待产品验收\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        ".harness/config.json"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": null,\n  \"plan_digest\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": false,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "accept",
+        "<fixture>/review.json"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"缺少当前候选通过的机器验证\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "verify"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "test_greeting (test_greeting.Greeting.test_greeting) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n{\n  \"status\": \"PASS\",\n  \"checks\": [\n    {\n      \"name\": \"documents\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    }\n  ],\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\",\n  \"plan_digest\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n  \"feature\": \"待产品验收\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        ".harness/config.json"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": null,\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": false,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "accept",
+        "<fixture>/review.json"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"缺少当前候选通过的机器验证\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "verify"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "test_greeting (test_greeting.Greeting.test_greeting) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n{\n  \"status\": \"PASS\",\n  \"checks\": [\n    {\n      \"name\": \"documents\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    }\n  ],\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"feature\": \"待产品验收\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"变更冻结依据须引用完整提交号:D-编号\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": false,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "697698637f5c73af745462e08a8c92af9eae4e8c\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"变更冻结依据须引用完整提交号:D-编号\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": false,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "待确认"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"变更冻结依据须引用完整提交号:D-编号\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": false,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "0000000000000000000000000000000000000000:D-001"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"授权提交不在当前历史中\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": false,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "697698637f5c73af745462e08a8c92af9eae4e8c:D-017"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"授权决策不存在\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": false,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md",
+        "docs/decision.md"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "未验证：变更模拟批准记录"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "18020affe70fefe1106ee798e3e8243145f20283\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "18020affe70fefe1106ee798e3e8243145f20283:D-001"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"决策未批准本功能相应的冻结变更\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    },\n    {\n      \"seq\": 17,\n      \"time\": \"2026-12-02T17:32:34.340+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"18020affe70fefe1106ee798e3e8243145f20283\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": true,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md",
+        "docs/decision.md"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "未验证：变更模拟批准记录"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "db4cae76e534d5b3c5963819fe6b117fd6a4002d\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "db4cae76e534d5b3c5963819fe6b117fd6a4002d:D-001"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"决策未批准本功能相应的冻结变更\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    },\n    {\n      \"seq\": 17,\n      \"time\": \"2026-12-02T17:32:34.340+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"18020affe70fefe1106ee798e3e8243145f20283\"\n    },\n    {\n      \"seq\": 18,\n      \"time\": \"2026-12-02T17:32:35.059+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"db4cae76e534d5b3c5963819fe6b117fd6a4002d\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": true,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md",
+        "docs/decision.md"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "未验证：变更模拟批准记录"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "5cfb154abaa457a88473d27833796a3aef7592bc\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "5cfb154abaa457a88473d27833796a3aef7592bc:D-001"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"决策未批准本功能相应的冻结变更\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    },\n    {\n      \"seq\": 17,\n      \"time\": \"2026-12-02T17:32:34.340+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"18020affe70fefe1106ee798e3e8243145f20283\"\n    },\n    {\n      \"seq\": 18,\n      \"time\": \"2026-12-02T17:32:35.059+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"db4cae76e534d5b3c5963819fe6b117fd6a4002d\"\n    },\n    {\n      \"seq\": 19,\n      \"time\": \"2026-12-02T17:32:35.659+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"5cfb154abaa457a88473d27833796a3aef7592bc\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": true,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md",
+        "docs/decision.md"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "未验证：变更模拟批准记录"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "763a357a3d8364071751b606cbb239dcaf2f10ac\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "763a357a3d8364071751b606cbb239dcaf2f10ac:D-001"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"决策未批准本功能相应的冻结变更\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    },\n    {\n      \"seq\": 17,\n      \"time\": \"2026-12-02T17:32:34.340+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"18020affe70fefe1106ee798e3e8243145f20283\"\n    },\n    {\n      \"seq\": 18,\n      \"time\": \"2026-12-02T17:32:35.059+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"db4cae76e534d5b3c5963819fe6b117fd6a4002d\"\n    },\n    {\n      \"seq\": 19,\n      \"time\": \"2026-12-02T17:32:35.659+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"5cfb154abaa457a88473d27833796a3aef7592bc\"\n    },\n    {\n      \"seq\": 20,\n      \"time\": \"2026-12-02T17:32:36.256+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"763a357a3d8364071751b606cbb239dcaf2f10ac\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": true,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md",
+        "docs/decision.md"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "未验证：变更模拟批准记录"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "14114cb6d04eb6d3e822c69cfbed3d9a88cd1848\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "14114cb6d04eb6d3e822c69cfbed3d9a88cd1848:D-001"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"需要用户确认消息或文档的可追溯引用\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    },\n    {\n      \"seq\": 17,\n      \"time\": \"2026-12-02T17:32:34.340+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"18020affe70fefe1106ee798e3e8243145f20283\"\n    },\n    {\n      \"seq\": 18,\n      \"time\": \"2026-12-02T17:32:35.059+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"db4cae76e534d5b3c5963819fe6b117fd6a4002d\"\n    },\n    {\n      \"seq\": 19,\n      \"time\": \"2026-12-02T17:32:35.659+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"5cfb154abaa457a88473d27833796a3aef7592bc\"\n    },\n    {\n      \"seq\": 20,\n      \"time\": \"2026-12-02T17:32:36.256+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"763a357a3d8364071751b606cbb239dcaf2f10ac\"\n    },\n    {\n      \"seq\": 21,\n      \"time\": \"2026-12-02T17:32:36.884+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"14114cb6d04eb6d3e822c69cfbed3d9a88cd1848\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": true,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md",
+        "docs/decision.md"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "未验证：变更模拟批准记录"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "aa184a289670883cfd04def76a9eb794aba20666\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md",
+        "docs/decision.md"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "未验证：变更模拟批准记录"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "3ddc8030466c32194fcc8e949ef9a21049ee82c2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "3ddc8030466c32194fcc8e949ef9a21049ee82c2:D-001"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"决策未批准本功能相应的冻结变更\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "aa184a289670883cfd04def76a9eb794aba20666:D-001"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"授权决策已经变化或失效\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    },\n    {\n      \"seq\": 17,\n      \"time\": \"2026-12-02T17:32:34.340+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"18020affe70fefe1106ee798e3e8243145f20283\"\n    },\n    {\n      \"seq\": 18,\n      \"time\": \"2026-12-02T17:32:35.059+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"db4cae76e534d5b3c5963819fe6b117fd6a4002d\"\n    },\n    {\n      \"seq\": 19,\n      \"time\": \"2026-12-02T17:32:35.659+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"5cfb154abaa457a88473d27833796a3aef7592bc\"\n    },\n    {\n      \"seq\": 20,\n      \"time\": \"2026-12-02T17:32:36.256+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"763a357a3d8364071751b606cbb239dcaf2f10ac\"\n    },\n    {\n      \"seq\": 21,\n      \"time\": \"2026-12-02T17:32:36.884+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"14114cb6d04eb6d3e822c69cfbed3d9a88cd1848\"\n    },\n    {\n      \"seq\": 22,\n      \"time\": \"2026-12-02T17:32:37.516+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"aa184a289670883cfd04def76a9eb794aba20666\"\n    },\n    {\n      \"seq\": 23,\n      \"time\": \"2026-12-02T17:32:38.003+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"3ddc8030466c32194fcc8e949ef9a21049ee82c2\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": true,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "docs/feature-list.md",
+        "docs/decision.md"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "未验证：变更模拟批准记录"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "6f8275c5fa493d1131162ebc5301a97865a5c2e9\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "6f8275c5fa493d1131162ebc5301a97865a5c2e9:D-001"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"授权提交中的计划与拟冻结内容不同\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": {\n    \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\",\n    \"checks\": [\n      {\n        \"name\": \"documents\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0\n      },\n      {\n        \"name\": \"test\",\n        \"status\": \"PASS\",\n        \"exit_code\": 0,\n        \"duration_ms\": 28,\n        \"tests\": 1\n      }\n    ],\n    \"status\": \"PASS\",\n    \"time\": \"2026-12-02T17:32:33.201+08:00\"\n  },\n  \"plan_digest\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    },\n    {\n      \"seq\": 17,\n      \"time\": \"2026-12-02T17:32:34.340+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"18020affe70fefe1106ee798e3e8243145f20283\"\n    },\n    {\n      \"seq\": 18,\n      \"time\": \"2026-12-02T17:32:35.059+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"db4cae76e534d5b3c5963819fe6b117fd6a4002d\"\n    },\n    {\n      \"seq\": 19,\n      \"time\": \"2026-12-02T17:32:35.659+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"5cfb154abaa457a88473d27833796a3aef7592bc\"\n    },\n    {\n      \"seq\": 20,\n      \"time\": \"2026-12-02T17:32:36.256+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"763a357a3d8364071751b606cbb239dcaf2f10ac\"\n    },\n    {\n      \"seq\": 21,\n      \"time\": \"2026-12-02T17:32:36.884+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"14114cb6d04eb6d3e822c69cfbed3d9a88cd1848\"\n    },\n    {\n      \"seq\": 22,\n      \"time\": \"2026-12-02T17:32:37.516+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"aa184a289670883cfd04def76a9eb794aba20666\"\n    },\n    {\n      \"seq\": 23,\n      \"time\": \"2026-12-02T17:32:38.003+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"3ddc8030466c32194fcc8e949ef9a21049ee82c2\"\n    },\n    {\n      \"seq\": 24,\n      \"time\": \"2026-12-02T17:32:38.760+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"6f8275c5fa493d1131162ebc5301a97865a5c2e9\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": true,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "refreeze",
+        "--reason",
+        "模拟用户确认",
+        "--approval",
+        "6f8275c5fa493d1131162ebc5301a97865a5c2e9:D-001"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "report"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"feature\": \"F-001\",\n  \"status\": \"ACTIVE\",\n  \"started\": \"2026-12-02T17:32:29.290+08:00\",\n  \"ended\": null,\n  \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\",\n  \"final\": null,\n  \"session\": \"builder\",\n  \"owner_process_alive\": true,\n  \"handed_off\": false,\n  \"candidate\": null,\n  \"plan_digest\": \"819b6e2f39a67d4f62e80baadbbf3791f585887b86e5f59d6270a59672b5409c\",\n  \"evidence\": \".harness/runtime/runs/R-9b2814c46d1b496a\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"time\": \"2026-12-02T17:32:29.292+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"run.start\",\n      \"base\": \"697698637f5c73af745462e08a8c92af9eae4e8c\"\n    },\n    {\n      \"seq\": 2,\n      \"time\": \"2026-12-02T17:32:29.740+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 3,\n      \"time\": \"2026-12-02T17:32:29.769+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 4,\n      \"time\": \"2026-12-02T17:32:30.139+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\"\n    },\n    {\n      \"seq\": 5,\n      \"time\": \"2026-12-02T17:32:30.307+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n      \"current\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 6,\n      \"time\": \"2026-12-02T17:32:30.861+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 7,\n      \"time\": \"2026-12-02T17:32:30.889+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 27,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 8,\n      \"time\": \"2026-12-02T17:32:31.224+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"ca53d1975733c01aa99c942fde042b395babd5159ccdffc24298a9f1927cb8d7\"\n    },\n    {\n      \"seq\": 9,\n      \"time\": \"2026-12-02T17:32:31.294+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"e1a132aa130135001a396d60713ca23db328cc93cc8d188c92962056e31d88e4\",\n      \"current\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 10,\n      \"time\": \"2026-12-02T17:32:31.791+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 11,\n      \"time\": \"2026-12-02T17:32:31.817+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 25,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 12,\n      \"time\": \"2026-12-02T17:32:32.143+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"f174e27829517c80c7b3c39c04afed8197463719150aebeb3ff0e559d093dc7c\"\n    },\n    {\n      \"seq\": 13,\n      \"time\": \"2026-12-02T17:32:32.216+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"3b4f31423d4d528f0ca9ee82fcc9f1baa4d7e2abdae7eb1749a829fb5bc6549d\",\n      \"current\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"reason\": \"模拟用户确认\"\n    },\n    {\n      \"seq\": 14,\n      \"time\": \"2026-12-02T17:32:32.772+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.started\"\n    },\n    {\n      \"seq\": 15,\n      \"time\": \"2026-12-02T17:32:32.802+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"test.finished\",\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    },\n    {\n      \"seq\": 16,\n      \"time\": \"2026-12-02T17:32:33.202+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"verify.finished\",\n      \"status\": \"PASS\",\n      \"fingerprint\": \"95fe163036f5b1eb1f7e7761818b17fcdc1f4864a2526acee6a41b4535850336\"\n    },\n    {\n      \"seq\": 17,\n      \"time\": \"2026-12-02T17:32:34.340+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"18020affe70fefe1106ee798e3e8243145f20283\"\n    },\n    {\n      \"seq\": 18,\n      \"time\": \"2026-12-02T17:32:35.059+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"db4cae76e534d5b3c5963819fe6b117fd6a4002d\"\n    },\n    {\n      \"seq\": 19,\n      \"time\": \"2026-12-02T17:32:35.659+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"5cfb154abaa457a88473d27833796a3aef7592bc\"\n    },\n    {\n      \"seq\": 20,\n      \"time\": \"2026-12-02T17:32:36.256+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"763a357a3d8364071751b606cbb239dcaf2f10ac\"\n    },\n    {\n      \"seq\": 21,\n      \"time\": \"2026-12-02T17:32:36.884+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"14114cb6d04eb6d3e822c69cfbed3d9a88cd1848\"\n    },\n    {\n      \"seq\": 22,\n      \"time\": \"2026-12-02T17:32:37.516+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"aa184a289670883cfd04def76a9eb794aba20666\"\n    },\n    {\n      \"seq\": 23,\n      \"time\": \"2026-12-02T17:32:38.003+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"3ddc8030466c32194fcc8e949ef9a21049ee82c2\"\n    },\n    {\n      \"seq\": 24,\n      \"time\": \"2026-12-02T17:32:38.760+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"git\",\n      \"event\": \"git.commit\",\n      \"commit\": \"6f8275c5fa493d1131162ebc5301a97865a5c2e9\"\n    },\n    {\n      \"seq\": 25,\n      \"time\": \"2026-12-02T17:32:39.388+08:00\",\n      \"run\": \"R-9b2814c46d1b496a\",\n      \"feature\": \"F-001\",\n      \"source\": \"cli\",\n      \"event\": \"plan.refreeze\",\n      \"previous\": \"1bacaa6d6c934bc629d476684c1b15b76ee5f2bb9dbcbef95208feabd28e2587\",\n      \"current\": \"819b6e2f39a67d4f62e80baadbbf3791f585887b86e5f59d6270a59672b5409c\",\n      \"reason\": \"模拟用户确认\",\n      \"reference\": \"6f8275c5fa493d1131162ebc5301a97865a5c2e9:D-001\"\n    }\n  ],\n  \"gaps\": [],\n  \"unfinished_operations\": {},\n  \"coverage\": {\n    \"cli\": true,\n    \"git\": true,\n    \"codex\": false\n  },\n  \"root_cause\": \"待核实，错误摘要是机器观察\",\n  \"next\": \"核查失败或未结束的操作、当前 Git 差异及证据；修复后重新验证\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "accept",
+        "<fixture>/review.json"
+      ],
+      "expected": 5,
+      "rc": 5,
+      "stdout": "",
+      "stderr": "{\"status\": \"BLOCKED\", \"reason\": \"缺少当前候选通过的机器验证\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "verify"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "test_greeting (test_greeting.Greeting.test_greeting) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n{\n  \"status\": \"PASS\",\n  \"checks\": [\n    {\n      \"name\": \"documents\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 28,\n      \"tests\": 1\n    }\n  ],\n  \"run\": \"R-9b2814c46d1b496a\",\n  \"fingerprint\": \"4d65eb0a8d01c546b21392aa019af98a3bb0d22ccb9bdb4ba3b73328b25eecc6\",\n  \"plan_digest\": \"819b6e2f39a67d4f62e80baadbbf3791f585887b86e5f59d6270a59672b5409c\",\n  \"feature\": \"待产品验收\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "accept",
+        "<fixture>/review.json"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"receipt\": \"tests/evidence/F-001/R-9b2814c46d1b496a.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "交付获批目标"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"result\": \"COMPLETED\",\n  \"commit\": \"dc18a9584a29cc491564544264edd2466c21b40e\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "evidence",
+        "F-001"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"original_commit\": \"dc18a9584a29cc491564544264edd2466c21b40e\",\n  \"receipt\": \"tests/evidence/F-001/R-9b2814c46d1b496a.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "init",
+        "-q"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "setup"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"harness\": \"Git Hooks 已启用\",\n  \"product\": \"NOT_CONFIGURED\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "空白模板"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "登记需求"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "start",
+        "F-001",
+        "--independent"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"run\": \"R-332a9858682a49a0\",\n  \"session\": \"builder\",\n  \"plan_digest\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "verify"
+      ],
+      "expected": 1,
+      "rc": 1,
+      "stdout": "test_greeting (test_greeting.Greeting.test_greeting) ... FAIL\n\n======================================================================\nFAIL: test_greeting (test_greeting.Greeting.test_greeting)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private<fixture>/project/tests/test_greeting.py\", line 5, in test_greeting\n    self.assertEqual(greet(), 'hello')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: 'incorrect' != 'hello'\n- incorrect\n+ hello\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n{\n  \"status\": \"FAIL\",\n  \"checks\": [\n    {\n      \"name\": \"documents\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"test\",\n      \"status\": \"FAIL\",\n      \"exit_code\": 1,\n      \"duration_ms\": 36,\n      \"summary\": [\n        \"FAIL: test_greeting (test_greeting.Greeting.test_greeting)\",\n        \"File \\\"[已过滤].py\\\", line 5, in test_greeting\",\n        \"self.assertEqual(greet(), 'hello')\",\n        \"AssertionError: 'incorrect' != 'hello'\",\n        \"FAILED (failures=1)\"\n      ]\n    }\n  ],\n  \"run\": \"R-332a9858682a49a0\",\n  \"fingerprint\": \"80549697267fea6aaa52b02a2d396c70eebf128cc7c3f61a47cac2ee733b08be\",\n  \"plan_digest\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n  \"feature\": \"待产品验收\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "verify"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "test_greeting (test_greeting.Greeting.test_greeting) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n{\n  \"status\": \"PASS\",\n  \"checks\": [\n    {\n      \"name\": \"documents\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"test\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"duration_ms\": 31,\n      \"tests\": 1\n    }\n  ],\n  \"run\": \"R-332a9858682a49a0\",\n  \"fingerprint\": \"09c7a1fa71ae1925a3b94bbc5f80f43be3ac194d629e7c60eae0278680d64d21\",\n  \"plan_digest\": \"6335907c520fe173bb1001fe935bb5b4bffb92b2747f606ade5c5ca5a133581a\",\n  \"feature\": \"待产品验收\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "accept",
+        "<fixture>/review.json"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"receipt\": \"tests/evidence/F-001/R-332a9858682a49a0.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "add",
+        "."
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Harness Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "普通实现修复"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n{\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "finish"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"result\": \"COMPLETED\",\n  \"commit\": \"2a8cf5f12df49449fede7fcec6af7e80636bbb2b\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        ".harness/harness.py",
+        "evidence",
+        "F-001"
+      ],
+      "expected": 0,
+      "rc": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"original_commit\": \"2a8cf5f12df49449fede7fcec6af7e80636bbb2b\",\n  \"receipt\": \"tests/evidence/F-001/R-332a9858682a49a0.json\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}

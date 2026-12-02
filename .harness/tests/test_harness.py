@@ -246,6 +246,43 @@ class Project(unittest.TestCase):
         self.cli('test',code=5)
         self.assertIn('日志缺失',self.cli('report'))
 
+    def test_approved_plan_change(self):
+        self.start()
+        self.implement()
+        initial = self.verify()
+        self.write(FEATURE,self.read(FEATURE).replace('- [ ] 返回 hello','- [ ] 返回问候字符串 hello'))
+        self.cli('refreeze','--reason','措辞调整',code=5)
+        self.cli('refreeze','--reason','确认请求','--approval','待确认',code=5)
+        before = json.loads(self.cli('report'))
+        self.assertEqual(before['plan_digest'],initial['plan_digest'])
+        self.assertEqual(before['candidate']['fingerprint'],initial['fingerprint'])
+        path = 'docs/decision.md'
+        body = ('\n### D-001 | 明确问候语\n\n- 时间：2026-01-01 10:00\n- 状态：生效\n'
+                '- 替代：无\n- 用户确认：待确认\n- 变更功能：F-001\n- 授权出处：chat:fixture/message-1\n'
+                '- 原计划摘要：'+initial['plan_digest']+'\n\n#### 背景\n\n明确类型。\n\n'
+                '#### 决策\n\n问候语须为字符串。\n\n#### 依据\n\n夹具模拟用户决定。\n')
+        self.write(path,self.read(path)+body)
+        self.git('add','.')
+        self.git('commit','-qm','未验证：记录提案')
+        pending = self.git('rev-parse','HEAD').strip()
+        self.cli('refreeze','--reason','确认请求','--approval',pending+':D-001',code=5)
+        self.write(path,self.read(path).replace('用户确认：待确认','用户确认：已批准'))
+        self.git('add',path)
+        self.git('commit','-qm','未验证：夹具记录用户批准')
+        ref = self.git('rev-parse','HEAD').strip()+':D-001'
+        self.cli('refreeze','--reason','确认类型','--approval',ref)
+        self.assertIsNone(json.loads(self.cli('report'))['candidate'])
+        self.cli('accept',self.review(initial),code=5)
+        self.cli('accept',self.review(self.verify()))
+        receipt=json.loads(self.read(f'tests/evidence/F-001/{self.rid}.json'))
+        change, = receipt['plan_changes']
+        self.assertEqual((change['reference'],change['previous'],change['current']),
+                         (ref,initial['plan_digest'],receipt['plan_digest']))
+        self.git('add','.')
+        self.git('commit','-qm','交付新计划')
+        self.cli('finish')
+        self.cli('evidence','F-001')
+
     def test_dev_interruption_and_simulated_hook(self):
         self.register()
         cfg=json.loads(self.read(CONFIG))
