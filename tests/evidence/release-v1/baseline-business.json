@@ -1,0 +1,126 @@
+{
+  "base": "a9ddd0249768902dcd46c20b64604caf45a36ef2",
+  "product": "291ec91252bc041461c5b7ec24fd5e24b31efa2c",
+  "seconds": 0.2904,
+  "calls": [
+    {
+      "args": [
+        "add",
+        "月刊",
+        "12.30"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 28.38
+    },
+    {
+      "args": [
+        "add",
+        "影音",
+        "7.70"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 26.84
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "stdout": "影音\t7.70\n月刊\t12.30\n合计\t20.00\n",
+      "stderr": "",
+      "ms": 23.34
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "stdout": "影音\t7.70\n月刊\t12.30\n合计\t20.00\n",
+      "stderr": "",
+      "ms": 23.77
+    },
+    {
+      "args": [
+        "delete",
+        "月刊"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 25.14
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "stdout": "影音\t7.70\n合计\t7.70\n",
+      "stderr": "",
+      "ms": 22.75
+    },
+    {
+      "args": [
+        "add",
+        "无效",
+        "0"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "usage: subscriptions.py add [-h] [--category CATEGORY] name amount\nsubscriptions.py add: error: argument amount: 金额超出有效范围\n",
+      "ms": 23.02
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "stdout": "影音\t7.70\n合计\t7.70\n",
+      "stderr": "",
+      "ms": 23.79
+    },
+    {
+      "args": [
+        "add",
+        "无效",
+        "-1.50"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "usage: subscriptions.py add [-h] [--category CATEGORY] name amount\nsubscriptions.py add: error: argument amount: 请输入正数金额，最多两位小数\n",
+      "ms": 23.29
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "stdout": "影音\t7.70\n合计\t7.70\n",
+      "stderr": "",
+      "ms": 23.61
+    },
+    {
+      "args": [
+        "add",
+        "无效",
+        "apple"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "usage: subscriptions.py add [-h] [--category CATEGORY] name amount\nsubscriptions.py add: error: argument amount: 请输入正数金额，最多两位小数\n",
+      "ms": 22.77
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "stdout": "影音\t7.70\n合计\t7.70\n",
+      "stderr": "",
+      "ms": 23.69
+    }
+  ]
+}

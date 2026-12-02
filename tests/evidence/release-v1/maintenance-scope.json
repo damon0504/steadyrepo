@@ -1,0 +1,16 @@
+{
+  "base": "a9ddd0249768902dcd46c20b64604caf45a36ef2",
+  "code": 3,
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "test",
+      "status": "NOT_CONFIGURED",
+      "exit_code": null
+    }
+  ]
+}
