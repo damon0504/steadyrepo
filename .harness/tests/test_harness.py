@@ -270,6 +270,44 @@ class Project(unittest.TestCase):
         self.cli('test',code=5)
         self.assertIn('日志缺失',self.cli('report'))
 
+    def test_isolated_delivery(self):
+        self.start()
+        original,old = self.path,self.rid
+        self.write('user-note.txt','用户草稿')
+        self.write('README.md',self.read('README.md')+'\n已暂存内容')
+        self.git('add','README.md')
+        self.write('README.md', self.read('README.md')+'\n未暂存的追加')
+        child = original.parent/'isolated'
+        self.git('worktree','add','-q','--detach',str(child),'HEAD')
+        self.path = child
+        self.env['HARNESS_SESSION'] = 'isolated-builder'
+        self.rid = json.loads(self.cli('start','F-001','--independent','--continues',old))['run']
+        self.implement()
+        self.cli('accept',self.review(self.verify()))
+        self.git('add','.')
+        self.git('commit','-qm','隔离交付')
+        self.cli('finish')
+        delivered = self.git('rev-parse','HEAD').strip()
+        self.path = original
+        args = ('recover','--apply','--confirm-run',old,'--delivered',delivered)
+        self.cli(*args,code=5)
+        self.env['HARNESS_SESSION']='builder'
+        name='docs/session-handoff.md'
+        self.write(name,self.read(name).replace('关联功能：无','关联功能：F-001'))
+        self.cli('handoff')
+        self.env['HARNESS_SESSION']='recipient'
+        def snapshot():
+            return (self.git('diff','--binary'),self.git('diff','--cached','--binary'),
+                    self.read('user-note.txt'),self.git('rev-parse','HEAD'))
+        before=snapshot()
+        self.cli(*args[:-1],before[-1],code=5)
+        for _ in range(2):
+            result=json.loads(self.cli(*args))
+            self.assertEqual((result['result'],result['successor']),('SUPERSEDED',self.rid))
+            self.assertEqual(snapshot(),before)
+        self.assertIsNone(json.loads(self.cli('status'))['run'])
+        self.assertIn(delivered,self.cli('doctor'))
+
     def test_approved_plan_change(self):
         self.start()
         self.implement()

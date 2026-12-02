@@ -60,6 +60,9 @@ def start(a):
              started=rt.now(),status='STARTING',plan=plan(view,fs,key,a.independent),
              limit=config(view)['runtime']['max_run_bytes'])
     s['authorization'] = a.authorization
+    if a.continues:
+        need(re.fullmatch(r'R-[a-f0-9]{16}',a.continues),'原 Run 标识无效')
+        s['continues'] = a.continues
     rt.save(s)
     rt.atomic(rt.LOCK,dict(run=s['run']))
     rt.event(s,'run.start',base=s['base'])
@@ -104,6 +107,7 @@ def report(s):
         if name.endswith('.finished'):
             running.pop(name[:-9],None)
     return dict(run=s['run'],feature=s['feature'],status=s['status'],started=s['started'],ended=s.get('ended'),
+                continues=s.get('continues'),successor=s.get('successor'),
                 base=s['base'],final=s.get('final'),session=s['session'],owner_process_alive=rt.alive(s['pid']),
                 handed_off=s.get('handoff',False),candidate=s.get('verification'),plan_digest=digest(s['plan']),
                 evidence=str(rt.folder(s['run'])),events=events,gaps=gaps,unfinished_operations=running,
@@ -126,7 +130,11 @@ def doctor(a,s):
         fs = ev.audit(view,s)
         active = [k for k,f in fs.items() if f['status'] == '进行中']
         result['active_features'] = active
-        if active != ([s['feature']] if s else []):
+        last = s or latest()
+        retained = (not s and last and last['status'] == 'SUPERSEDED' and active == [last['feature']])
+        if retained:
+            result['retained_workspace'] = '原现场保留；后续工作可在已交付版本继续：'+last['final']
+        elif active != ([s['feature']] if s else []):
             issues.append('核对运行锁与功能状态（可能尚待提交或 finish）')
     except (Problem,OSError,KeyError,TypeError,ValueError) as e:
         issues.append(str(e))
@@ -220,10 +228,47 @@ def finish(s,checkpoint=None):
     return dict(status='PASS',result=status,commit=head(),collection_gap=s.get('collection_gap'))
 
 
+def settle_delivery(a,s):
+    need(a.apply and re.fullmatch(r'R-[a-f0-9]{16}',a.confirm_run or ''),
+         '结清隔离交付须 --apply 并明确 --confirm-run 原Run')
+    locked = s is not None
+    if not locked:
+        s = rt.state(a.confirm_run)
+        need(s['status'] == 'SUPERSEDED','无匹配的已结清原 Run')
+    need(s['run'] == a.confirm_run and re.fullmatch(r'[a-f0-9]{40}|[a-f0-9]{64}',a.delivered),
+         '原 Run 或交付提交无效')
+    if s['status'] == 'SUPERSEDED':
+        need(s['final'] == a.delivered,'重复结清引用的交付版本不符')
+    else:
+        need(s['status'] == 'ACTIVE' and (s.get('handoff') or not rt.alive(s['pid'])),
+             '活动拥有者须先交接；异常退出须核实 Run')
+    need(head() == s['base'] and git('merge-base',s['base'],a.delivered).decode().strip() == s['base'],
+         '隔离交付或原现场与 Run 起点不符')
+    view = View(a.delivered)
+    fs = documents(view)
+    key = s['feature']
+    need(fs[key]['status'] == '已完成' and ev.check_receipt(view,fs,key,tip=a.delivered) == a.delivered,
+         '需要隔离交付的原始提交与正式收据')
+    receipt = json.loads(view.plain(fs[key]['result']))
+    need(receipt.get('predecessor') == dict(run=s['run'],base=s['base']) and receipt['run'] != s['run']
+         and receipt['plan_digest'] == digest(s['plan']),'接续收据与原 Run、起点或冻结计划不符')
+    if s['status'] != 'SUPERSEDED':
+        rt.recovery_event(s,'run.superseded',successor=receipt['run'],commit=a.delivered)
+        s.update(status='SUPERSEDED',successor=receipt['run'],final=a.delivered,ended=rt.now())
+        rt.save(s)
+    if locked:
+        rt.LOCK.unlink()
+    return dict(status='PASS',result='SUPERSEDED',run=s['run'],successor=s['successor'],commit=s['final'],
+                next='原工作树和暂存区保留；在已交付工作树继续开发')
+
+
 def recover(a,s):
+    if a.delivered:
+        return settle_delivery(a,s)
     need(s,'无活动 Run')
     if not a.apply:
         return dict(status='SKIPPED',preview=report(s),head=head(),worktree=git_status())
+    need(s['status'] != 'SUPERSEDED','接续已交付，请用原 Run 和交付提交复核收尾')
     if s['status'] in ('COMPLETED','CANCELLED','BLOCKED'):
         need(s.get('final') == head() and not git_status(),'收尾提交与现场不符')
         if s['status'] == 'COMPLETED':
@@ -260,9 +305,11 @@ def parser():
         if name == 'start':
             cmd.add_argument('--independent',action='store_true')
             cmd.add_argument('--authorization')
+            cmd.add_argument('--continues',help='隔离接续的原 Run ID')
         if name == 'recover':
             cmd.add_argument('--apply',action='store_true')
             cmd.add_argument('--confirm-run')
+            cmd.add_argument('--delivered',help='已独立交付的接续提交完整 SHA')
         if name == 'doctor':
             cmd.add_argument('--health',action='store_true')
         if name == 'finish':

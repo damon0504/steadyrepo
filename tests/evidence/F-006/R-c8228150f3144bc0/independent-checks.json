@@ -1,0 +1,906 @@
+{
+  "steps": [
+    {
+      "scenario": "handoff",
+      "stage": "setup",
+      "command": "git init -q",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "setup",
+      "command": "python .harness/harness.py setup",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "setup",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "setup",
+      "command": "git commit -qm 空白模板",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "setup",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "setup",
+      "command": "git commit -qm 登记需求",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "setup",
+      "command": "git add docs/feature-list.md",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "setup",
+      "command": "git commit -qm 登记下一项",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "setup",
+      "command": "git rev-parse HEAD",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "old-start",
+      "command": "harness start F-001 --independent via live process",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-8e3d5e3a14ae42f7"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "setup",
+      "command": "git add README.md",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-valid",
+      "command": "git worktree add --detach -q <fixture>/handoff-valid 10b4bdcfe2b7eab32026e7fcfc9cbbdac2d40059",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-valid",
+      "command": "python .harness/harness.py start F-001 --independent --continues R-8e3d5e3a14ae42f7",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-23af3bbc259445a8"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-valid",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-valid",
+      "command": "python .harness/harness.py verify",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-valid",
+      "command": "python .harness/harness.py accept <fixture>/review.json",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-valid",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-valid",
+      "command": "git commit -qm 独立隔离交付",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-valid",
+      "command": "git rev-parse HEAD",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-valid",
+      "command": "python .harness/harness.py finish",
+      "expected": 0,
+      "actual": 0,
+      "result": "COMPLETED",
+      "commit": "f1b91e8bd605eb49b001171c65577c4b3ce9a62f"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-valid",
+      "command": "python .harness/harness.py evidence F-001",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "git worktree add --detach -q <fixture>/handoff-wrong-root 10b4bdcfe2b7eab32026e7fcfc9cbbdac2d40059",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "git commit --allow-empty -qm 不同的任务起点",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "python .harness/harness.py start F-001 --independent --continues R-8e3d5e3a14ae42f7",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-c14f17fea9e54b9f"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "python .harness/harness.py verify",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "python .harness/harness.py accept <fixture>/review.json",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "git commit -qm 独立隔离交付",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "git rev-parse HEAD",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "python .harness/harness.py finish",
+      "expected": 0,
+      "actual": 0,
+      "result": "COMPLETED",
+      "commit": "aa25ab5c95e8d18299d7f331067124ba78e31013"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-root",
+      "command": "python .harness/harness.py evidence F-001",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-plan",
+      "command": "git worktree add --detach -q <fixture>/handoff-wrong-plan 10b4bdcfe2b7eab32026e7fcfc9cbbdac2d40059",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-plan",
+      "command": "python .harness/harness.py start F-001 --continues R-8e3d5e3a14ae42f7",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-ffcdf188725a4153"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-plan",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-plan",
+      "command": "python .harness/harness.py verify",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-plan",
+      "command": "python .harness/harness.py accept <fixture>/review.json",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-plan",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-plan",
+      "command": "git commit -qm 独立隔离交付",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-plan",
+      "command": "git rev-parse HEAD",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-plan",
+      "command": "python .harness/harness.py finish",
+      "expected": 0,
+      "actual": 0,
+      "result": "COMPLETED",
+      "commit": "8b93b19a8ec2c1aa685b769e8869edf5b0387249"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-plan",
+      "command": "python .harness/harness.py evidence F-001",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-unlinked",
+      "command": "git worktree add --detach -q <fixture>/handoff-unlinked 10b4bdcfe2b7eab32026e7fcfc9cbbdac2d40059",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-unlinked",
+      "command": "python .harness/harness.py start F-001 --independent",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-d6f68a70cf384850"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-unlinked",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-unlinked",
+      "command": "python .harness/harness.py verify",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-unlinked",
+      "command": "python .harness/harness.py accept <fixture>/review.json",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-unlinked",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-unlinked",
+      "command": "git commit -qm 独立隔离交付",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-unlinked",
+      "command": "git rev-parse HEAD",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-unlinked",
+      "command": "python .harness/harness.py finish",
+      "expected": 0,
+      "actual": 0,
+      "result": "COMPLETED",
+      "commit": "7808a0da55f23e7c40ee8ec9f8cc4a3799011c4d"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-unlinked",
+      "command": "python .harness/harness.py evidence F-001",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-parent",
+      "command": "git worktree add --detach -q <fixture>/handoff-wrong-parent 10b4bdcfe2b7eab32026e7fcfc9cbbdac2d40059",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-parent",
+      "command": "python .harness/harness.py start F-001 --independent --continues R-0000000000000000",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-e0c898164e5c4807"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-parent",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-parent",
+      "command": "python .harness/harness.py verify",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-parent",
+      "command": "python .harness/harness.py accept <fixture>/review.json",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-parent",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-parent",
+      "command": "git commit -qm 独立隔离交付",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-parent",
+      "command": "git rev-parse HEAD",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-parent",
+      "command": "python .harness/harness.py finish",
+      "expected": 0,
+      "actual": 0,
+      "result": "COMPLETED",
+      "commit": "29b942e36f6916aece405434c5adc00716cb90bb"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "deliver-wrong-parent",
+      "command": "python .harness/harness.py evidence F-001",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "live",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-8e3d5e3a14ae42f7 --delivered f1b91e8bd605eb49b001171c65577c4b3ce9a62f",
+      "expected": 5,
+      "actual": 5,
+      "reason": "活动拥有者须先交接；异常退出须核实 Run"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "live",
+      "command": "python .harness/harness.py report",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-8e3d5e3a14ae42f7"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "live",
+      "command": "python .harness/harness.py handoff",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "reject-wrong-root",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-8e3d5e3a14ae42f7 --delivered aa25ab5c95e8d18299d7f331067124ba78e31013",
+      "expected": 5,
+      "actual": 5,
+      "reason": "接续收据与原 Run、起点或冻结计划不符"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "reject-wrong-root",
+      "command": "python .harness/harness.py status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "reject-wrong-plan",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-8e3d5e3a14ae42f7 --delivered 8b93b19a8ec2c1aa685b769e8869edf5b0387249",
+      "expected": 5,
+      "actual": 5,
+      "reason": "接续收据与原 Run、起点或冻结计划不符"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "reject-wrong-plan",
+      "command": "python .harness/harness.py status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "reject-unlinked",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-8e3d5e3a14ae42f7 --delivered 7808a0da55f23e7c40ee8ec9f8cc4a3799011c4d",
+      "expected": 5,
+      "actual": 5,
+      "reason": "接续收据与原 Run、起点或冻结计划不符"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "reject-unlinked",
+      "command": "python .harness/harness.py status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "reject-wrong-parent",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-8e3d5e3a14ae42f7 --delivered 29b942e36f6916aece405434c5adc00716cb90bb",
+      "expected": 5,
+      "actual": 5,
+      "reason": "接续收据与原 Run、起点或冻结计划不符"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "reject-wrong-parent",
+      "command": "python .harness/harness.py status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "reject-not-delivered",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-8e3d5e3a14ae42f7 --delivered 10b4bdcfe2b7eab32026e7fcfc9cbbdac2d40059",
+      "expected": 5,
+      "actual": 5,
+      "reason": "需要隔离交付的原始提交与正式收据"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "reject-not-delivered",
+      "command": "python .harness/harness.py status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "settle",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-1111111111111111 --delivered f1b91e8bd605eb49b001171c65577c4b3ce9a62f",
+      "expected": 5,
+      "actual": 5,
+      "reason": "原 Run 或交付提交无效"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "settle",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-8e3d5e3a14ae42f7 --delivered f1b91e8bd605eb49b001171c65577c4b3ce9a62f",
+      "expected": 0,
+      "actual": 0,
+      "result": "SUPERSEDED",
+      "run": "R-8e3d5e3a14ae42f7",
+      "successor": "R-23af3bbc259445a8",
+      "commit": "f1b91e8bd605eb49b001171c65577c4b3ce9a62f"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "settle",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-8e3d5e3a14ae42f7 --delivered f1b91e8bd605eb49b001171c65577c4b3ce9a62f",
+      "expected": 0,
+      "actual": 0,
+      "result": "SUPERSEDED",
+      "run": "R-8e3d5e3a14ae42f7",
+      "successor": "R-23af3bbc259445a8",
+      "commit": "f1b91e8bd605eb49b001171c65577c4b3ce9a62f"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "settle",
+      "command": "python .harness/harness.py status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "settle",
+      "command": "python .harness/harness.py report",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-8e3d5e3a14ae42f7",
+      "successor": "R-23af3bbc259445a8"
+    },
+    {
+      "scenario": "handoff",
+      "stage": "settle",
+      "command": "python .harness/harness.py doctor",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "handoff",
+      "stage": "settle",
+      "command": "python .harness/harness.py start F-002",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-c51fca9534fc4855"
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "git init -q",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "python .harness/harness.py setup",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "git commit -qm 空白模板",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "git commit -qm 登记需求",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "git add docs/feature-list.md",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "git commit -qm 登记下一项",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "git rev-parse HEAD",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "old-start",
+      "command": "harness start F-001 --independent via live process",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-3e3dd4fc1a7f4f1e"
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "git add README.md",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "deliver-valid",
+      "command": "git worktree add --detach -q <fixture>/exited-valid 7db382e5cbfd01efffc7fb6428d95818f8b5c881",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "deliver-valid",
+      "command": "python .harness/harness.py start F-001 --independent --continues R-3e3dd4fc1a7f4f1e",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-8d20428474de4a40"
+    },
+    {
+      "scenario": "exited",
+      "stage": "deliver-valid",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "deliver-valid",
+      "command": "python .harness/harness.py verify",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "deliver-valid",
+      "command": "python .harness/harness.py accept <fixture>/review.json",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "deliver-valid",
+      "command": "git add .",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "deliver-valid",
+      "command": "git commit -qm 独立隔离交付",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "deliver-valid",
+      "command": "git rev-parse HEAD",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "deliver-valid",
+      "command": "python .harness/harness.py finish",
+      "expected": 0,
+      "actual": 0,
+      "result": "COMPLETED",
+      "commit": "26c8c8a616329f7d4aea2807e64cd95b2302cab1"
+    },
+    {
+      "scenario": "exited",
+      "stage": "deliver-valid",
+      "command": "python .harness/harness.py evidence F-001",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "live",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-3e3dd4fc1a7f4f1e --delivered 26c8c8a616329f7d4aea2807e64cd95b2302cab1",
+      "expected": 5,
+      "actual": 5,
+      "reason": "活动拥有者须先交接；异常退出须核实 Run"
+    },
+    {
+      "scenario": "exited",
+      "stage": "live",
+      "command": "python .harness/harness.py report",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-3e3dd4fc1a7f4f1e"
+    },
+    {
+      "scenario": "exited",
+      "stage": "live",
+      "command": "python .harness/harness.py report",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-3e3dd4fc1a7f4f1e"
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-1111111111111111 --delivered 26c8c8a616329f7d4aea2807e64cd95b2302cab1",
+      "expected": 5,
+      "actual": 5,
+      "reason": "原 Run 或交付提交无效"
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-3e3dd4fc1a7f4f1e --delivered 26c8c8a616329f7d4aea2807e64cd95b2302cab1",
+      "expected": 0,
+      "actual": 0,
+      "result": "SUPERSEDED",
+      "run": "R-3e3dd4fc1a7f4f1e",
+      "successor": "R-8d20428474de4a40",
+      "commit": "26c8c8a616329f7d4aea2807e64cd95b2302cab1"
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "python .harness/harness.py recover --apply --confirm-run R-3e3dd4fc1a7f4f1e --delivered 26c8c8a616329f7d4aea2807e64cd95b2302cab1",
+      "expected": 0,
+      "actual": 0,
+      "result": "SUPERSEDED",
+      "run": "R-3e3dd4fc1a7f4f1e",
+      "successor": "R-8d20428474de4a40",
+      "commit": "26c8c8a616329f7d4aea2807e64cd95b2302cab1"
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "python .harness/harness.py status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "python .harness/harness.py report",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-3e3dd4fc1a7f4f1e",
+      "successor": "R-8d20428474de4a40"
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "python .harness/harness.py doctor",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "scenario": "exited",
+      "stage": "settle",
+      "command": "python .harness/harness.py start F-002",
+      "expected": 0,
+      "actual": 0,
+      "run": "R-bd4a841094ed418a"
+    }
+  ],
+  "observed": {
+    "handoff": {
+      "root": "10b4bdcfe2b7eab32026e7fcfc9cbbdac2d40059",
+      "old": "R-8e3d5e3a14ae42f7",
+      "successor": "R-23af3bbc259445a8",
+      "delivery": "f1b91e8bd605eb49b001171c65577c4b3ce9a62f",
+      "original": {
+        "head": "10b4bdcfe2b7eab32026e7fcfc9cbbdac2d40059",
+        "index_digest": "313b8046be78b89c11dc218e1eca74bbdceeddfdf0ecd9709a83e6e776bfadb7",
+        "index_blob": "512fd9ce347f2dc601587e600107708a3c41f298c1105d9ab6be916a9ed76e46",
+        "work_blob": "ea8e8e1b1fa8429c5dc22e1b85f1b6171c48ed3827d7b77d3899ad0af1077c41",
+        "untracked": {
+          "user-notes.txt": "6093fa91989a12a214942e3d804d58c449a32a2e9a6d1d5bce1f36ce2109e7a2",
+          "notes/details.txt": "b04764ae414cb98212325e638e293370baafba05c219c38c96831e95295e90c5"
+        }
+      },
+      "unchanged": true,
+      "original_lock_removed": true
+    },
+    "exited": {
+      "root": "7db382e5cbfd01efffc7fb6428d95818f8b5c881",
+      "old": "R-3e3dd4fc1a7f4f1e",
+      "successor": "R-8d20428474de4a40",
+      "delivery": "26c8c8a616329f7d4aea2807e64cd95b2302cab1",
+      "original": {
+        "head": "7db382e5cbfd01efffc7fb6428d95818f8b5c881",
+        "index_digest": "313b8046be78b89c11dc218e1eca74bbdceeddfdf0ecd9709a83e6e776bfadb7",
+        "index_blob": "512fd9ce347f2dc601587e600107708a3c41f298c1105d9ab6be916a9ed76e46",
+        "work_blob": "ea8e8e1b1fa8429c5dc22e1b85f1b6171c48ed3827d7b77d3899ad0af1077c41",
+        "untracked": {
+          "user-notes.txt": "6093fa91989a12a214942e3d804d58c449a32a2e9a6d1d5bce1f36ce2109e7a2",
+          "notes/details.txt": "b04764ae414cb98212325e638e293370baafba05c219c38c96831e95295e90c5"
+        }
+      },
+      "unchanged": true,
+      "original_lock_removed": true
+    }
+  },
+  "candidate": "f59fa5295110fb63a66dee13bded37f4ad56fa2319e42c0c909a3ef86683b08a",
+  "base": "d14f9745edbcda1ad6d7aeb11deb0a5354050ba1",
+  "os": "Darwin",
+  "python": "3.13.9",
+  "feature": "X-006",
+  "lines": [
+    ".harness/harness.py:63",
+    ".harness/harness.py:231",
+    ".harness/tools/evidence.py:140"
+  ],
+  "before": {
+    "sha": "a9ddd0249768902dcd46c20b64604caf45a36ef2",
+    "old": "R-5fee3a8625b745f7",
+    "delivered": "037918b3e7bcfb2fe24e598fd943060107471a1a",
+    "sibling_completed": true,
+    "old_finish": 5,
+    "old_still_locked": true,
+    "original_status_unchanged": true
+  }
+}

@@ -137,6 +137,8 @@ def accept(s,path):
                    evaluation=review,artifacts=attachments)
     if s.get('plan_changes'):
         receipt['plan_changes'] = s['plan_changes']
+    if s.get('continues'):
+        receipt['predecessor'] = dict(run=s['continues'],base=s['base'])
     target = f'tests/evidence/{key}/{rid}.json'
     need(not git('ls-tree','HEAD','--',target),'历史证据不可改写')
     text = change_record(key,[(r'^- 状态：进行中$',lambda m:'- 状态：已完成')],receipt=target)
@@ -148,11 +150,11 @@ def accept(s,path):
     return target
 
 
-def history(path):
-    return git('log','-1','--format=%H','--diff-filter=A','HEAD','--',path,optional=True).decode().strip() if head() else ''
+def history(path,tip='HEAD'):
+    return git('log','-1','--format=%H','--diff-filter=A',tip,'--',path,optional=True).decode().strip() if head() else ''
 
 
-def check_receipt(view,fs,key,s=None):
+def check_receipt(view,fs,key,s=None,*,tip='HEAD'):
     path = fs[key]['result'].strip()
     m = re.fullmatch('tests/evidence/'+key+r'/(R-[a-f0-9]{16})\.json',path)
     need(m, f'{key} 缺少验收证据引用')
@@ -160,7 +162,7 @@ def check_receipt(view,fs,key,s=None):
     receipt = json.loads(body)
     rid = m[1]
     need(receipt['schema'] == 1 and receipt['feature'] == key and receipt['run'] == rid, '验收证据身份错误')
-    origin = history(path)
+    origin = history(path,tip)
     source = View(origin) if origin else view
     if origin:
         need(source.plain(path) == body,'历史证据被更改')

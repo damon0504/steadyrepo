@@ -92,6 +92,12 @@ docs/decision.md 的生效决策里记下「用户确认：已批准」「变更
 会话需正常转交时先同步交接文档，执行 handoff，新会话 recover 预览后 recover --apply --session 新标识。
 异常退出时另须 --confirm-run 预览中的RunID，表示已独立确认原会话停用，核对 Git 及未提交改动。
 原占用进程仍活跃时须由原会话显式交接。仅提交而未 finish 时，通过核实提交后恢复收尾。
+活动中出现无关用户文件时可保留原现场，在原 Run 起点的干净 worktree 用
+`start 功能ID --continues 原Run` 接续，沿用冻结条件、独验模式及适用授权，正常验收、提交和 finish。
+原拥有者先正式交接；若已退出，接手者先核对 recover 预览、Git、用户改动与占用状态。
+在原工作树执行 `recover --apply --confirm-run 原Run --delivered 交付提交完整SHA`，
+核对成功后旧 Run 记为 SUPERSEDED，收据和报告可双向定位。原索引及文件原样保留，
+后续开发从已交付工作树继续，合并原工作树的用户改动时另行核对。
 外部阻塞时在独立分支保存明确标为「未验证」的 checkpoint；将阻塞原因、剩余工作、验证缺口、
 解除条件和 checkpoint 引用写入 docs/handoffs/ 下的独立文件。原任务分支仅保留阻塞状态和断点
 并提交，执行 finish --checkpoint 分支名。用户已有改动应留在原工作区。
