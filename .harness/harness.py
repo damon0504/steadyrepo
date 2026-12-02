@@ -131,16 +131,33 @@ def doctor(a,s):
     if not result['git_hooks']['enabled']:
         issues.append('Git Hooks 未启用或配置异常')
     hook_path = Path('.codex/hooks.json')
-    try:
-        names = set(json.loads(hook_path.read_text())['hooks'])
-        need({'SessionStart','PostToolUse','Stop'} <= names,'缺少适配事件')
-        result['codex_config'] = '已配置，实际启用及信任请用 /hooks 核对'
-    except (KeyError,OSError,ValueError,TypeError) as e:
-        result['codex_config'] = '未配置或采集配置异常 '+str(e)
+    result['codex_config'] = '未配置'
+    if hook_path.exists():
+        try:
+            handlers = json.loads(hook_path.read_text())['hooks']
+            for name in ('SessionStart','PostToolUse','Stop'):
+                groups = handlers[name]
+                need(isinstance(groups,list) and groups, f'{name} 没有处理器')
+                commands = []
+                for group in groups:
+                    need(isinstance(group,dict) and isinstance(group.get('hooks'),list),'Hook 组结构无效')
+                    commands.extend(h for h in group['hooks'] if isinstance(h,dict) and h.get('type') == 'command')
+                need(any(isinstance(h.get('command'),str) and '.harness/harness.py' in h['command']
+                         and h['command'].rstrip().endswith(' codex-event') for h in commands),
+                     f'{name} 未连接本仓库回调入口')
+            result['codex_config'] = '已配置；信任及实际启用状态须在客户端 /hooks 核对'
+        except (KeyError,OSError,ValueError,TypeError) as e:
+            result['codex_config'] = '配置异常 '+str(e)
+            issues.append(result['codex_config'])
+    if (rt.RT/'codex-gap.json').exists():
+        result['last_callback_error'] = rt.load(rt.RT/'codex-gap.json')
+        issues.append('曾出现回调采集异常，请核查客户端日志及时间')
     result['unbound_callback'] = rt.load(rt.RT/'unbound.json') if (rt.RT/'unbound.json').exists() else '未观测'
     if s or latest():
         r = report(s or latest())
         result['recent_run'] = r
+        if not s and r['status'] in ('STARTING','ACTIVE'):
+            issues.append('存在没有运行锁的未结束 Run，请核查现场')
         if r['gaps'] or r['unfinished_operations'] or s and not r['owner_process_alive']:
             issues.append('存在采集缺口、未结束操作或原占用进程退出，请核对 recover')
     cfg = config(view)
@@ -259,7 +276,11 @@ def dispatch(a):
     if name == 'setup':
         return setup()
     if name == 'codex-event':
-        return codex_event()
+        try:
+            return codex_event()
+        except (KeyError,ValueError,TypeError,OSError,subprocess.SubprocessError):
+            rt.atomic(rt.RT/'codex-gap.json',dict(time=rt.now(),reason='回调输入、仓库定位或日志写入异常'))
+            raise
     if name == 'pre-commit':
         ev.precommit(s)
     elif name == 'commit-msg':
@@ -323,7 +344,7 @@ def dispatch(a):
         row = rt.execute(name,cmd,s)
         if name == 'check' and not cmd:
             return dict(status='PASS',documents='PASS',product='NOT_CONFIGURED')
-        if s and row['status'] != 'PASS' and s.get('verification'):
+        if name != 'dev' and s and row['status'] != 'PASS' and s.get('verification'):
             s.pop('verification')
             rt.save(s)
         return row
@@ -335,7 +356,7 @@ def main():
     os.chdir(ROOT)
     try:
         need(Path(git('rev-parse','--show-toplevel').decode().strip()).resolve() == ROOT,'请先在项目根目录初始化 Git')
-        if a.command in ('start','finish','handoff','recover','verify','accept','refreeze','clean'):
+        if a.command in ('start','finish','handoff','recover','verify','accept','refreeze','clean','check','test','build'):
             with rt.guard():
                 result = dispatch(a)
         else:

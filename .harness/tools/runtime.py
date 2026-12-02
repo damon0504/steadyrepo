@@ -65,10 +65,13 @@ def guard(name='state'):
                 f.write(b'0')
                 f.flush()
             f.seek(0)
-            msvcrt.locking(f.fileno(),msvcrt.LK_LOCK,1)
+            msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK if name == 'state' else msvcrt.LK_LOCK,1)
         else:
             import fcntl
-            fcntl.flock(f,fcntl.LOCK_EX)
+            try:
+                fcntl.flock(f,fcntl.LOCK_EX | (fcntl.LOCK_NB if name == 'state' else 0))
+            except BlockingIOError:
+                raise Problem('工作区正在执行其他状态变更或验证') from None
         yield
 
 
@@ -94,6 +97,19 @@ def session():
 
 
 def alive(pid):
+    if os.name == 'nt':
+        # Windows os.kill(pid, 0) is not a portable liveness probe.
+        import ctypes
+        from ctypes import wintypes
+        kernel = ctypes.WinDLL('kernel32',use_last_error=True)
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        handle = kernel.OpenProcess(0x00100000,False,pid)  # SYNCHRONIZE
+        if not handle:
+            return ctypes.get_last_error() != 87  # ERROR_INVALID_PARAMETER: no such process
+        try:
+            return kernel.WaitForSingleObject(wintypes.HANDLE(handle),0) != 0
+        finally:
+            kernel.CloseHandle(wintypes.HANDLE(handle))
     try:
         os.kill(pid,0)
         return True
@@ -123,12 +139,19 @@ def read_events(path):
     gaps, events = [], []
     if not mark.exists():
         gaps.append('缺少日志水位')
-    stamp = load(mark) if mark.exists() else {}
+    try:
+        stamp = load(mark) if mark.exists() else {}
+        need(isinstance(stamp,dict),'水位结构无效')
+    except (TypeError,ValueError):
+        stamp = {}
+        gaps.append('日志水位损坏')
     if log.exists():
         for i,line in enumerate(log.read_bytes().splitlines(keepends=True),1):
             try:
                 item = json.loads(line)
-                need(item['seq'] == i and line.endswith(b'\n'), '事件序号或尾部异常')
+                need(isinstance(item,dict) and all(isinstance(item.get(k),str) for k in
+                     ('event','time','source','run','feature')) and item['seq'] == i and line.endswith(b'\n'),
+                     '事件结构、序号或尾部异常')
                 events.append(item)
             except (KeyError,TypeError,ValueError):
                 gaps.append(f'第 {i} 条损坏')
@@ -262,7 +285,7 @@ def execute(name,argv,s=None):
         row['tests'] = test_count(output)
         if not row['tests']:
             row.update(status='SKIPPED',summary=['未检测到已执行的有效测试'])
-    if status != 'PASS':
+    if row['status'] != 'PASS' and 'summary' not in row:
         row['summary'] = diagnostic(output)
     event(s,name+'.finished',**row)
     return row

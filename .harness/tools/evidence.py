@@ -20,6 +20,11 @@ def changed(view, old):
             or (view.files[p][1] != old.files[p][1] and view.read(p) != old.read(p))}
 
 
+def only_core(paths):
+    return any(quality(p) for p in paths) and all(quality(p) or p in (FEATURE,PROGRESS,HANDOFF)
+            or p.startswith(('tests/evidence/','docs/handoffs/')) for p in paths)
+
+
 def candidate(view,s):
     fs = documents(view)
     key = s['feature']
@@ -42,18 +47,22 @@ def verify(s, harness_only=False):
         need(fs[s['feature']]['status'] == '进行中','验证需要进行中的功能')
         fp = candidate(view,s)
         need(candidate(View('index'),s) == fp, '请明确暂存待验证的候选内容')
-        core = any(quality(p) for p in changed(View('index'),View(s['base'])))
+        delta = changed(View('index'),View(s['base']))
+        core = any(quality(p) for p in delta)
         need(not core or s['plan']['independent'] and s.get('authorization'), '核心变更需要独立任务、授权依据与独立验收')
     else:
-        fp,core = None,False
+        fp,core,delta = None,False,set()
     rows = [dict(name='documents',status='PASS',exit_code=0)]
     if core or not s:
         rows.append(execute('harness',harness,s))
     required = cfg['verify']['required']
     for name in ('check','test','build'):
-        if name in required or cfg['commands'][name]:
+        if name == 'test' and not cfg['commands'][name] and only_core(delta):
+            rows.append(dict(name='test',status='SKIPPED',exit_code=None,scope_base=s['base'],
+                             reason='本次只修改 Harness，产品测试未配置；单独核验 Harness 回归'))
+        elif name in required or cfg['commands'][name]:
             rows.append(execute(name,cfg['commands'][name],s))
-    status = next((r['status'] for r in rows if r['status'] != 'PASS'),'PASS')
+    status = next((r['status'] for r in rows if r['status'] != 'PASS' and 'scope_base' not in r),'PASS')
     if s:
         need(candidate(View(),s) == fp == candidate(View('index'),s), '验证期间候选发生变化')
         s['verification'] = dict(fingerprint=fp,checks=rows,status=status,time=now())
@@ -143,7 +152,19 @@ def check_receipt(view,fs,key,s=None):
          '已完成功能范围变化，请建立关联变更任务')
     checks = receipt['checks']
     passed = {c['name'] for c in checks if c['status'] == 'PASS' and c['exit_code'] == 0}
-    need({'documents',*basis['required']} <= passed and len(passed) == len(checks), '机器检查记录不完整')
+    applicable = set(basis['required'])
+    exempt = [c for c in checks if 'scope_base' in c]
+    if exempt:
+        row = exempt[0]
+        base = row['scope_base']
+        need(len(exempt) == 1 and row['name'] == 'test' and row['status'] == 'SKIPPED'
+             and basis['independent'] and not basis['commands']['test'] and 'harness' in passed
+             and re.fullmatch(r'[a-f0-9]{40,64}',base) and only_core(changed(source,View(base))),
+             '项目测试不适用的范围或 Harness 回归证据不符')
+        if origin:
+            need(git('merge-base',base,origin).decode().strip() == base,'无效的维护起点')
+        applicable.discard('test')
+    need({'documents',*applicable} <= passed and len(passed)+len(exempt) == len(checks), '机器检查记录不完整')
     review,attachments = reviewed(dict(receipt['evaluation'],artifacts=list(receipt['artifacts'])),key,rid,basis,source)
     need(review == receipt['evaluation'] and attachments == receipt['artifacts'], '原始验收附件或评估不一致')
     for p,h in attachments.items():
@@ -164,6 +185,11 @@ def audit(view,s=None):
 def precommit(s):
     view = View('index')
     fs = audit(view,s)
+    active = [k for k,f in fs.items() if f['status'] == '进行中']
+    need(not active or s and active == [s['feature']], '暂存的进行中任务与运行锁不一致')
+    if s:
+        need(s['feature'] in fs and fs[s['feature']]['status'] in ('进行中','已完成','已取消','已阻塞'),
+             '暂存的任务状态与运行锁不一致')
     if head():
         old = View(head())
         for path,kind in ((FEATURE,'F'),(DECISION,'D')):

@@ -241,6 +241,13 @@ class Project(unittest.TestCase):
         self.assertTrue(any(e.get('status')=='INTERRUPTED' for e in r['events']))
         self.assertEqual(r['status'],'ACTIVE')
 
+    def test_platform_diagnostics(self):
+        self.write('.codex/hooks.json',json.dumps({'hooks':dict.fromkeys(('SessionStart','PostToolUse','Stop'),[])}))
+        self.assertIn('配置异常',self.cli('doctor',code=5))
+        self.command(CLI+['codex-event'],code=5,input='{}')
+        self.assertIn('last_callback_error',self.cli('doctor',code=5))
+        self.cli('check')
+
     def test_preserve_existing_hooks_and_zero_tests(self):
         self.git('config','core.hooksPath','existing')
         self.cli('setup',code=5)
