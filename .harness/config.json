@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "harness_version": "1.0.0",
+  "commands": {"setup": null, "dev": null, "check": null, "test": null, "build": null, "health": null},
+  "verify": {"required": ["test"]},
+  "diagnostics": {"required_env": []},
+  "runtime": {"retention_days": 30, "max_run_bytes": 10485760}
+}
