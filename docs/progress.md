@@ -2,9 +2,9 @@
 
 ## 当前状态
 
-- 更新时间：2026-12-02 19:13
-- 当前阶段：公开模板双分支发布
-- 整体进展：空白模板与维护版本已独立验收，发布对应关系见 tests/evidence/template-release/publication.json
+- 更新时间：2026-12-02 19:15
+- 当前阶段：双分支模板已公开发布
+- 整体进展：GitHub 默认模板及维护收据已通过远端克隆复验，记录见 tests/evidence/template-release/remote.json
 - 当前重点：维护贡献提交至 main，公开项目从 template 开始
 - 阻塞问题：无
 

@@ -1,0 +1,212 @@
+{
+  "time": "2026-12-02T19:15:46+08:00",
+  "github": {
+    "default_branch": "template",
+    "is_template": true,
+    "license": "MIT",
+    "name": "damon0504/project-harness-template",
+    "visibility": "public"
+  },
+  "source": "5a31c10238a4337badf6cc75ea22de7bee977511",
+  "template": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+  "tree": "23ac673998ae8cf45d2973cde78f82016959398c",
+  "consumer": {
+    "candidate": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+    "branch": "template",
+    "source": "remote",
+    "tracked": 27,
+    "maintenance_entries": 0,
+    "old_receipts": 0,
+    "blank_tasks": 0,
+    "template_selftest": 13,
+    "blank_commands": [
+      "test"
+    ],
+    "blank_business_test_exit": 3,
+    "failed_exit": 1,
+    "failure_finish_exit": 5,
+    "failed_fingerprint": "e2133369740057049622c799cff66e3bf76f4b7c5e9e96aa442b6c28802432d4",
+    "repaired_fingerprint": "7a5592bf59cae36c7d8bd19fabd996a623bce74057090db4cf08e95618b28805",
+    "case": "greeting() returns welcome",
+    "run": "R-ba9f095896574438",
+    "consumer_commit": "99effc5a3a8ec6f178a2555cb4ef4a351bc65272",
+    "receipt": "tests/evidence/F-001/R-ba9f095896574438.json",
+    "consumer_historical_receipt": "PASS",
+    "finish": "COMPLETED",
+    "second_clone_tasks": 0,
+    "root_tree": "23ac673998ae8cf45d2973cde78f82016959398c"
+  },
+  "remote_main": {
+    "head": "2df79c14c4c86970cbdb108df5c3cd8d554c44e9",
+    "receipt": {
+      "status": "PASS",
+      "original_commit": "5a31c10238a4337badf6cc75ea22de7bee977511",
+      "receipt": "tests/evidence/F-008/R-a8789eb481b645cd.json"
+    },
+    "template": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+    "clean": true
+  },
+  "commands": [
+    {
+      "operation": "git clone",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git rev-parse",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git symbolic-ref",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git ls-files",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py setup",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py doctor",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py test",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "operation": "python3 -B .harness/harness.py verify",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git add",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git commit",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py start",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git add",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py verify",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "operation": "python3 -B .harness/harness.py finish",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "operation": "git add",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py verify",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "/usr/local/bin/python3 -B",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py accept",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git add",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git commit",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git rev-parse",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py finish",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py evidence",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git clone",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git rev-parse",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git ls-files",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "python3 -B .harness/harness.py status",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "operation": "git rev-parse",
+      "expected": 0,
+      "actual": 0
+    }
+  ],
+  "environment": "macOS arm64，普通 HTTPS 克隆，无 GitHub 登录配置。回归及 F-001 均在独立临时副本。"
+}
