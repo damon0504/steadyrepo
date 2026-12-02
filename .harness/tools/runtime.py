@@ -327,7 +327,7 @@ def execute(name,argv,s=None):
             proc.stdout.close()
     output = tail.decode(errors='replace')
     row = dict(name=name,status=status,exit_code=code,duration_ms=round(1000*(time.monotonic()-start)))
-    if name in ('test','harness') and (status == 'PASS' or code == 5 and 'NO TESTS RAN' in output):
+    if name in ('test','harness','maintenance') and (status == 'PASS' or code == 5 and 'NO TESTS RAN' in output):
         row['tests'] = test_count(output)
         if not row['tests']:
             row.update(status='SKIPPED',summary=['未检测到已执行的有效测试'])

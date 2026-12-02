@@ -10,8 +10,13 @@ from repository import (CONFIG, FEATURE, HANDOFF, PROGRESS, Problem, View, chang
 from runtime import SENSITIVE_PATTERN, atomic, event, execute, folder, journal, now, owner, safe, save
 
 
+MAINTENANCE_TOOLS = {'maintenance/health/measure.py','maintenance/regression/test_tools.py',
+                     'maintenance/regression/check_x.py'}
+
+
 def quality(path):
-    return path in ('AGENTS.md','docs/clean-state.md') or path.startswith(('.harness/','.githooks/','.codex/')) and path != CONFIG
+    return (path in MAINTENANCE_TOOLS or path in ('AGENTS.md','docs/clean-state.md')
+            or path.startswith(('.harness/','.githooks/','.codex/')) and path != CONFIG)
 
 
 def changed(view, old):
@@ -21,7 +26,10 @@ def changed(view, old):
 
 
 def only_core(paths):
-    return any(quality(p) for p in paths) and all(quality(p) or p in (FEATURE,PROGRESS,HANDOFF)
+    docs = {FEATURE,PROGRESS,HANDOFF}
+    if MAINTENANCE_TOOLS.intersection(paths):
+        docs.add('maintenance/spec/changes.md')
+    return any(quality(p) for p in paths) and all(quality(p) or p in docs
             or p.startswith(('tests/evidence/','docs/handoffs/')) for p in paths)
 
 
@@ -76,6 +84,8 @@ def verify(s, harness_only=False):
     rows = [dict(name='documents',status='PASS',exit_code=0)]
     if core or not s:
         rows.append(execute('harness',harness,s))
+    if MAINTENANCE_TOOLS.intersection(delta):
+        rows.append(execute('maintenance',[sys.executable,'-B','maintenance/regression/test_tools.py','-v'],s))
     required = cfg['verify']['required']
     for name in ('check','test','build'):
         if name == 'test' and not cfg['commands'][name] and only_core(delta):
@@ -193,6 +203,9 @@ def check_receipt(view,fs,key,s=None,*,tip='HEAD'):
              and basis['independent'] and not basis['commands']['test'] and 'harness' in passed
              and re.fullmatch(r'[a-f0-9]{40,64}',base) and only_core(changed(source,View(base))),
              '项目测试不适用的范围或 Harness 回归证据不符')
+        if MAINTENANCE_TOOLS.intersection(changed(source,View(base))):
+            need('maintenance' in passed and any(c['name']=='maintenance' and c.get('tests',0)>0 for c in checks),
+                 '维护工具缺少真实通过的专项回归')
         if origin:
             need(git('merge-base',base,origin).decode().strip() == base,'无效的维护起点')
         applicable.discard('test')

@@ -1,0 +1,623 @@
+{
+  "metrics": {
+    "baseline": {
+      "tracked": 34,
+      "core_lines": 1193,
+      "core_effective": 1045,
+      "agents_lines": 109,
+      "agents_bytes": 6327,
+      "cold_bytes": 7251,
+      "development_bytes": 1114
+    },
+    "groups_match": true,
+    "correct_with_dirty_index": true,
+    "history_verified": [
+      "a9ddd0249768902dcd46c20b64604caf45a36ef2",
+      "c4bbbc4c2ba0553a00b7a4145a4c39298b997d48",
+      "0c39ce9a09447149fd1ea014cba80de3279965c7",
+      "3b1e3bf80408055ee5db43f6bbc8bc8dd4287823",
+      "f48202e811a6daba4ffa870b0059b4b2a1fa0bbd",
+      "350db93a0ea3323305d04f1d00a450d825c8e7e0",
+      "a58d35572721cdd9c8e0e98a8d3bc130df52f711"
+    ]
+  },
+  "entry": {
+    "candidate_checkpoint": "d5b42e0ef3319e8d72334ab8693c95afd07392e5",
+    "exact_index_tree": "2fbe5f187e33d35c95e33aac1c0fe5cdffc17ca4",
+    "positive": {
+      "docchecks": 11,
+      "privacy": 1,
+      "retention": 2
+    },
+    "positive_rc": 0,
+    "fixture_fault": "fceac4d0595225248ebf93ec55ff2c79a8f2bec5",
+    "changed_paths": [
+      ".harness/tools/runtime.py"
+    ],
+    "negative_rc": 1,
+    "reported_failure": "T08.closed-clean",
+    "original_assertions_unchanged": true
+  },
+  "bytecode_recheck": {
+    "evaluator-maint": {
+      "source_bytes": 32,
+      "same_mtime": true,
+      "failed_before_fix": true,
+      "cache_created": true,
+      "after_source_fix_rc": 1,
+      "fixture_argv": [
+        "/usr/local/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ]
+    },
+    "evaluator-maint-latest": {
+      "source_bytes": 32,
+      "same_mtime": true,
+      "failed_before_fix": true,
+      "cache_created": false,
+      "after_source_fix_rc": 0,
+      "fixture_argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ]
+    },
+    "trees": {
+      "evaluator-maint": "a0e9f8328cba0a83cbda485e1ac6e173da28bfa0",
+      "evaluator-maint-latest": "2fbe5f187e33d35c95e33aac1c0fe5cdffc17ca4"
+    },
+    "only_changed_paths": [
+      ".harness/tests/test_harness.py"
+    ]
+  },
+  "gate_fixture_source_tree": "a0e9f8328cba0a83cbda485e1ac6e173da28bfa0",
+  "fingerprint": "3b8fde6f34232c84273db4f3efc34cbf67a02e31d4d37132b20e7a3ae230e8f1",
+  "base": "ad3648d6384c125189c61bca3167f0eded14f2fb",
+  "os": "Darwin",
+  "python": "3.13.9",
+  "feature": "M-001",
+  "lines": [
+    ".harness/tools/evidence.py:13",
+    ".harness/tools/evidence.py:86",
+    ".harness/tools/runtime.py:330",
+    "maintenance/health/measure.py:30",
+    "maintenance/regression/check_x.py:243"
+  ],
+  "gates": [
+    {
+      "case": "maintenance-pass",
+      "commands": [
+        {
+          "command": "git init -q",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py setup",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 空白模板",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add docs/feature-list.md",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 登记质量工具任务",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py start F-001 --independent --authorization 维护专项夹具已批准",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py verify",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py accept <fixture>/review.json",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 交付已验候选",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py finish",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py evidence F-001",
+          "expected": 0,
+          "actual": 0
+        }
+      ],
+      "checks": {
+        "documents": {
+          "status": "PASS",
+          "exit_code": 0
+        },
+        "harness": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 13
+        },
+        "maintenance": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 2
+        },
+        "test": {
+          "status": "SKIPPED",
+          "exit_code": null
+        }
+      },
+      "hashes": {
+        "maintenance/health/measure.py": "67c17688a4633d8fc78e3ddbe866badcab45f63d6a94024ec8841643c85e41fe",
+        "maintenance/regression/check_x.py": "9fe2ef6cb795c423ff8d7c4295c6222026fa04c8e97ba091c805367b31b5419b",
+        "maintenance/regression/test_tools.py": "8b73bd63322e047828039f246d4d6c4090e14520a816e90037d8be3cb690f18b"
+      }
+    },
+    {
+      "case": "arithmetic-error",
+      "commands": [
+        {
+          "command": "git init -q",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py setup",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 空白模板",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add docs/feature-list.md",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 登记质量工具任务",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py start F-001 --independent --authorization 维护专项夹具已批准",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py verify",
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py accept <fixture>/review.json",
+          "expected": 5,
+          "actual": 5
+        }
+      ],
+      "checks": {
+        "documents": {
+          "status": "PASS",
+          "exit_code": 0
+        },
+        "harness": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 13
+        },
+        "maintenance": {
+          "status": "FAIL",
+          "exit_code": 1
+        },
+        "test": {
+          "status": "SKIPPED",
+          "exit_code": null
+        }
+      },
+      "hashes": {
+        "maintenance/health/measure.py": "d73fe2903ae97f44b1449a13b4c97ae3f91d469a17450a673c9ee306287aa197",
+        "maintenance/regression/check_x.py": "9fe2ef6cb795c423ff8d7c4295c6222026fa04c8e97ba091c805367b31b5419b",
+        "maintenance/regression/test_tools.py": "8b73bd63322e047828039f246d4d6c4090e14520a816e90037d8be3cb690f18b"
+      }
+    },
+    {
+      "case": "zero-maintenance",
+      "commands": [
+        {
+          "command": "git init -q",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py setup",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 空白模板",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add docs/feature-list.md",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 登记质量工具任务",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py start F-001 --independent --authorization 维护专项夹具已批准",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py verify",
+          "expected": 4,
+          "actual": 4
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py accept <fixture>/review.json",
+          "expected": 5,
+          "actual": 5
+        }
+      ],
+      "checks": {
+        "documents": {
+          "status": "PASS",
+          "exit_code": 0
+        },
+        "harness": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 13
+        },
+        "maintenance": {
+          "status": "SKIPPED",
+          "exit_code": 5,
+          "tests": 0
+        },
+        "test": {
+          "status": "SKIPPED",
+          "exit_code": null
+        }
+      },
+      "hashes": {
+        "maintenance/health/measure.py": "67c17688a4633d8fc78e3ddbe866badcab45f63d6a94024ec8841643c85e41fe",
+        "maintenance/regression/check_x.py": "9fe2ef6cb795c423ff8d7c4295c6222026fa04c8e97ba091c805367b31b5419b",
+        "maintenance/regression/test_tools.py": "bfe0266228ce9f946d292a09361fb394834c091c3a4560e866720d4eba3c6161"
+      }
+    },
+    {
+      "case": "mixed-unknown",
+      "commands": [
+        {
+          "command": "git init -q",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py setup",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 空白模板",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add docs/feature-list.md",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 登记质量工具任务",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py start F-001 --independent --authorization 维护专项夹具已批准",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py verify",
+          "expected": 3,
+          "actual": 3
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py accept <fixture>/review.json",
+          "expected": 5,
+          "actual": 5
+        }
+      ],
+      "checks": {
+        "documents": {
+          "status": "PASS",
+          "exit_code": 0
+        },
+        "harness": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 13
+        },
+        "maintenance": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 2
+        },
+        "test": {
+          "status": "NOT_CONFIGURED",
+          "exit_code": null
+        }
+      },
+      "hashes": {
+        "maintenance/health/measure.py": "67c17688a4633d8fc78e3ddbe866badcab45f63d6a94024ec8841643c85e41fe",
+        "maintenance/regression/check_x.py": "9fe2ef6cb795c423ff8d7c4295c6222026fa04c8e97ba091c805367b31b5419b",
+        "maintenance/regression/test_tools.py": "8b73bd63322e047828039f246d4d6c4090e14520a816e90037d8be3cb690f18b"
+      }
+    },
+    {
+      "case": "mixed-product-blank",
+      "commands": [
+        {
+          "command": "git init -q",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py setup",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 空白模板",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add docs/feature-list.md",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 登记质量工具任务",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py start F-001 --independent --authorization 维护专项夹具已批准",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py verify",
+          "expected": 3,
+          "actual": 3
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py accept <fixture>/review.json",
+          "expected": 5,
+          "actual": 5
+        }
+      ],
+      "checks": {
+        "documents": {
+          "status": "PASS",
+          "exit_code": 0
+        },
+        "harness": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 13
+        },
+        "maintenance": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 2
+        },
+        "test": {
+          "status": "NOT_CONFIGURED",
+          "exit_code": null
+        }
+      },
+      "hashes": {
+        "maintenance/health/measure.py": "67c17688a4633d8fc78e3ddbe866badcab45f63d6a94024ec8841643c85e41fe",
+        "maintenance/regression/check_x.py": "9fe2ef6cb795c423ff8d7c4295c6222026fa04c8e97ba091c805367b31b5419b",
+        "maintenance/regression/test_tools.py": "8b73bd63322e047828039f246d4d6c4090e14520a816e90037d8be3cb690f18b"
+      }
+    },
+    {
+      "case": "mixed-product-tested",
+      "commands": [
+        {
+          "command": "git init -q",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py setup",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 空白模板",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 登记需求",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py start F-001 --independent --authorization 维护专项夹具已批准",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py verify",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py accept <fixture>/review.json",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git add .",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "git commit -qm 交付已验候选",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py finish",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "command": "/usr/local/bin/python3 .harness/harness.py evidence F-001",
+          "expected": 0,
+          "actual": 0
+        }
+      ],
+      "checks": {
+        "documents": {
+          "status": "PASS",
+          "exit_code": 0
+        },
+        "harness": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 13
+        },
+        "maintenance": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 2
+        },
+        "test": {
+          "status": "PASS",
+          "exit_code": 0,
+          "tests": 1
+        }
+      },
+      "hashes": {
+        "maintenance/health/measure.py": "67c17688a4633d8fc78e3ddbe866badcab45f63d6a94024ec8841643c85e41fe",
+        "maintenance/regression/check_x.py": "9fe2ef6cb795c423ff8d7c4295c6222026fa04c8e97ba091c805367b31b5419b",
+        "maintenance/regression/test_tools.py": "8b73bd63322e047828039f246d4d6c4090e14520a816e90037d8be3cb690f18b"
+      }
+    }
+  ]
+}

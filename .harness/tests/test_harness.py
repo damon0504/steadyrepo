@@ -96,7 +96,7 @@ class Project(unittest.TestCase):
 
     def register(self):
         cfg = json.loads(self.read(CONFIG))
-        cfg['commands']['test'] = [sys.executable,'-m','unittest','discover','-s','tests','-v']
+        cfg['commands']['test'] = [sys.executable,'-B','-m','unittest','discover','-s','tests','-v']
         self.write(CONFIG,json.dumps(cfg))
         self.write('docs/requirements/greeting.md','# 返回约定值\n```\nhello\n```\n')
         self.write(FEATURE,self.read(FEATURE)+RECORD)

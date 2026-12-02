@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "feature": "F-007",
+  "run": "R-739e30d604af4749",
+  "verified_at": "2026-12-02T18:07:04.875+08:00",
+  "fingerprint": "3b8fde6f34232c84273db4f3efc34cbf67a02e31d4d37132b20e7a3ae230e8f1",
+  "plan_digest": "1b72a1b17f0af9f3e87ad88b0412cb4598c9cab5c9af39ff74b2fac591ad3bd6",
+  "independent": true,
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 68869,
+      "tests": 13
+    },
+    {
+      "name": "maintenance",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 242,
+      "tests": 2
+    },
+    {
+      "name": "test",
+      "status": "SKIPPED",
+      "exit_code": null,
+      "scope_base": "ad3648d6384c125189c61bca3167f0eded14f2fb",
+      "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+    }
+  ],
+  "evaluation": {
+    "evaluator": "codex-independent-evaluator-maintenance",
+    "independent": true,
+    "environment": "macOS arm64，Python 3.13.9，真实 Git 门禁与六个独立临时维护 Run。",
+    "limitations": "此项只验 M-001 维护工具，六组门禁在仅差一行测试夹具参数的前一暂存树执行，已核实核心与工具字节相同。最终树复验了旧字节码问题、公开回归入口和统计。整版回归与真实回调另验。",
+    "criteria": [
+      {
+        "id": "AC-1",
+        "operation": "用公开统计入口重测原始审计基线和七个已记录提交，核对文件分组、字节、行数，分别污染临时工作区和索引再次测量。",
+        "observation": "原始 34 文件、1193/1045 核心行、7251 冷启动字节和全部原分组数值相同；七个 SHA/tree 与链式快照的可计算成本匹配。脏文件和暂存区不影响指定提交数据。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-007/R-739e30d604af4749/independent-checks.json"
+      },
+      {
+        "id": "AC-2",
+        "operation": "在六个真实 Run 测纯维护、工具算错、零测试、混入未知路径与业务代码、已配置产品测试；用与暂存树一致的隔离提交运行 X-only 回归，再用单个真实功能故障检验失败。",
+        "observation": "纯维护和已实际测试的混合改动可签发正式收据。工具算错、零项和两类未配置业务验证均拒绝交付。正常 X-only 14/14，模拟过期记录未清理后返回 1 并指出 T08.closed-clean，原断言文件未动。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-007/R-739e30d604af4749/independent-checks.json"
+      }
+    ]
+  },
+  "artifacts": {
+    "tests/evidence/F-007/R-739e30d604af4749/independent-checks.json": "78911efd1b54d71c98902ae4d250b7d1ca52d8ba4f6ade3ec1193a9fae69690c"
+  }
+}
