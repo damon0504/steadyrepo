@@ -1,0 +1,85 @@
+{
+  "time": "2026-12-02T19:13:09+08:00",
+  "evaluator": "独立模板发布验收者",
+  "status": "PASS",
+  "source": "5a31c10238a4337badf6cc75ea22de7bee977511",
+  "source_receipt": "tests/evidence/F-008/R-a8789eb481b645cd.json",
+  "candidate": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+  "source_checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 72025,
+      "tests": 13
+    },
+    {
+      "name": "maintenance",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 1044,
+      "tests": 5
+    },
+    {
+      "name": "test",
+      "status": "SKIPPED",
+      "exit_code": null,
+      "scope_base": "77bd7b4c2e3aec8ea2d829fa2900f59401fbb97c",
+      "reason": "本次只修改 Harness，产品测试未配置；单独核验 Harness 回归"
+    }
+  ],
+  "raw_command": [
+    "python3",
+    "-B",
+    "maintenance/publish.py",
+    "check",
+    "5a31c10238a4337badf6cc75ea22de7bee977511",
+    "--previous",
+    "none",
+    "--candidate",
+    "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5"
+  ],
+  "command_exit": 0,
+  "projection": {
+    "source": "5a31c10238a4337badf6cc75ea22de7bee977511",
+    "template": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+    "tree": "23ac673998ae8cf45d2973cde78f82016959398c",
+    "tracked": 27,
+    "shared_identical_to_source": 19,
+    "blank_identical_to_verified_baseline": 8,
+    "no_other_files": true,
+    "file_modes_match": true
+  },
+  "consumer": {
+    "candidate": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+    "branch": "template",
+    "source": "local bare mirror of immutable candidate",
+    "tracked": 27,
+    "maintenance_entries": 0,
+    "old_receipts": 0,
+    "blank_tasks": 0,
+    "template_selftest": 13,
+    "blank_commands": [
+      "test"
+    ],
+    "blank_business_test_exit": 3,
+    "failed_exit": 1,
+    "failure_finish_exit": 5,
+    "failed_fingerprint": "e2133369740057049622c799cff66e3bf76f4b7c5e9e96aa442b6c28802432d4",
+    "repaired_fingerprint": "7a5592bf59cae36c7d8bd19fabd996a623bce74057090db4cf08e95618b28805",
+    "case": "greeting() returns welcome",
+    "run": "R-3a0ef6c0fedf4cd4",
+    "consumer_commit": "921bf0fbf0d3389ce39192ee23a1f81aca51f94b",
+    "receipt": "tests/evidence/F-001/R-3a0ef6c0fedf4cd4.json",
+    "consumer_historical_receipt": "PASS",
+    "finish": "COMPLETED",
+    "second_clone_tasks": 0,
+    "root_tree": "23ac673998ae8cf45d2973cde78f82016959398c"
+  },
+  "scope": "对指定正式模板提交进行本地普通克隆，包括原生 13 项自测及新业务 F-001 失败与交付；GitHub 远端再次克隆由发布协调者另行核对。"
+}

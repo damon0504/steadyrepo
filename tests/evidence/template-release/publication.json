@@ -1,0 +1,55 @@
+{
+  "time": "2026-12-02T19:13:29+08:00",
+  "source": "5a31c10238a4337badf6cc75ea22de7bee977511",
+  "template": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+  "tree": "23ac673998ae8cf45d2973cde78f82016959398c",
+  "previous": "none",
+  "files": 27,
+  "repository": "https://github.com/damon0504/project-harness-template",
+  "default_branch": "template",
+  "maintenance_branch": "main",
+  "source_feature": "F-008",
+  "receipt": "tests/evidence/F-008/R-a8789eb481b645cd.json",
+  "license": {
+    "name": "MIT",
+    "sha256": "c10c6d3dfc84b6d501b4fc8ef7e57583a2cdc08bad78628242c623249216ec11"
+  },
+  "checks": {
+    "documents": {
+      "status": "PASS",
+      "count": null
+    },
+    "harness": {
+      "status": "PASS",
+      "count": 13
+    },
+    "maintenance": {
+      "status": "PASS",
+      "count": 5
+    },
+    "test": {
+      "status": "SKIPPED",
+      "count": null
+    }
+  },
+  "verification": "本地已独立复核并通过，远端普通克隆结果另行记录。",
+  "usage": [
+    "python3 maintenance/publish.py prepare SOURCE --previous none",
+    "python3 maintenance/publish.py check SOURCE --previous none --candidate TEMPLATE"
+  ],
+  "next_release": "使用本记录的 template SHA 作为 --previous。若模板内容未改变，保留上次提交。",
+  "additional_regression": {
+    "groups": {
+      "docchecks": 11,
+      "core_only": 1
+    },
+    "history": {
+      "candidate": 8,
+      "reading": 2,
+      "expenses": 1,
+      "quality": 1,
+      "release": 1,
+      "comparison-recovery": 3
+    }
+  }
+}
