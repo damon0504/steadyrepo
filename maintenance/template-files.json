@@ -14,8 +14,10 @@
     ".harness/tools/repository.py",
     ".harness/tools/runtime.py",
     "AGENTS.md",
+    "CONTRIBUTING.md",
     "LICENSE",
     "README.md",
+    "README.zh-CN.md",
     "docs/clean-state.md",
     "docs/requirements/template.md",
     "tests/acceptance/template.md"
@@ -35,6 +37,7 @@
     "maintenance/health/measure.py",
     "maintenance/publish.py",
     "maintenance/regression/check_x.py",
+    "maintenance/regression/test_public_template.py",
     "maintenance/regression/test_tools.py",
     "maintenance/release.md",
     "maintenance/spec/changes.md",

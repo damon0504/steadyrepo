@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "feature": "F-009",
+  "run": "R-712fe93ab191466e",
+  "verified_at": "2026-12-03T11:11:33.085+08:00",
+  "fingerprint": "fe2d69c58bc837f66588a4c6f6354300647615749641dd9fa12adaeb3690ced2",
+  "plan_digest": "be0f466026b68dd143115d0c01b82595119775c0a6d7cca2952c36461cc91191",
+  "independent": true,
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 68406,
+      "tests": 13
+    },
+    {
+      "name": "maintenance",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 837,
+      "tests": 5
+    },
+    {
+      "name": "test",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 642,
+      "tests": 2
+    }
+  ],
+  "evaluation": {
+    "evaluator": "independent-launch-evaluator",
+    "independent": true,
+    "environment": "隔离的本机 macOS 工作目录；Git 2.39.5；新树使用 Python 3.9.6；本地 markdown-it 以及 GitHub REST 回读。",
+    "limitations": "本收据针对冻结的 main 内容及其暂存投影。尚待正式 prepare/check、模板克隆和远端版本回读；未通过网页实际创建 GitHub 仓库或 PR，未验新增平台环境。",
+    "criteria": [
+      {
+        "id": "AC-1",
+        "operation": "核对 D-001、发布前后 GitHub 仓库与 v1.0 Release 的数字 ID、名称、模板设置及当前读者链接。",
+        "observation": "名称为 SteadyRepo，仓库 ID 1480612106、Release ID 467168435 均与改名前相同。公开仓库默认 template，模板和 Issues 已启用，MIT 正确，英文介绍及 8 个主题已回读。",
+        "status": "PASS",
+        "evidence": "GET /repos/damon0504/steadyrepo 及 releases/tags/v1.0；三文档上游地址及 D-001。"
+      },
+      {
+        "id": "AC-2",
+        "operation": "逐字比对 Spec 第 5 节三个原文代码块，并独立从双语首页阅读和离线渲染。",
+        "observation": "除两个批准变量替换外无差异。首页说明用 Agent 持续开发、以仓库保存上下文和验收，三步为仅复制默认模板、克隆自己的新库、交给 Codex 初始化。每种语言均有 4 个表、3 个围栏、命令折叠区、语言切换、贡献入口。相对文件、锚点及上游分支文件目标有效。",
+        "status": "PASS",
+        "evidence": "markdown-it 本地 HTML，Git blob 44726f3 / 794a43a / 2d7fd4d；上游 Git 树及投影清单。"
+      },
+      {
+        "id": "AC-3",
+        "operation": "独立通过暂存 Git blob 装配并在干净副本提交 29 文件，按首页执行 setup/status/doctor/verify --harness-only 和 test。",
+        "observation": "实测树 28965244e183009067e1076255cdc68d8a94efed，21 份共享文件、8 份固定空白样本。Python 3.9.6 四命令均返回 0，自测 13 项通过；业务 test 返回 3 / NOT_CONFIGURED。任务为空，Git Hooks 启用，doctor 说明仍需在客户端核对 Codex 信任。",
+        "status": "PASS",
+        "evidence": "以暂存索引读取字节的隔离树；本机 clean clone 风格根目录初始化；独立 Harness 自测 80.086 秒。"
+      },
+      {
+        "id": "AC-4",
+        "operation": "从仅含 template 的本地 bare fork 克隆，增加 upstream，fetch refs/heads/main:refs/remotes/upstream/main，再从 upstream/main 建 docs/example。",
+        "observation": "起初仅 template，工作分支基点与上游 main d592272 相同；两份首页及贡献指南均明确上游 main 为 PR base。",
+        "status": "PASS",
+        "evidence": "本地隔离 Git refs、CONTRIBUTING.md Choose the right branch 与 Submit a pull request。"
+      },
+      {
+        "id": "AC-5",
+        "operation": "与 55e80d3 源仓及 b8dfa59 模板比较 blob、版本和改动路径，阅读 v1.0 支持范围和未通过项。",
+        "observation": "历史证据、设计规格、健康度历史、MIT、Git/Codex Hooks 和运行代码均保留。当前 main 新增独立的公开模板测试命令，模板配置仍使用原空白 blob。首页仅声明历史本地 macOS/Codex 范围并指向包含 T05.timeout 的报告。",
+        "status": "PASS",
+        "evidence": "git ls-tree、git diff、v1.0 Release 的报告和标签、现行支持范围段落。"
+      },
+      {
+        "id": "AC-6",
+        "operation": "核对当前 Run 机器结果与用于独验的暂存指纹，复核维护清单、真实测试源码和 29 文件投影。",
+        "observation": "文档检查通过，13 项 Harness、5 项维护、2 项公开产品测试均实际运行通过。原发布工具、固定空白清单、门禁保持原实现，本轮只接受 main 发布来源。正式模板提交在签发本收据后执行 prepare/check 与克隆独验。",
+        "status": "PASS",
+        "evidence": "运行 R-712fe93ab191466e 机器结果、暂存 index 指纹、实际树和新增 main 专属测试。"
+      }
+    ]
+  },
+  "artifacts": {}
+}
