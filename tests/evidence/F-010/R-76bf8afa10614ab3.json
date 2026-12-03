@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "feature": "F-010",
+  "run": "R-76bf8afa10614ab3",
+  "verified_at": "2026-12-03T11:18:21.613+08:00",
+  "fingerprint": "44c116fc486c4ad9c71c7411f04b64d9286aeac743b69dd5e1febf6d896a58aa",
+  "plan_digest": "d51a1c53204d4a45166e3628f3e501e61794eabe4e2fcdf880533fc625c41aa9",
+  "independent": true,
+  "checks": [
+    {
+      "name": "documents",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 76034,
+      "tests": 13
+    },
+    {
+      "name": "maintenance",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 964,
+      "tests": 5
+    },
+    {
+      "name": "test",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 726,
+      "tests": 2
+    }
+  ],
+  "evaluation": {
+    "evaluator": "independent-launch-evaluator",
+    "independent": true,
+    "environment": "macOS arm64，独立本机目录，两版本 make_seed 及锁定 SHA 的原始比较包。",
+    "limitations": "本收据验证维护夹具。在签发来源后再对正式模板执行发布检查及端到端克隆验收；仅重测受影响的 T10 探针及本轮维护和 Harness 套件。",
+    "criteria": [
+      {
+        "id": "AC-1",
+        "operation": "分别用修复前和暂存工具重建无清单历史 a58d355 和有清单的 55a71c6，各比对整个种子。对比暂存区模式及 blob 与上一模板投影。",
+        "observation": "无清单时两次 seed 均为 d4fb5fd，全文件字节相同；有清单时 79f966a 与 94dda19 仅 .harness/config.json 不同，修复后使用既有空白配置；29 个模板文件及模式一致。",
+        "status": "PASS",
+        "evidence": "两个固定 SHA 的 make_seed 文件对照、模板投影与既有候选 19ec97e 的树。"
+      },
+      {
+        "id": "AC-2",
+        "operation": "在相同 F-009 来源用修复后工具独立运行原始 core_only 探针，对照原始失败附件，检查冻结指纹及机器结果。",
+        "observation": "原探针首次 verify=1、accept=5，未交付；修复后同一探针的四个阶段均为 0，1/1 通过。维护 5 项、公开产品 2 项、Harness 13 项全部通过，原断言及归档未改。",
+        "status": "PASS",
+        "evidence": "tests/evidence/F-010/R-76bf8afa10614ab3/core-before.json，tests/evidence/F-010/R-76bf8afa10614ab3/core-after.json"
+      }
+    ]
+  },
+  "artifacts": {
+    "tests/evidence/F-010/R-76bf8afa10614ab3/core-before.json": "6e89460cffe919eca11ca6f902f45ad75585c59f83b82e562b9f536003c9d76c",
+    "tests/evidence/F-010/R-76bf8afa10614ab3/core-after.json": "9d401fae58d83ab647ed45538887c224b9751660af251cb806080d09353edeb9"
+  }
+}

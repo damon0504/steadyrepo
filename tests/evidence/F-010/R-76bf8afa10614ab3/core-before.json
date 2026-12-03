@@ -1,0 +1,71 @@
+{
+  "candidate": "55a71c6a6913edaf64d28479abb17d2156b0e174",
+  "fixture": "79f966a7eedb72b967ea1577862f3fa6c60e3b61",
+  "suite": "core_only",
+  "same_ids": true,
+  "rows": [
+    {
+      "id": "T10.blank-core-only",
+      "expected": "无产品命令的空模板可真实回归并交付仅涉及 Harness 的改动",
+      "match": false,
+      "observed": {
+        "rc": [
+          1,
+          5,
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "commands": [
+    [
+      "git clone",
+      0
+    ],
+    [
+      "git checkout",
+      0
+    ],
+    [
+      "git rev-parse",
+      0
+    ],
+    [
+      "git config",
+      0
+    ],
+    [
+      "git config",
+      0
+    ],
+    [
+      "harness setup",
+      0
+    ],
+    [
+      "git add",
+      0
+    ],
+    [
+      "git commit",
+      0
+    ],
+    [
+      "harness start",
+      0
+    ],
+    [
+      "git add",
+      0
+    ],
+    [
+      "harness verify",
+      1
+    ],
+    [
+      "harness accept",
+      5
+    ]
+  ]
+}

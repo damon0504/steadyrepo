@@ -30,7 +30,7 @@ def save(path, obj):
 
 
 def make_seed(repo, sha, seed):
-    """Candidate tracked template, except three blank product-state files from the original."""
+    """Use the published blank config and reset the three historical state sections."""
     seed.mkdir()
     manifest = {}
     for row in git(repo,'ls-tree','-rz',sha).split(b'\0'):
@@ -39,6 +39,9 @@ def make_seed(repo, sha, seed):
         mode,_,oid = data.decode().split()
         name = raw.decode()
         if name.startswith(('maintenance/','tests/evidence/')):continue
+        if name == '.harness/config.json' and git(repo,'ls-tree',sha,'maintenance/template-files.json'):
+            rules = json.loads(git(repo,'show',sha+':maintenance/template-files.json'))
+            oid = rules['blank'][name]
         content = git(repo,'cat-file','blob',oid)
         if name in BLANK:
             headings = {'docs/feature-list.md':['功能列表'],'docs/progress.md':['当前状态','工作日志'],
