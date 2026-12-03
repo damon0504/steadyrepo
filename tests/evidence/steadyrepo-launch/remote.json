@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-03T11:22:50.128+08:00",
+  "repository": "https://github.com/damon0504/steadyrepo",
+  "refs": {
+    "HEAD": "3fce4e27e27941889c1fa1d3ad5744230cc4cc3c",
+    "origin/main": "c01babeb5788ef1a6870e9897a479eddd4105364",
+    "origin/template": "3fce4e27e27941889c1fa1d3ad5744230cc4cc3c",
+    "v1.0": "87b65221a38fd4bb9c3d583265436dd2c5650685",
+    "v1.0^{}": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5"
+  },
+  "source": "38a81f26fd4cc21140ae28b2ef20bb3a7bc0837d",
+  "default_branch": "template",
+  "tracked": 29,
+  "shared_identical": 21,
+  "v1_release_id": 467168435,
+  "repository_id": 1480612106,
+  "github_html": [
+    {
+      "page": "README.md",
+      "tables": 4,
+      "links": 26,
+      "source": "https://api.github.com/repos/damon0504/steadyrepo/contents/README.md?ref=3fce4e27e27941889c1fa1d3ad5744230cc4cc3c"
+    },
+    {
+      "page": "README.zh-CN.md",
+      "tables": 4,
+      "links": 25,
+      "source": "https://api.github.com/repos/damon0504/steadyrepo/contents/README.zh-CN.md?ref=3fce4e27e27941889c1fa1d3ad5744230cc4cc3c"
+    },
+    {
+      "page": "CONTRIBUTING.md",
+      "tables": 0,
+      "links": 12,
+      "source": "https://api.github.com/repos/damon0504/steadyrepo/contents/CONTRIBUTING.md?ref=3fce4e27e27941889c1fa1d3ad5744230cc4cc3c"
+    }
+  ]
+}
