@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "harness_version": "1.0.0",
-  "commands": {"setup": null, "dev": null, "check": null, "test": null, "build": null, "health": null},
+  "commands": {"setup": null, "dev": null, "check": null, "test": ["python3", "-B", "maintenance/regression/test_public_template.py", "-v"], "build": null, "health": null},
   "verify": {"required": ["test"]},
   "diagnostics": {"required_env": []},
   "runtime": {"retention_days": 30, "max_run_bytes": 10485760}
