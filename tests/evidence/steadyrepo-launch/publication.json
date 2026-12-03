@@ -1,0 +1,345 @@
+{
+  "time": "2026-12-03T11:22:19.253+08:00",
+  "repository": "https://github.com/damon0504/steadyrepo",
+  "repository_id": 1480612106,
+  "release_v1_id": 467168435,
+  "github_settings": {
+    "default_branch": "template",
+    "template": true,
+    "issues": true,
+    "license": "MIT",
+    "visibility": "public",
+    "pages": false,
+    "protected_branches": [],
+    "rulesets": 0,
+    "actions_workflows": 0,
+    "private_vulnerability_reporting": false
+  },
+  "tag_v1_object": "87b65221a38fd4bb9c3d583265436dd2c5650685",
+  "tag_v1_target": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+  "initial_main": "55e80d39055b34213ef28dbd4a24889b80b601df",
+  "public_copy_source": "55a71c6a6913edaf64d28479abb17d2156b0e174",
+  "source": "38a81f26fd4cc21140ae28b2ef20bb3a7bc0837d",
+  "template": "3fce4e27e27941889c1fa1d3ad5744230cc4cc3c",
+  "previous": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+  "tree": "28965244e183009067e1076255cdc68d8a94efed",
+  "projection": {
+    "shared": 21,
+    "blank": 8,
+    "tracked": 29
+  },
+  "source_receipt": "tests/evidence/F-010/R-76bf8afa10614ab3.json",
+  "publication_check": {
+    "source": "38a81f26fd4cc21140ae28b2ef20bb3a7bc0837d",
+    "previous": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+    "candidate": "3fce4e27e27941889c1fa1d3ad5744230cc4cc3c",
+    "tree": "28965244e183009067e1076255cdc68d8a94efed",
+    "files": 29,
+    "unchanged": false
+  },
+  "launch_spec_sha256": "6afbd200030def51108ace98c34953bc86caddbbce910905692d36d8067f2969",
+  "acceptance": {
+    "L01": "PASS · 所有者确认，原仓原地改名；10 个上游 URL 通过 HTTPS 检查。精确名 0 项、相近检索 12 项均非同名；仅初筛。",
+    "L02": "PASS · 双语首页独立首读，三步创建自己的项目与上游贡献入口清楚。",
+    "L03": "PASS · 原发布检查和独立克隆核对 21 共享文件、8 个固定空白 blob；无维护历史、业务任务或测试配置。",
+    "L04": "PASS · 三份文案与指定文本除品牌和 URL 变量外逐字相同；离线渲染、锚点、链接与共享 blob 均复核。",
+    "L05": "PASS · 干净模板四条命令实际返回 0；未配置的业务 test 返回 3，独立副本另运行自己的业务测试。",
+    "L06": "PASS · 本地模拟只复制默认分支的 Fork，fetch upstream main 并从该提交建工作分支；未发真实 PR。",
+    "L07": "PASS · MIT、原始设计、此前健康度行、历史收据、v1.0 tag 和 Release 均保留。",
+    "L08": "PASS · 两个来源的机器门禁及专项回归完成。F-010 修复历史夹具的源仓配置混入，保留实际失败与同输入复测。",
+    "L09": "PASS · 核心、锁、收据规则、Hooks、原有断言和固定空白清单未改动。main 配置实际运行公开模板测试。",
+    "L10": "PASS · v1.0 支持范围和历史 T05.timeout 限制可追溯，未扩大平台承诺。",
+    "L11": "GitHub 原仓库、About、8 个 Topics、默认分支、模板、Issues、MIT 与既有 Release 均已确认。正式推送后按远端回读记录核对分支。"
+  },
+  "public_urls": [
+    {
+      "url": "https://github.com/damon0504/steadyrepo",
+      "status": 200,
+      "final_url": "https://github.com/damon0504/steadyrepo"
+    },
+    {
+      "url": "https://github.com/damon0504/steadyrepo/blob/main/.harness/principles.md",
+      "status": 200,
+      "final_url": "https://github.com/damon0504/steadyrepo/blob/main/.harness/principles.md"
+    },
+    {
+      "url": "https://github.com/damon0504/steadyrepo/blob/main/AGENTS.md",
+      "status": 200,
+      "final_url": "https://github.com/damon0504/steadyrepo/blob/main/AGENTS.md"
+    },
+    {
+      "url": "https://github.com/damon0504/steadyrepo/blob/main/tests/evidence/release-v1/report.md",
+      "status": 200,
+      "final_url": "https://github.com/damon0504/steadyrepo/blob/main/tests/evidence/release-v1/report.md"
+    },
+    {
+      "url": "https://github.com/damon0504/steadyrepo/generate",
+      "status": 200,
+      "final_url": "https://github.com/login"
+    },
+    {
+      "url": "https://github.com/damon0504/steadyrepo/issues",
+      "status": 200,
+      "final_url": "https://github.com/damon0504/steadyrepo/issues"
+    },
+    {
+      "url": "https://github.com/damon0504/steadyrepo/releases",
+      "status": 200,
+      "final_url": "https://github.com/damon0504/steadyrepo/releases"
+    },
+    {
+      "url": "https://github.com/damon0504/steadyrepo/tree/main",
+      "status": 200,
+      "final_url": "https://github.com/damon0504/steadyrepo/tree/main"
+    },
+    {
+      "url": "https://github.com/damon0504/steadyrepo/tree/main/maintenance",
+      "status": 200,
+      "final_url": "https://github.com/damon0504/steadyrepo/tree/main/maintenance"
+    },
+    {
+      "url": "https://github.com/damon0504/steadyrepo/tree/template",
+      "status": 200,
+      "final_url": "https://github.com/damon0504/steadyrepo/tree/template"
+    }
+  ],
+  "health": {
+    "method": "maintenance/health/measure.py REPO COMMIT (v1)",
+    "main_before": {
+      "method": "v1",
+      "sha": "55e80d39055b34213ef28dbd4a24889b80b601df",
+      "tree": "a40118f1a1e945a040729aa4ddfa5b444f17b5ce",
+      "tracked": 72,
+      "groups": {
+        "runtime": {
+          "files": 8,
+          "bytes": 63370
+        },
+        "config": {
+          "files": 2,
+          "bytes": 376
+        },
+        "docs-templates": {
+          "files": 15,
+          "bytes": 35548
+        },
+        "test": {
+          "files": 1,
+          "bytes": 22083
+        },
+        "maintenance/health": {
+          "files": 2,
+          "bytes": 29388
+        },
+        "maintenance": {
+          "files": 3,
+          "bytes": 28317
+        },
+        "maintenance/regression": {
+          "files": 2,
+          "bytes": 22169
+        },
+        "maintenance/spec": {
+          "files": 2,
+          "bytes": 81606
+        },
+        "product-placeholder": {
+          "files": 1,
+          "bytes": 0
+        },
+        "archive": {
+          "files": 36,
+          "bytes": 648991
+        }
+      },
+      "core_lines": 1371,
+      "core_effective": 1215,
+      "agents_lines": 109,
+      "agents_bytes": 6327,
+      "cold_bytes": 7407,
+      "development_bytes": 1114,
+      "environment": {
+        "system": "Darwin",
+        "architecture": "arm64",
+        "python": "3.13.9",
+        "git": "git version 2.39.5 (Apple Git-154)"
+      }
+    },
+    "main_source": {
+      "method": "v1",
+      "sha": "38a81f26fd4cc21140ae28b2ef20bb3a7bc0837d",
+      "tree": "d3e246ced5b40b631fbc0b013ab222dfc9e3820e",
+      "tracked": 79,
+      "groups": {
+        "runtime": {
+          "files": 8,
+          "bytes": 63370
+        },
+        "config": {
+          "files": 2,
+          "bytes": 445
+        },
+        "docs-templates": {
+          "files": 17,
+          "bytes": 56105
+        },
+        "test": {
+          "files": 1,
+          "bytes": 22083
+        },
+        "maintenance/health": {
+          "files": 2,
+          "bytes": 29388
+        },
+        "maintenance": {
+          "files": 3,
+          "bytes": 28417
+        },
+        "maintenance/regression": {
+          "files": 3,
+          "bytes": 25576
+        },
+        "maintenance/spec": {
+          "files": 2,
+          "bytes": 81606
+        },
+        "product-placeholder": {
+          "files": 1,
+          "bytes": 0
+        },
+        "archive": {
+          "files": 40,
+          "bytes": 658807
+        }
+      },
+      "core_lines": 1371,
+      "core_effective": 1215,
+      "agents_lines": 109,
+      "agents_bytes": 6327,
+      "cold_bytes": 7328,
+      "development_bytes": 1114,
+      "environment": {
+        "system": "Darwin",
+        "architecture": "arm64",
+        "python": "3.13.9",
+        "git": "git version 2.39.5 (Apple Git-154)"
+      }
+    },
+    "template_before": {
+      "method": "v1",
+      "sha": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+      "tree": "23ac673998ae8cf45d2973cde78f82016959398c",
+      "tracked": 27,
+      "groups": {
+        "runtime": {
+          "files": 8,
+          "bytes": 63370
+        },
+        "config": {
+          "files": 2,
+          "bytes": 376
+        },
+        "docs-templates": {
+          "files": 15,
+          "bytes": 28438
+        },
+        "test": {
+          "files": 1,
+          "bytes": 22083
+        },
+        "product-placeholder": {
+          "files": 1,
+          "bytes": 0
+        }
+      },
+      "core_lines": 1371,
+      "core_effective": 1215,
+      "agents_lines": 109,
+      "agents_bytes": 6327,
+      "cold_bytes": 7251,
+      "development_bytes": 1114,
+      "environment": {
+        "system": "Darwin",
+        "architecture": "arm64",
+        "python": "3.13.9",
+        "git": "git version 2.39.5 (Apple Git-154)"
+      }
+    },
+    "template_after": {
+      "method": "v1",
+      "sha": "3fce4e27e27941889c1fa1d3ad5744230cc4cc3c",
+      "tree": "28965244e183009067e1076255cdc68d8a94efed",
+      "tracked": 29,
+      "groups": {
+        "runtime": {
+          "files": 8,
+          "bytes": 63370
+        },
+        "config": {
+          "files": 2,
+          "bytes": 376
+        },
+        "docs-templates": {
+          "files": 17,
+          "bytes": 46297
+        },
+        "test": {
+          "files": 1,
+          "bytes": 22083
+        },
+        "product-placeholder": {
+          "files": 1,
+          "bytes": 0
+        }
+      },
+      "core_lines": 1371,
+      "core_effective": 1215,
+      "agents_lines": 109,
+      "agents_bytes": 6327,
+      "cold_bytes": 7251,
+      "development_bytes": 1114,
+      "environment": {
+        "system": "Darwin",
+        "architecture": "arm64",
+        "python": "3.13.9",
+        "git": "git version 2.39.5 (Apple Git-154)"
+      }
+    },
+    "new_public_file_bytes": {
+      "README.zh-CN.md": 7474,
+      "CONTRIBUTING.md": 3355
+    },
+    "readme_en_delta": 7030
+  },
+  "limits": [
+    "名称初筛不涉及商标、域名或包名注册。",
+    "未建立真实 GitHub 下游仓库或草稿 PR；匿名 /generate 到达登录页。",
+    "未重跑跨平台、生产、浏览器业务 UI、真机、受信客户端事件或 v1.0 全量环境矩阵。"
+  ],
+  "fixed_regression": {
+    "docchecks": [
+      "T02.invalid-feature-id",
+      "T02.invalid-decision-id",
+      "T02.dup-status",
+      "T02.invalid-status",
+      "T02.cycle",
+      "T02.unpaired-decision",
+      "T02.missing-replacement",
+      "T02.missing-template",
+      "T07.credential",
+      "T07.syntax",
+      "T02.cancel"
+    ],
+    "core_only": [
+      "T10.blank-core-only"
+    ],
+    "historical_receipts": {
+      "candidate": 10,
+      "reading": 2,
+      "expenses": 1,
+      "quality": 1,
+      "release": 1,
+      "comparison-recovery": 3
+    }
+  }
+}

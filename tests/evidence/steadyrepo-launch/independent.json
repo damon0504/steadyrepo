@@ -1,0 +1,132 @@
+{
+  "evaluated_at": "2026-12-03T11:21:52.715+08:00",
+  "evaluator": "independent-launch-evaluator",
+  "status": "PASS",
+  "publication_check": {
+    "source": "38a81f26fd4cc21140ae28b2ef20bb3a7bc0837d",
+    "previous": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5",
+    "candidate": "3fce4e27e27941889c1fa1d3ad5744230cc4cc3c",
+    "tree": "28965244e183009067e1076255cdc68d8a94efed",
+    "files": 29,
+    "unchanged": false
+  },
+  "projection": {
+    "shared": 21,
+    "fixed_blank": 8,
+    "total": 29,
+    "every_mode_and_blob_matches_source_or_blank": true,
+    "previous_template_changes": [
+      "README.md",
+      "README.zh-CN.md",
+      "CONTRIBUTING.md"
+    ],
+    "core_logic_unchanged": true
+  },
+  "clone_method": "git clone --no-local from a bare local mirror containing only the tested template branch",
+  "environment": {
+    "system": "Darwin",
+    "arch": "arm64",
+    "python": "3.9.6",
+    "git": "git version 2.39.5 (Apple Git-154)"
+  },
+  "quick_start": {
+    "setup": {
+      "path": ".githooks",
+      "enabled": true
+    },
+    "status": {
+      "head": "3fce4e27e27941889c1fa1d3ad5744230cc4cc3c",
+      "worktree": [],
+      "features": {},
+      "run": null
+    },
+    "doctor": "PASS",
+    "codex_trust": "已配置；信任及实际启用状态须在客户端 /hooks 核对",
+    "verify_harness_only": {
+      "name": "harness",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 80913,
+      "tests": 13
+    },
+    "product_test_status": "NOT_CONFIGURED",
+    "product_test_exit": 3
+  },
+  "downstream": {
+    "feature": "F-001",
+    "criterion": "total([5, 7]) == 12",
+    "run": "R-c9dadd07915843c4",
+    "failure": [
+      {
+        "name": "documents",
+        "status": "PASS",
+        "exit_code": 0
+      },
+      {
+        "name": "test",
+        "status": "FAIL",
+        "exit_code": 1
+      }
+    ],
+    "finish_after_failure": 5,
+    "repaired": [
+      {
+        "name": "documents",
+        "status": "PASS",
+        "exit_code": 0
+      },
+      {
+        "name": "test",
+        "status": "PASS",
+        "exit_code": 0,
+        "tests": 1
+      }
+    ],
+    "delivered": "c4db74cc69bcd731435845d1deed76a08d620a21",
+    "receipt": "tests/evidence/F-001/R-c9dadd07915843c4.json",
+    "clean": true,
+    "lock_released": true,
+    "acceptance": "self-acceptance for a simple isolated test product"
+  },
+  "public_copy": {
+    "source": "launch-spec section 5 verbatim after NAME / UPSTREAM substitution",
+    "render": "markdown-it local HTML: 4 tables, 3 code blocks and details section per README; all 3 documents rendered",
+    "contributing": "simulated fork with template only; fetched upstream main and based a local work branch on it",
+    "preserved_v1_0_git_tag": "b8dfa5954af029b0316bba5c5e3b6ddca7f830b5"
+  },
+  "limitations": [
+    "Local pre-promotion review. Remote branch readback is a separate publication step.",
+    "No real GitHub repository or draft PR created; no new trusted Codex callback, Windows, Linux, deployed application, browser UI or mobile-device tests."
+  ],
+  "maintenance_receipts_verified": [
+    {
+      "feature": "F-009",
+      "source": "55a71c6a6913edaf64d28479abb17d2156b0e174",
+      "receipt": "tests/evidence/F-009/R-712fe93ab191466e.json"
+    },
+    {
+      "feature": "F-010",
+      "source": "38a81f26fd4cc21140ae28b2ef20bb3a7bc0837d",
+      "receipt": "tests/evidence/F-010/R-76bf8afa10614ab3.json"
+    }
+  ],
+  "regression_fixture": {
+    "scope": "Original T10.blank-core-only against F-009 before and after the main-only fix",
+    "original_probe_return_codes": [
+      1,
+      5,
+      null,
+      null
+    ],
+    "corrected_probe_return_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "no_manifest_seed_unchanged": "d4fb5fd84aa9f3ef3778ef14ce58b55ab8f23585",
+    "corrected_seed": "94dda19b54098eb7387e98ab58d34151530cab3d",
+    "only_changed_seed_file": ".harness/config.json",
+    "same_template_tree_as_preliminary": "19ec97ea2b6b25750d7a8a64c990bdf084139367"
+  }
+}
